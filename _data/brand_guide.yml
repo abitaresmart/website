@@ -1,0 +1,82 @@
+it:
+  eyebrow: Identità visiva
+  title: Il brand AbitareSmart
+  intro: "Una guida all’identità e ai componenti che utilizziamo per presentare la domotica con la stessa chiarezza con cui la progettiamo."
+  navigation: Indice della guida
+  identity: Identità
+  promise: "La tecnologia si fa casa."
+  positioning: "AbitareSmart progetta case intelligenti semplici, sicure e compatibili con le abitudini di chi le vive. L’identità unisce interni caldi, forme architettoniche e segnali di stato discreti."
+  voice: "Scrivi in modo diretto, concreto e rassicurante. Parti dal beneficio quotidiano e spiega i termini tecnici quando aiutano a prendere una decisione."
+  logo: Logo
+  logo_note: "Il portale è il simbolo del brand. Affiancalo alla scritta AbitareSmart, con la S maiuscola e la seconda parte in corallo. Usa il simbolo da solo per favicon, icone app e avatar."
+  logo_rules: "Mantieni le proporzioni e lascia attorno al logo almeno un quarto della larghezza del simbolo. Usa il modello chiaro su fondi avorio e quello inverso su fondo scuro. Evita filtri, ritagli e ombre aggiuntive."
+  light: Fondo chiaro
+  dark: Fondo scuro
+  download: Scarica il simbolo PNG
+  favicon: Favicon PNG
+  app_icon: Icona app PNG
+  typography: Tipografia
+  type_note: "Manrope è il carattere del sito. Il testo corrente usa il peso 400, i titoli 650–700 e il logotipo 800. DM Mono 400–500 distingue etichette, numeri, date e metadati."
+  type_display: Titolo
+  type_body: "Una casa che risponde alle tue abitudini, con i comandi sempre a portata di mano."
+  type_meta: "Camera · 21,5 °C"
+  palette: Palette
+  palette_note: "Usa avorio, bianco caldo e inchiostro come basi. Il lime indica l’azione principale, il corallo mette in evidenza i dettagli e il verde comunica stati positivi accompagnati da testo o icone. Sul chiaro usa il corallo scuro per il testo, sul fondo inchiostro il corallo chiaro."
+  imagery: Immagini e icone
+  image_note: "Mostra interni abitati, luce naturale e materiali caldi. Integra la tecnologia nell’ambiente. Usa immagini WebP responsive, con testo alternativo quando l’immagine aggiunge informazioni."
+  icon_note: "Le icone di interfaccia usano tratti arrotondati e il colore del testo. Le icone decorative sono nascoste alle tecnologie assistive. I comandi a sola icona hanno un nome accessibile."
+  components: Componenti
+  components_note: "Gli esempi riprendono i componenti del sito. Le etichette e i controlli si possono esplorare con la tastiera."
+  actions: Azioni e navigazione
+  actions_note: "Usa un pulsante lime per l’azione principale, un pulsante scuro per l’azione secondaria e un link sottolineato per approfondire. Header e footer di questa pagina mostrano il logo, il cambio lingua e la navigazione reali."
+  panels: Pannello e domande frequenti
+  panels_note: "Il pannello dimostrativo espone lo stato dei comandi. Le domande frequenti usano elementi espandibili nativi."
+  benefits: Vantaggi, servizi e metodo
+  benefits_note: "Le schede vantaggio evidenziano il risultato per il cliente. La scheda servizio descrive un intervento. Il metodo usa una sequenza ordinata."
+  editorial: Esempi e Journal
+  editorial_note: "Le schede esempio mostrano una possibilità concreta. Le schede Journal associano titolo, categoria e tempo di lettura. Negli articoli e nelle pagine informative usa una colonna di lettura con link riconoscibili e didascalie per le immagini."
+  contact: Contatti e invito all’azione
+  contact_note: "Mantieni le etichette dei campi visibili e usa un invito all’azione specifico. L’anteprima del modulo è disattivata."
+  layout: Layout e accessibilità
+  layout_note: "Usa il contenitore da 1240 px, colonne fluide, spaziatura ampia tra sezioni e raggi condivisi di 14, 24 e 38 px. Su schermi stretti le colonne si impilano. Conserva il contorno di focus, rendi gli stati identificabili senza dipendere dal colore e rispetta la preferenza di movimento ridotto. Applica la stessa tipografia a pagine informative, avvisi legali e pagina 404, con un percorso chiaro per tornare alla navigazione."
+en:
+  eyebrow: Visual identity
+  title: The AbitareSmart brand
+  intro: "A guide to the identity and components we use to present smart homes with the same clarity we bring to designing them."
+  navigation: Guide contents
+  identity: Identity
+  promise: "Technology, made at home."
+  positioning: "AbitareSmart designs simple, secure smart homes around the way people live. The identity brings together warm interiors, architectural shapes, and discreet status indicators."
+  voice: "Write in a direct, concrete, reassuring voice. Start with the everyday benefit and explain technical terms when they help someone make a decision."
+  logo: Logo
+  logo_note: "The architectural threshold is the brand mark. Pair it with the AbitareSmart wordmark, keeping the capital S and the coral accent on Smart. Use the mark on its own for favicons, app icons and avatars."
+  logo_rules: "Keep the original proportions and leave at least one quarter of the mark’s width as clear space. Use the light lockup on ivory and the inverse lockup on ink. Keep the artwork free of filters, cropping and added shadows."
+  light: Light background
+  dark: Dark background
+  download: Download PNG mark
+  favicon: PNG favicon
+  app_icon: PNG app icon
+  typography: Typography
+  type_note: "Manrope is the site typeface. Body text uses weight 400, headings use 650–700, and the wordmark uses 800. DM Mono 400–500 distinguishes labels, figures, dates and metadata."
+  type_display: Display heading
+  type_body: "A home that follows your routines, with the controls always within reach."
+  type_meta: "Bedroom · 21.5 °C"
+  palette: Palette
+  palette_note: "Build on ivory, warm white and ink. Lime marks the primary action, coral draws attention to details, and green communicates positive states alongside text or icons. Use deep coral for text on light backgrounds and bright coral on ink."
+  imagery: Imagery and icons
+  image_note: "Show lived-in interiors, natural light and warm materials, with technology integrated into the space. Use responsive WebP images and provide alternative text when the image conveys information."
+  icon_note: "Interface icons use rounded strokes and inherit the text colour. Decorative icons are hidden from assistive technology. Icon-only controls have an accessible name."
+  components: Components
+  components_note: "These examples use the site’s components. Use the keyboard to explore links and controls."
+  actions: Actions and navigation
+  actions_note: "Use a lime button for the main action, an ink button for a secondary action, and an underlined link for further reading. This page’s header and footer show the live logo, language switch and navigation."
+  panels: Home panel and FAQ
+  panels_note: "The demonstration panel exposes the state of each control. Frequently asked questions use native disclosures."
+  benefits: Benefits, services and method
+  benefits_note: "Benefit cards show the outcome for the homeowner. Service cards describe the work. The method is an ordered sequence."
+  editorial: Examples and Journal
+  editorial_note: "Example cards show what is possible. Journal cards pair a title with a category and reading time. Articles and informational pages use a reading column with distinct links and image captions."
+  contact: Contact and consultation callout
+  contact_note: "Keep form labels visible and use specific action text. The form preview is disabled."
+  layout: Layout and accessibility
+  layout_note: "Use the 1240 px container, fluid columns, generous section spacing and shared corner radii of 14, 24 and 38 px. Stack columns on narrow screens. Keep focus visible, distinguish states without relying on colour, and respect reduced-motion preferences. Use the same typography on informational, legal and 404 pages, with a clear path back to navigation."

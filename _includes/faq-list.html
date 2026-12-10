@@ -1,0 +1,8 @@
+<div class="faq-list">
+  {% for item in include.items %}
+  <details class="reveal" data-delay="{{ forloop.index0 }}" {% if forloop.first %}open{% endif %}>
+    <summary><span>{{ item.q }}</span><i><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-chevron"></use></svg></i></summary>
+    <p>{{ item.a }}</p>
+  </details>
+  {% endfor %}
+</div>

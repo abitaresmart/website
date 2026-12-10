@@ -20,7 +20,7 @@ The hosting provider may record essential technical data—such as IP address, d
 
 ## External services
 
-Pages may load typefaces from Google Fonts. The site also links to external services such as Instagram; their own privacy notices apply when you follow those links.
+Typefaces are hosted on our site. The site also links to external services such as Instagram; their own privacy notices apply when you follow those links.
 
 ## Purpose and retention
 

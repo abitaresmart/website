@@ -21,7 +21,10 @@ if (menuButton && menu) {
 
   menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuButton.focus();
+    }
   });
   window.addEventListener("resize", () => {
     if (window.innerWidth > 900) closeMenu();
@@ -112,6 +115,7 @@ if ("IntersectionObserver" in window) {
 }
 
 document.querySelectorAll("[data-room-control]").forEach((control) => {
+  control.disabled = false;
   const output = control.querySelector("[data-state]");
   const activeClass = control.classList.contains("is-secure") ? "is-secure" : "is-on";
   if (output) output.dataset.value = output.textContent;
@@ -125,10 +129,14 @@ document.querySelectorAll("[data-room-control]").forEach((control) => {
 
 const sceneToggle = document.querySelector("[data-scene-toggle]");
 if (sceneToggle) {
+  sceneToggle.disabled = false;
+  const sceneLabel = document.querySelector("[data-scene-label]");
+  const activeLabel = sceneLabel.textContent;
   sceneToggle.addEventListener("click", () => {
     const active = sceneToggle.getAttribute("aria-pressed") === "true";
     sceneToggle.setAttribute("aria-pressed", String(!active));
     sceneToggle.classList.toggle("is-on", !active);
+    sceneLabel.textContent = active ? sceneLabel.dataset.inactive : activeLabel;
   });
 }
 

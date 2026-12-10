@@ -1,0 +1,8 @@
+<section class="proof-strip" aria-label="{{ include.proof.label }}">
+  <div class="container proof-inner">
+    <p>{{ include.proof.label }}</p>
+    <div class="proof-list">
+      {% for item in include.proof.items %}<span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-check"></use></svg>{{ item }}</span>{% endfor %}
+    </div>
+  </div>
+</section>

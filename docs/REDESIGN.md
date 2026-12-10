@@ -59,3 +59,17 @@ AbitareSmart should feel like a calm, design-conscious home consultancy that hap
 - New PNG photography is generated specifically for the hero and project stories, then optimized for web delivery.
 - Decorative glows, grids, and signal rings are CSS/SVG so they stay sharp at every density.
 
+
+## Production checks
+
+This branch’s GitHub Pages workflow only deploys on a push to `main`. Confirm the repository’s production publishing source before changing triggers. After the intended revision is live, run `python3 tools/check_production.py` from the repository root or dispatch the workflow using this revision to check production without deploying. The check covers both locales, the sitemap, and the legacy URLs.
+
+The legacy pages use an HTML redirect for static hosting. If server or edge redirects are available, configure permanent HTTP redirects to the same targets.
+
+## Consultation form
+
+Both localized contact pages accept an optional `contact_form_endpoint` site setting. Use an approved HTTPS endpoint that accepts a form-encoded POST with `email`, `location`, `message`, and `language`. The endpoint must validate submissions, handle abuse, deliver enquiries, and return localized confirmation or errors. Update the privacy notices for the chosen service and verify delivery before enabling the form. Until an endpoint is configured, the pages use the existing email contact.
+
+## Brand guide
+
+The public guide is available at `/brand/` in Italian and `/en/brand/` in English. Edit palette values in `_data/brand_palette.yml` so the swatches and the site theme stay in sync. The guide and the site share the logo, service and editorial cards, method steps, FAQ, home controls, contact fields and consultation callout in `_includes/`.

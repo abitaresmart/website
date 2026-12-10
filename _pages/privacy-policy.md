@@ -20,7 +20,7 @@ Il provider che ospita il sito può registrare dati tecnici essenziali, come ind
 
 ## Servizi esterni
 
-Le pagine possono caricare font da Google Fonts. Il sito contiene inoltre collegamenti a servizi esterni, come Instagram: seguendo questi link si applicano le informative dei rispettivi fornitori.
+I caratteri tipografici sono ospitati sul nostro sito. Il sito contiene inoltre collegamenti a servizi esterni, come Instagram: seguendo questi link si applicano le informative dei rispettivi fornitori.
 
 ## Finalità e conservazione
 

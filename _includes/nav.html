@@ -2,22 +2,19 @@
 {% assign t = site.data.i18n[lang] %}
 {% if lang == "en" %}
   {% assign home_url = "/en/" %}
+  {% assign other_home = "/" %}
   {% assign journal_url = "/en/journal/" %}
-  {% assign about_url = "/en/about/" %}
   {% assign contact_url = "/en/contact/" %}
 {% else %}
   {% assign home_url = "/" %}
+  {% assign other_home = "/en/" %}
   {% assign journal_url = "/blog/" %}
-  {% assign about_url = "/chi-siamo/" %}
   {% assign contact_url = "/contatti/" %}
 {% endif %}
 <a class="skip-link" href="#main-content">{{ t.nav.skip }}</a>
 <header class="site-header" data-header>
   <div class="container nav-shell">
-    <a class="brand" href="{{ home_url }}" aria-label="AbitareSmart home">
-      <img src="/assets/img/brand/abitaresmart-logo-icon-96.png" width="48" height="48" alt="">
-      <span>Abitare<span>Smart</span></span>
-    </a>
+    {% include brand-lockup.html url=home_url %}
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="{{ t.nav.menu }}" data-menu-toggle>
       <svg class="icon icon-menu" aria-hidden="true"><use href="/assets/img/icons.svg#icon-menu"></use></svg>
@@ -25,13 +22,13 @@
     </button>
 
     <nav class="nav-links" id="primary-navigation" aria-label="{{ t.nav.aria }}" data-menu>
-      <a href="{{ home_url }}#solutions">{{ t.nav.services }}</a>
+      <a href="{{ home_url }}#services">{{ t.nav.services }}</a>
       <a href="{{ home_url }}#method">{{ t.nav.method }}</a>
       <a href="{{ home_url }}#projects">{{ t.nav.projects }}</a>
-      <a href="{{ journal_url }}">{{ t.nav.journal }}</a>
+      <a href="{{ journal_url }}"{% if page.url == journal_url %} aria-current="page"{% endif %}>{{ t.nav.journal }}</a>
       <div class="nav-actions">
-        <a class="language-switch" href="{{ page.translation_url | default: home_url }}" lang="{% if lang == 'en' %}it{% else %}en{% endif %}" hreflang="{% if lang == 'en' %}it{% else %}en{% endif %}" aria-label="{{ t.switch_label }}">{{ t.switch_short }}</a>
-        <a class="button button-small button-dark" href="{{ contact_url }}">{{ t.nav.contact }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></a>
+        <a class="language-switch" href="{{ page.translation_url | default: other_home }}" lang="{% if lang == 'en' %}it{% else %}en{% endif %}" hreflang="{% if lang == 'en' %}it{% else %}en{% endif %}" aria-label="{{ t.switch_label }}">{{ t.switch_short }}</a>
+        <a class="button button-small button-dark" href="{{ contact_url }}"{% if page.url == contact_url %} aria-current="page"{% endif %}>{{ t.nav.contact }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></a>
       </div>
     </nav>
   </div>

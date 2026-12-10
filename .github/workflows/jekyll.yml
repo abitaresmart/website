@@ -3,12 +3,14 @@
 name: Build and deploy this site to GitHub Pages
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
 
 jobs:
   github-pages:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,3 +29,10 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }} 
           publish_dir: ./_site
+
+  verify-production:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_production.py
