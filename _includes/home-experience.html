@@ -9,30 +9,50 @@
 {% endif %}
 
 <section class="hero section-pad">
-  <div class="hero-orbit orbit-one" aria-hidden="true"></div>
-  <div class="hero-orbit orbit-two" aria-hidden="true"></div>
   <div class="container hero-grid">
-    <div class="hero-copy reveal">
+    <div class="hero-copy">
       <p class="eyebrow"><span></span>{{ t.hero.eyebrow }}</p>
-      <h1>{{ t.hero.title_1 }} <em>{{ t.hero.title_2 }}</em></h1>
+      <h1>{{ t.hero.title_1 }} <span>{{ t.hero.title_2 }}</span></h1>
       <p class="hero-lede">{{ t.hero.body }}</p>
       <div class="hero-actions">
         <a class="button button-primary" href="{{ contact_url }}">{{ t.hero.primary }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow"></use></svg></a>
-        <a class="text-link" href="#method">{{ t.hero.secondary }}<span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#projects">{{ t.hero.secondary }}<span aria-hidden="true">↓</span></a>
       </div>
       <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-check"></use></svg>{{ t.hero.note }}</p>
     </div>
 
-    <div class="hero-visual reveal" data-delay="1">
-      <div class="hero-image-wrap">
-        <img src="/assets/img/redesign/hero-smart-home.webp" srcset="/assets/img/redesign/hero-smart-home-768.webp 768w, /assets/img/redesign/hero-smart-home.webp 1536w" sizes="(max-width: 900px) 94vw, 55vw" width="1536" height="1024" alt="{{ t.hero.image_alt }}" fetchpriority="high">
-      </div>
-      {% include home-panel.html hero=t.hero %}
+    <div class="hero-image-wrap">
+      <img src="/assets/img/redesign/hero-smart-home.webp" srcset="/assets/img/redesign/hero-smart-home-768.webp 768w, /assets/img/redesign/hero-smart-home.webp 1536w" sizes="(max-width: 900px) 94vw, 55vw" width="1536" height="1024" alt="{{ t.hero.image_alt }}" fetchpriority="high">
     </div>
   </div>
 </section>
 
 {% include proof-strip.html proof=t.proof %}
+
+<section class="projects-section section-pad" id="projects">
+  <div class="container">
+    <div class="section-heading split-heading reveal">
+      <div><p class="eyebrow"><span></span>{{ t.projects.eyebrow }}</p><h2>{{ t.projects.title }}</h2></div>
+      <p>{{ t.projects.body }}</p>
+    </div>
+    <div class="projects-grid">
+      {% for project in t.projects.list %}
+      {% include project-card.html project=project index=forloop.index delay=forloop.index0 url=contact_url label=t.projects.view %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-demo section-pad" id="demo">
+  <div class="container home-demo-grid">
+    <div>
+      <p class="eyebrow"><span></span>{{ t.hero.panel_title }}</p>
+      <h2>{{ t.demo.title }}</h2>
+      <p>{{ t.demo.body }}</p>
+    </div>
+    {% include home-panel.html hero=t.hero %}
+  </div>
+</section>
 
 <section class="why-section section-pad" id="solutions">
   <div class="container">
@@ -71,20 +91,6 @@
       <div class="method-dial" aria-hidden="true"><span>AS</span><i></i><i></i><i></i><i></i></div>
     </div>
     {% include method-steps.html steps=t.method.steps %}
-  </div>
-</section>
-
-<section class="projects-section section-pad" id="projects">
-  <div class="container">
-    <div class="section-heading split-heading reveal">
-      <div><p class="eyebrow"><span></span>{{ t.projects.eyebrow }}</p><h2>{{ t.projects.title }}</h2></div>
-      <p>{{ t.projects.body }}</p>
-    </div>
-    <div class="projects-grid">
-      {% for project in t.projects.list %}
-      {% include project-card.html project=project index=forloop.index delay=forloop.index0 url=contact_url label=t.projects.view %}
-      {% endfor %}
-    </div>
   </div>
 </section>
 

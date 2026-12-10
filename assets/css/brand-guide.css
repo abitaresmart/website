@@ -191,11 +191,8 @@
 }
 
 .brand-guide .home-panel {
-  position: static;
-  width: min(100%, 400px);
-  margin: auto;
-  border-color: var(--color-line);
-  box-shadow: var(--shadow-sm);
+  max-width: 420px;
+  margin-inline: auto;
 }
 
 .brand-faq-sample {
