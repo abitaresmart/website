@@ -1,7 +1,7 @@
 {% assign lang = page.lang | default: "it" %}
 {% assign t = site.data.i18n[lang] %}
 <section class="page-hero">
-  <div class="container reveal">
+  <div class="container">
     <p class="eyebrow"><span></span>{{ t.journal.eyebrow }}</p>
     <h1>{{ t.journal.title }}</h1>
     <p>{{ t.journal.body }}</p>
@@ -12,7 +12,7 @@
     {% assign localized_posts = site.posts | where: "lang", lang %}
     <div class="journal-list">
       {% for post in localized_posts %}
-      {% include journal-card.html post=post labels=t.journal heading="h2" delay=forloop.index0 excerpt=true %}
+      {% include journal-card.html post=post labels=t.journal heading="h2" excerpt=true %}
       {% endfor %}
     </div>
   </div>

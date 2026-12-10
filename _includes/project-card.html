@@ -1,7 +1,7 @@
 {% assign heading = include.heading | default: "h3" %}
-<article class="project-card project-{{ include.index }} reveal" data-delay="{{ include.delay }}">
+<article class="project-card project-{{ include.index }}">
   <div class="project-image">
     <img src="{{ include.project.image }}" srcset="{{ include.project.image | replace: ".webp", "-768.webp" }} 768w, {{ include.project.image }} 1536w" sizes="(max-width: 680px) 94vw, 50vw" width="1536" height="1024" loading="lazy" alt="{{ include.project.alt }}">
   </div>
-  <div class="project-copy"><span>{{ include.project.tag }}</span><{{ heading }}>{{ include.project.title }}</{{ heading }}><p>{{ include.project.body }}</p><a class="card-link" href="{{ include.url }}">{{ include.label }} <span aria-hidden="true">→</span></a></div>
+  <div class="project-copy"><span>{{ include.project.tag }}</span><{{ heading }}>{{ include.project.title }}</{{ heading }}><p>{{ include.project.body }}</p><a class="card-link" href="{{ include.url }}" aria-label="{{ include.label | escape }} · {{ include.project.tag | escape }}">{{ include.label }} <span aria-hidden="true">→</span></a></div>
 </article>

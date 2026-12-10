@@ -5,6 +5,11 @@ it:
     message: "Come possiamo aiutarti?"
     privacy: "Come trattiamo i dati della richiesta"
     submit: "Invia la richiesta"
+    email_subject: "Richiesta consulenza AbitareSmart"
+    email_action: "Scrivi a"
+    copy_email: "Copia indirizzo"
+    copied: "Indirizzo copiato."
+    copy_failed: "Puoi selezionare e copiare l’indirizzo qui sopra."
   post:
     updated: "Aggiornato il"
   code: "IT"
@@ -21,6 +26,7 @@ it:
     journal: "Journal"
     contact: "Parliamone"
     menu: "Apri il menu"
+    close: "Chiudi il menu"
   hero:
     eyebrow: "Domotica umana · Progettata in Italia"
     title_1: "La tecnologia"
@@ -40,6 +46,9 @@ it:
     lights: "Luci"
     security: "Sicurezza"
     secure: "Protetta"
+    off_label: "Spento"
+    disarmed: "Disattivata"
+    temperature: "21,5 °C"
     rooms: "8 ambienti"
   demo:
     title: "Prova i comandi di una casa smart."
@@ -184,6 +193,11 @@ en:
     message: "How can we help?"
     privacy: "How we handle your enquiry data"
     submit: "Send your enquiry"
+    email_subject: "AbitareSmart consultation request"
+    email_action: "Email"
+    copy_email: "Copy email address"
+    copied: "Email address copied."
+    copy_failed: "You can select and copy the email address above."
   post:
     updated: "Updated"
   code: "EN"
@@ -200,6 +214,7 @@ en:
     journal: "Journal"
     contact: "Let’s talk"
     menu: "Open menu"
+    close: "Close menu"
   hero:
     eyebrow: "Human home automation · Designed in Italy"
     title_1: "Technology,"
@@ -219,6 +234,9 @@ en:
     lights: "Lights"
     security: "Security"
     secure: "Protected"
+    off_label: "Off"
+    disarmed: "Disarmed"
+    temperature: "21.5 °C"
     rooms: "8 rooms"
   demo:
     title: "Try the controls of a smart home."

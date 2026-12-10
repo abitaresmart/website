@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - redesign-original-brand
 
 jobs:
   github-pages:
@@ -24,7 +25,15 @@ jobs:
           enable_cache: true
         env:
           JEKYLL_ENV: production
+      - name: Check rendered UI in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/abitaresmart-ui" --no-audit --no-fund playwright-core@1.56.1
+          python3 -m http.server 4000 --bind 127.0.0.1 --directory _site &
+          trap 'kill "$!"' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent --output /dev/null http://127.0.0.1:4000/
+          NODE_PATH="$RUNNER_TEMP/abitaresmart-ui/node_modules" node tools/check_ui.cjs
       - name: Deploy
+        if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }} 

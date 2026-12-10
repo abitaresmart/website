@@ -1,34 +1,33 @@
-document.documentElement.classList.remove("no-js");
-
 const header = document.querySelector("[data-header]");
 const menuButton = document.querySelector("[data-menu-toggle]");
 const menu = document.querySelector("[data-menu]");
 
-const closeMenu = () => {
-  if (!menuButton || !menu) return;
-  menuButton.setAttribute("aria-expanded", "false");
-  menu.classList.remove("is-open");
-  document.body.classList.remove("menu-open");
-};
-
 if (menuButton && menu) {
-  menuButton.addEventListener("click", () => {
-    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    menu.classList.toggle("is-open", !isOpen);
-    document.body.classList.toggle("menu-open", !isOpen);
-  });
+  function setMenuOpen(open) {
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? menuButton.dataset.closeLabel : menuButton.dataset.openLabel);
+    menu.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+  }
 
-  menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-      closeMenu();
+  menuButton.addEventListener("click", () => setMenuOpen(!menu.classList.contains("is-open")));
+  menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
+  document.addEventListener("pointerdown", event => {
+    if (menu.classList.contains("is-open") && !header.contains(event.target)) setMenuOpen(false);
+  });
+  header.addEventListener("focusout", event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
+  });
+  window.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.classList.contains("is-open")) {
+      setMenuOpen(false);
       menuButton.focus();
     }
   });
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) closeMenu();
+    if (window.innerWidth > 900 && menu.classList.contains("is-open")) setMenuOpen(false);
   });
+  document.documentElement.classList.remove("no-js");
 }
 
 const scrollTopButton = document.querySelector("[data-scroll-top]");
@@ -94,57 +93,76 @@ header?.addEventListener("focusin", () => header.classList.remove("is-hidden"));
 
 scrollTopButton?.addEventListener("click", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelector(".skip-link").focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 });
 
-const revealElements = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -5%" },
-  );
-  revealElements.forEach((element) => revealObserver.observe(element));
-} else {
-  revealElements.forEach((element) => element.classList.add("is-visible"));
-}
+document.querySelectorAll("[data-home-panel]").forEach(panel => {
+  const sceneToggle = panel.querySelector("[data-scene-toggle]");
+  const sceneLabel = panel.querySelector("[data-scene-label]");
+  const activeScene = sceneLabel.textContent;
+  const controls = panel.querySelectorAll("[data-room-control]");
 
-document.querySelectorAll("[data-room-control]").forEach((control) => {
-  control.disabled = false;
-  const output = control.querySelector("[data-state]");
-  const activeClass = control.classList.contains("is-secure") ? "is-secure" : "is-on";
-  if (output) output.dataset.value = output.textContent;
-  control.addEventListener("click", () => {
-    const active = control.getAttribute("aria-pressed") === "true";
-    control.setAttribute("aria-pressed", String(!active));
-    control.classList.toggle(activeClass, !active);
-    if (output) output.textContent = active ? "—" : output.dataset.value;
-  });
-});
+  function setScene(active) {
+    sceneToggle.setAttribute("aria-pressed", String(active));
+    sceneToggle.classList.toggle("is-on", active);
+    sceneLabel.textContent = active ? activeScene : sceneLabel.dataset.inactive;
+  }
 
-const sceneToggle = document.querySelector("[data-scene-toggle]");
-if (sceneToggle) {
-  sceneToggle.disabled = false;
-  const sceneLabel = document.querySelector("[data-scene-label]");
-  const activeLabel = sceneLabel.textContent;
-  sceneToggle.addEventListener("click", () => {
-    const active = sceneToggle.getAttribute("aria-pressed") === "true";
-    sceneToggle.setAttribute("aria-pressed", String(!active));
-    sceneToggle.classList.toggle("is-on", !active);
-    sceneLabel.textContent = active ? sceneLabel.dataset.inactive : activeLabel;
-  });
-}
+  function setControl(control, active) {
+    const state = control.querySelector("[data-state]");
+    control.setAttribute("aria-pressed", String(active));
+    control.classList.toggle(control.dataset.activeClass, active);
+    state.textContent = active ? state.dataset.active : state.dataset.inactive;
+  }
 
-document.querySelectorAll(".faq-list details").forEach((detail) => {
-  detail.addEventListener("toggle", () => {
-    if (!detail.open) return;
-    document.querySelectorAll(".faq-list details[open]").forEach((openDetail) => {
-      if (openDetail !== detail) openDetail.removeAttribute("open");
+  controls.forEach(control => {
+    const state = control.querySelector("[data-state]");
+    state.dataset.active = state.textContent;
+    control.dataset.activeClass = control.classList.contains("is-secure") ? "is-secure" : "is-on";
+    control.disabled = false;
+    control.addEventListener("click", () => {
+      setControl(control, control.getAttribute("aria-pressed") !== "true");
+      setScene(false);
     });
   });
+  sceneToggle.disabled = false;
+  sceneToggle.addEventListener("click", () => {
+    const active = sceneToggle.getAttribute("aria-pressed") !== "true";
+    if (active) controls.forEach(control => setControl(control, true));
+    setScene(active);
+  });
 });
+
+const contents = document.querySelector(".article-contents");
+if (contents) {
+  const headings = document.querySelectorAll('[itemprop="articleBody"] :is(h2, h3)[id]');
+  if (headings.length > 2) {
+    const list = contents.querySelector("ol");
+    headings.forEach(heading => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = "#" + encodeURIComponent(heading.id);
+      link.textContent = heading.textContent;
+      item.append(link);
+      list.append(item);
+    });
+    contents.hidden = false;
+  }
+}
+
+const copyEmail = document.querySelector("[data-copy-email]");
+if (copyEmail && navigator.clipboard?.writeText) {
+  const actions = copyEmail.closest(".contact-email-actions");
+  const email = new URL(actions.querySelector("a").href).pathname;
+  const status = actions.querySelector('[role="status"]');
+  copyEmail.hidden = false;
+  copyEmail.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      status.textContent = status.dataset.copied;
+    } catch {
+      status.textContent = status.dataset.failed;
+    }
+  });
+}
