@@ -1,7 +1,7 @@
 {% assign heading = include.heading | default: "h3" %}
 <ol class="method-steps">
   {% for step in include.steps %}
-  <li class="reveal" data-delay="{{ forloop.index0 }}">
+  <li>
     <span>{{ step.number }}</span><div><{{ heading }}>{{ step.title }}</{{ heading }}><p>{{ step.body }}</p></div>
   </li>
   {% endfor %}

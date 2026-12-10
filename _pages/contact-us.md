@@ -8,7 +8,7 @@ permalink: /contatti/
 translation_url: /en/contact/
 ---
 <section class="page-hero">
-  <div class="container reveal">
+  <div class="container">
     <p class="eyebrow"><span></span>Contatti</p>
     <h1>Cominciamo da una conversazione.</h1>
     <p>Che tu abbia una planimetria, una casa già piena di dispositivi o soltanto un’idea, possiamo partire da lì.</p>
@@ -16,22 +16,22 @@ translation_url: /en/contact/
 </section>
 <section class="page-content">
   <div class="container contact-grid">
-    <article class="contact-card reveal">
+    <article class="contact-card">
       <p class="eyebrow eyebrow-light"><span></span>Prima consulenza</p>
       <h2>Raccontaci spazi, abitudini e priorità.</h2>
-      <p>Scrivici cosa vuoi migliorare, in che fase si trova il progetto e quali dispositivi sono già presenti. Ti risponderemo con le prime domande utili e il passo successivo più sensato.</p>
+      <p>Indica dove si trova la casa e cosa vorresti migliorare. Di solito rispondiamo entro due giorni lavorativi.</p>
       {% include contact-form.html %}
-      <a class="button {% if site.contact_form_endpoint %}contact-email{% else %}button-primary{% endif %}" href="mailto:info@abitaresmart.com?subject=Richiesta%20consulenza%20AbitareSmart">Scrivi a info@abitaresmart.com<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></a>
+      {% include contact-email.html %}
     </article>
-    <article class="contact-card reveal" data-delay="1">
+    <article class="contact-card">
       <p class="eyebrow"><span></span>Cosa includere</p>
       <h2>Tre cose bastano.</h2>
-      <p><strong>01</strong> Comune, tipo e dimensione della casa.</p>
-      <p><strong>02</strong> Il problema che vuoi risolvere per primo.</p>
-      <p><strong>03</strong> La fase del progetto e una tempistica indicativa.</p>
-      <hr>
-      <p>Nella prima conversazione, senza impegno, chiariremo le priorità e i vincoli del progetto. Indica il comune dell’immobile: ti confermeremo se possiamo intervenire sul posto, quali attività si possono svolgere a distanza e chi seguirà l’installazione. Se il progetto è adatto, ti proporremo il prossimo passo.</p>
-      <p>Rispondiamo normalmente entro due giorni lavorativi.</p>
+      <ol class="contact-checklist">
+        <li>Comune, tipo di abitazione e dimensioni indicative.</li>
+        <li>La prima cosa che vuoi migliorare e i dispositivi che usi già.</li>
+        <li>Fase del progetto ed eventuali scadenze.</li>
+      </ol>
+      <p>Nel primo confronto definiamo le priorità e verifichiamo quali attività possiamo seguire a distanza o sul posto.</p>
     </article>
   </div>
 </section>

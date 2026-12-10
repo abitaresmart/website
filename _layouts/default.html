@@ -3,9 +3,10 @@
   {%- include head.html -%}
   <body id="top" class="{% if page.home %}home-page{% endif %}">
     {%- include nav.html -%}
-    <main id="main-content">{{ content }}</main>
+    <main id="main-content" tabindex="-1">{{ content }}</main>
     {%- include footer.html -%}
-    <button class="scroll-top" type="button" data-scroll-top aria-label="{{ t.footer.back_top }}">
+    {% assign locale = page.lang | default: site.lang %}
+    <button class="scroll-top" type="button" data-scroll-top aria-label="{{ site.data.i18n[locale].footer.back_top }}">
       <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg>
     </button>
   </body>

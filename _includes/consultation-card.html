@@ -1,5 +1,5 @@
 {% assign heading = include.heading | default: "h2" %}
-<div class="cta-card reveal">
+<div class="cta-card">
   <div class="cta-copy"><p class="eyebrow eyebrow-light"><span></span>{{ include.cta.eyebrow }}</p><{{ heading }}>{{ include.cta.title }}</{{ heading }}><p>{{ include.cta.body }}</p></div>
   <div class="cta-action">
     <a class="button button-primary" href="{{ include.url }}">{{ include.cta.button }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></a>

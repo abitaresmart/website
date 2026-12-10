@@ -14,15 +14,15 @@
   <div class="room-stats">
     <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control disabled>
       <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-light"></use></svg>
-      <span>{{ include.hero.lights }}</span><strong data-state>72%</strong>
+      <span>{{ include.hero.lights }}</span><strong data-state data-inactive="0%">72%</strong>
     </button>
     <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control disabled>
       <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-climate"></use></svg>
-      <span>{{ include.hero.climate }}</span><strong data-state>21.5°</strong>
+      <span>{{ include.hero.climate }}</span><strong data-state data-inactive="{{ include.hero.off_label }}">{{ include.hero.temperature }}</strong>
     </button>
     <button type="button" class="room-stat is-secure" aria-pressed="true" data-room-control disabled>
       <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-lock"></use></svg>
-      <span>{{ include.hero.security }}</span><strong data-state>{{ include.hero.secure }}</strong>
+      <span>{{ include.hero.security }}</span><strong data-state data-inactive="{{ include.hero.disarmed }}">{{ include.hero.secure }}</strong>
     </button>
   </div>
 </div>
