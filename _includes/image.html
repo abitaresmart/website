@@ -1,2 +1,4 @@
-![{{ include.description }}]({{ site.url }}{{ include.url }})
-*{{ include.description }}*{:.block}{:.text-base}{:.text-center}{:.w-full}
+<figure>
+  <img src="{{ include.url | relative_url }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" decoding="async" alt="{{ include.description | escape }}">
+  <figcaption>{{ include.description | escape }}</figcaption>
+</figure>

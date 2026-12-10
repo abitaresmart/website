@@ -1,0 +1,189 @@
+{% assign guide = site.data.brand_guide[page.lang] %}
+{% assign labels = site.data.i18n[page.lang] %}
+{% assign localized_posts = site.posts | where: "lang", page.lang %}
+{% assign demo_post = localized_posts | first %}
+{% if page.lang == "en" %}
+  {% assign home = "/en/" %}
+  {% assign contact = "/en/contact/" %}
+  {% assign journal = "/en/journal/" %}
+{% else %}
+  {% assign home = "/" %}
+  {% assign contact = "/contatti/" %}
+  {% assign journal = "/blog/" %}
+{% endif %}
+<div class="brand-guide">
+  <header class="brand-guide-hero">
+    <div class="container brand-guide-hero-grid">
+      <div>
+        <p class="eyebrow eyebrow-light"><span></span>{{ guide.eyebrow }}</p>
+        <h1>{{ guide.title }}</h1>
+        <p>{{ guide.intro }}</p>
+      </div>
+      <img src="/assets/img/brand/abitaresmart-logo-icon-512.png" alt="" width="512" height="512" fetchpriority="high">
+    </div>
+  </header>
+
+  <nav class="container brand-guide-index" aria-label="{{ guide.navigation }}">
+    <a class="text-link" href="#identita">{{ guide.identity }}</a>
+    <a class="text-link" href="#logo">{{ guide.logo }}</a>
+    <a class="text-link" href="#tipografia">{{ guide.typography }}</a>
+    <a class="text-link" href="#palette">{{ guide.palette }}</a>
+    <a class="text-link" href="#immagini">{{ guide.imagery }}</a>
+    <a class="text-link" href="#componenti">{{ guide.components }}</a>
+    <a class="text-link" href="#layout">{{ guide.layout }}</a>
+  </nav>
+
+  <div class="container brand-guide-body">
+    <section class="brand-guide-section" id="identita">
+      <h2>{{ guide.identity }}</h2>
+      <p class="brand-guide-promise">{{ guide.promise }}</p>
+      <p>{{ guide.positioning }}</p>
+      <p>{{ guide.voice }}</p>
+    </section>
+
+    <section class="brand-guide-section" id="logo">
+      <h2>{{ guide.logo }}</h2>
+      <p>{{ guide.logo_note }}</p>
+      <div class="brand-guide-grid">
+        <figure class="brand-logo-sample">
+          {% include brand-lockup.html %}
+          <figcaption>{{ guide.light }}</figcaption>
+        </figure>
+        <figure class="brand-logo-sample brand-surface-inverse">
+          {% include brand-lockup.html inverse=true %}
+          <figcaption>{{ guide.dark }}</figcaption>
+        </figure>
+      </div>
+      <p>{{ guide.logo_rules }}</p>
+      <div class="brand-guide-actions">
+        <a class="button button-dark" href="/assets/img/brand/abitaresmart-logo-icon-512.png" download>{{ guide.download }}</a>
+        <a class="text-link" href="/assets/img/favicons/favicon-96x96.png" download>{{ guide.favicon }}</a>
+        <a class="text-link" href="/assets/img/favicons/web-app-manifest-512x512.png" download>{{ guide.app_icon }}</a>
+      </div>
+    </section>
+
+    <section class="brand-guide-section" id="tipografia">
+      <h2>{{ guide.typography }}</h2>
+      <p>{{ guide.type_note }}</p>
+      <div class="brand-guide-grid">
+        <div class="brand-specimen">
+          <p class="eyebrow">Manrope</p>
+          <p class="brand-type-display">{{ guide.type_display }}</p>
+          <p>{{ guide.type_body }}</p>
+        </div>
+        <div class="brand-specimen">
+          <p class="eyebrow">DM Mono</p>
+          <p class="brand-type-mono">{{ guide.type_meta }}</p>
+          <p class="brand-type-mono">Aa Bb Cc · 0123456789</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-guide-section" id="palette">
+      <h2>{{ guide.palette }}</h2>
+      <p>{{ guide.palette_note }}</p>
+      <ul class="brand-palette">
+        {% for color in site.data.brand_palette.colors %}
+        <li>
+          <div class="brand-swatch brand-swatch-{{ color.token }}" aria-hidden="true"></div>
+          <strong>{{ color.name }}</strong>
+          <code>{{ color.hex }}</code>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="brand-guide-section" id="immagini">
+      <h2>{{ guide.imagery }}</h2>
+      <div class="brand-guide-grid">
+        <img class="brand-imagery" src="/assets/img/redesign/hero-smart-home-768.webp" srcset="/assets/img/redesign/hero-smart-home-768.webp 768w, /assets/img/redesign/hero-smart-home.webp 1536w" sizes="(max-width: 680px) 94vw, 50vw" width="1536" height="1024" loading="lazy" alt="{{ labels.hero.image_alt }}">
+        <div>
+          <p>{{ guide.image_note }}</p>
+          <p>{{ guide.icon_note }}</p>
+          <div class="brand-icon-strip" aria-hidden="true">
+            {% assign icons = "light,climate,lock,leaf,connect,compass" | split: "," %}
+            {% for icon in icons %}<span class="icon-box"><svg class="icon"><use href="/assets/img/icons.svg#icon-{{ icon }}"></use></svg></span>{% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-guide-section" id="componenti">
+      <h2>{{ guide.components }}</h2>
+      <p>{{ guide.components_note }}</p>
+
+      <section class="brand-component">
+        <h3>{{ guide.actions }}</h3>
+        <p>{{ guide.actions_note }}</p>
+        <div class="brand-guide-actions">
+          <a class="button button-primary" href="{{ contact }}">{{ labels.cta.button }}</a>
+          <a class="button button-dark button-small" href="{{ home }}#services">{{ labels.nav.services }}</a>
+          <a class="text-link" href="{{ journal }}">{{ labels.journal.all }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow"></use></svg></a>
+        </div>
+      </section>
+
+      <section class="brand-component">
+        <h3>{{ guide.panels }}</h3>
+        <p>{{ guide.panels_note }}</p>
+        <div class="brand-guide-grid">
+          <div class="brand-specimen">
+            {% include home-panel.html hero=labels.hero %}
+          </div>
+          <div class="brand-specimen brand-faq-sample">
+            {% assign faq_items = labels.faq.items | slice: 0, 2 %}
+            {% include faq-list.html items=faq_items %}
+          </div>
+        </div>
+      </section>
+
+      <section class="brand-component">
+        <h3>{{ guide.benefits }}</h3>
+        <p>{{ guide.benefits_note }}</p>
+        {% include proof-strip.html proof=labels.proof %}
+        <div class="brand-guide-grid">
+          {% assign benefit = labels.why.cards | first %}
+          {% include benefit-card.html heading="h4" card=benefit %}
+          <div class="brand-service-sample brand-surface-inverse">
+            {% assign service = labels.services.list | first %}
+            {% include service-card.html heading="h4" service=service %}
+          </div>
+        </div>
+        {% assign steps = labels.method.steps | slice: 0, 2 %}
+        <div class="brand-specimen brand-method-sample">
+          {% include method-steps.html heading="h4" steps=steps %}
+        </div>
+      </section>
+
+      <section class="brand-component">
+        <h3>{{ guide.editorial }}</h3>
+        <p>{{ guide.editorial_note }}</p>
+        <div class="brand-guide-grid">
+          {% assign project = labels.projects.list | first %}
+          {% include project-card.html heading="h4" project=project index=1 url=contact label=labels.projects.view %}
+          {% if demo_post %}{% include journal-card.html heading="h4" post=demo_post labels=labels.journal excerpt=true %}{% endif %}
+        </div>
+        <div class="brand-specimen prose brand-prose-sample">
+          <blockquote><p>{{ guide.type_body }}</p></blockquote>
+          <p><a href="{{ journal }}">{{ labels.journal.all }}</a></p>
+        </div>
+      </section>
+
+      <section class="brand-component">
+        <h3>{{ guide.contact }}</h3>
+        <p>{{ guide.contact_note }}</p>
+        <div class="brand-specimen brand-surface-inverse brand-form-sample">
+          <fieldset class="contact-form" disabled>
+            {% include contact-fields.html labels=labels.contact %}
+            <button type="button" class="button button-primary" disabled>{{ labels.contact.submit }}</button>
+          </fieldset>
+        </div>
+        {% include consultation-card.html heading="h4" cta=labels.cta url=contact %}
+      </section>
+    </section>
+
+    <section class="brand-guide-section" id="layout">
+      <h2>{{ guide.layout }}</h2>
+      <p>{{ guide.layout_note }}</p>
+    </section>
+  </div>
+</div>

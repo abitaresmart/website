@@ -1,0 +1,9 @@
+{% assign contact = site.data.i18n[page.lang].contact %}
+{% if site.contact_form_endpoint %}
+<form class="contact-form" method="post" action="{{ site.contact_form_endpoint | escape }}">
+  <input type="hidden" name="language" value="{{ page.lang }}">
+  {% include contact-fields.html labels=contact %}
+  <p><a href="{{ page.privacy_url }}">{{ contact.privacy }}</a></p>
+  <button class="button button-primary" type="submit">{{ contact.submit }}</button>
+</form>
+{% endif %}

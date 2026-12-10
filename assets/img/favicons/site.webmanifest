@@ -1,3 +1,7 @@
+---
+---
+{% assign manifest_ink = site.data.brand_palette.colors | where: "token", "ink" | first %}
+{% assign manifest_canvas = site.data.brand_palette.colors | where: "token", "canvas" | first %}
 {
   "name": "AbitareSmart",
   "short_name": "AbitareSmart",
@@ -15,7 +19,7 @@
       "purpose": "any maskable"
     }
   ],
-  "theme_color": "#0B211F",
-  "background_color": "#F7F4EC",
+  "theme_color": "{{ manifest_ink.hex }}",
+  "background_color": "{{ manifest_canvas.hex }}",
   "display": "standalone"
 }

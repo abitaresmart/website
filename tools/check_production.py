@@ -1,0 +1,39 @@
+"""Check the published routes and the legacy redirects emitted by Jekyll."""
+
+import re
+from pathlib import Path
+from urllib.request import urlopen
+from xml.etree import ElementTree
+
+ORIGIN = "https://abitaresmart.com"
+
+
+def fetch(route):
+    with urlopen(ORIGIN + route, timeout=15) as response:
+        return response.geturl(), response.read().decode("utf-8")
+
+
+sitemap = ElementTree.fromstring(fetch("/sitemap.xml")[1])
+indexed = {entry.text for entry in sitemap.findall(".//{*}loc")}
+routes = {
+    "/": "it", "/en/": "en", "/contatti/": "it", "/en/contact/": "en",
+    "/blog/": "it", "/en/journal/": "en", "/chi-siamo/": "it", "/en/about/": "en",
+    "/brand/": "it", "/en/brand/": "en",
+    "/privacy/": "it", "/en/privacy/": "en", "/termini/": "it", "/en/terms/": "en",
+}
+for route, language in routes.items():
+    _, html = fetch(route)
+    assert re.search(rf'<html\s[^>]*\blang=["\']?{language}(?=["\'\s>])', html), route
+    assert ORIGIN + route in indexed, f"Missing from sitemap: {route}"
+
+for file in sorted(Path("_pages/legacy").rglob("*.html")):
+    legacy, target = re.search(
+        r"^permalink: (.+)\nredirect_to: (.+)$", file.read_text(), re.M
+    ).groups()
+    final, html = fetch(legacy)
+    assert final == ORIGIN + target or re.search(
+        r'url=\s*' + re.escape(target) + r'(?=["\'\s>])', html
+    ), f"Missing redirect from {legacy} to {target}"
+    assert ORIGIN + legacy not in indexed, f"Legacy URL listed in sitemap: {legacy}"
+
+print("Production routes, sitemap and legacy redirects passed.")

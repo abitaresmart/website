@@ -1,10 +1,13 @@
 ---
 layout: post
 lang: it
-title: "Guida introduttiva ad Apple Homekit"
+title: "Guida introduttiva ad Apple HomeKit"
 excerpt: "Una guida completa per iniziare a utilizzare Apple HomeKit e l’app Apple Casa. Dalla configurazione alle scene e all’automazione domestica."
 image: /assets/img/blog/1-homekit.png
 category: "Ecosistemi"
+last_modified_at: 2026-12-10
+author: AbitareSmart
+contact_label: "Valuta la compatibilità dei tuoi dispositivi"
 read_time: 9
 translation_url: /en/journal/getting-started-with-apple-home/
 ---
@@ -19,11 +22,13 @@ L’app Casa funge da centro di controllo intuitivo, permettendo di gestire in m
 
 L’app Casa offre funzioni avanzate di automazione che consentono ai dispositivi di interagire tra loro in base all’ora, alla posizione o all’attività dei sensori. Questa funzionalità non solo aumenta la comodità, ma favorisce anche l’efficienza energetica ottimizzando le prestazioni dell’ecosistema smart della tua abitazione.
 
-{% include image.html url="/assets/img/blog/blog-1/casa-1.webp" description="Figura 1 - App Casa di Apple" %}
+{% include image.html url="/assets/img/blog/blog-1/casa-1.webp" width="2186" height="1434" description="Figura 1 - App Casa di Apple" %}
 
 ### Accesso remoto ad Apple Casa
 
-L’accesso remoto tramite un Home Hub ([Apple TV](https://www.apple.com/it/apple-tv/), [HomePod](https://www.apple.com/it/homepod/) o iPad) consente di monitorare e controllare la casa da qualsiasi luogo. Inoltre, grazie all’integrazione con Siri, puoi gestire la tua casa intelligente a mani libere con i comandi vocali.
+Per le versioni attuali di Apple Home, consulta i [requisiti ufficiali degli hub domestici](https://support.apple.com/it-it/102287).
+
+L’accesso remoto tramite un Home Hub ([Apple TV](https://www.apple.com/it/apple-tv/), [HomePod](https://www.apple.com/it/homepod/)) consente di monitorare e controllare la casa da qualsiasi luogo. Inoltre, grazie all’integrazione con Siri, puoi gestire la tua casa intelligente a mani libere con i comandi vocali.
 
 Il processo è suddiviso in quattro fasi principali:
 
@@ -60,7 +65,7 @@ Se sei alle prime armi, la buona notizia è che alcuni prodotti Apple HomeKit si
 
 L’interfaccia dell’app Casa mostra in alto i sensori, seguiti dalle scene create e dai controlli per ogni stanza. Se hai appena iniziato, concentrati sui pulsanti di controllo principali, rappresentati da grandi riquadri in ogni ambiente. All’inizio la schermata potrebbe sembrare vuota, ma si popolerà man mano che aggiungi accessori.
 
-{% include image.html url="/assets/img/blog/blog-1/casa-2.webp" description="Figura 2 - Accessori Smart su App Casa" %}
+{% include image.html url="/assets/img/blog/blog-1/casa-2.webp" width="2186" height="1434" description="Figura 2 - Accessori Smart su App Casa" %}
 
 ### Scene in Apple Casa
 
@@ -75,7 +80,7 @@ Esempi di scene:
 
 Con l’esperienza, potrai personalizzare e creare nuove scene per diversi momenti o atmosfere, come Natale o lettura.
 
-{% include image.html url="/assets/img/blog/blog-1/casa-3.webp" description="Figura 3 - Scene suggerite" %}
+{% include image.html url="/assets/img/blog/blog-1/casa-3.webp" width="2186" height="1434" description="Figura 3 - Scene suggerite" %}
 
 ### Automazione in Apple Casa
 
@@ -91,7 +96,7 @@ Esempi di automazioni:
 - Basate sulla posizione – Si attivano quando una persona arriva o lascia casa.  
 - Basate sui sensori – Rispondono a input come temperatura o movimento (es. accendere una luce per 5 minuti se viene rilevato movimento di notte).
 
-Le automazioni richiedono un Home Hub (Apple TV, HomePod o iPad) per funzionare anche in tua assenza. Si consiglia Apple TV o HomePod per prestazioni ottimali.
+Configura una Apple TV compatibile o un HomePod come hub domestico per far funzionare le automazioni anche quando sei fuori casa.
 
 ### Conclusione
 

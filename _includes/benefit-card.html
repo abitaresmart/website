@@ -1,0 +1,8 @@
+{% assign heading = include.heading | default: "h3" %}
+<article class="bento-card bento-{{ include.card.class }} reveal" data-delay="{{ include.delay }}">
+  <div class="bento-top"><span>{{ include.card.number }}</span><div class="icon-box"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-{{ include.card.icon }}"></use></svg></div></div>
+  <div class="bento-copy"><p class="micro-label">{{ include.card.meta }}</p><{{ heading }}>{{ include.card.title }}</{{ heading }}><p>{{ include.card.body }}</p></div>
+  {% if include.card.class == "security" %}
+  <div class="network-art" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
+  {% endif %}
+</article>

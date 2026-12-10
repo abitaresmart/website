@@ -58,3 +58,7 @@ exclude:
   - assets/img/blog/thumb
   - .gitignore
   - vendor
+  - tools
+  - docs
+
+# contact_form_endpoint: https://your-approved-endpoint.example/enquiries

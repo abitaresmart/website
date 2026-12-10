@@ -24,6 +24,10 @@ The goal is not to fill a house with products. It is to make the necessary parts
 
 Home automation touches data, habits, and important physical functions. That is why the network, access, updates, local processing, and continuity are considered during design. Privacy is not a mode to enable later.
 
+## What we bring to a project
+
+Home automation design defines how lighting, climate and access should work together. Cybersecurity informs the network, access controls and decisions about which functions need to remain available locally.
+
 ## A relationship that continues
 
 A system changes once people live with it. After installation, we review real behaviour, refine scenes and automations, and remain available for maintenance, updates, and new needs.

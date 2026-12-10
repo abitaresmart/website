@@ -24,6 +24,10 @@ L’obiettivo non è riempire una casa di prodotti. È far dialogare bene ciò c
 
 La domotica tocca dati, abitudini e funzioni importanti della casa. Per questo consideriamo rete, accessi, aggiornamenti, elaborazione locale e continuità già durante la progettazione. La privacy non è una modalità da attivare dopo.
 
+## Competenze sul progetto
+
+La progettazione domotica definisce come luci, clima e accessi devono funzionare insieme. La sicurezza informatica guida le scelte sulla rete, sugli accessi e sulle funzioni che devono restare disponibili in locale.
+
 ## Un rapporto che continua
 
 Una casa cambia quando viene vissuta. Dopo l’installazione verifichiamo il comportamento reale, affiniamo scenari e automazioni e restiamo disponibili per manutenzione, aggiornamenti e nuove esigenze.

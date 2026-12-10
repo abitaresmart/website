@@ -4,6 +4,7 @@
   {% assign home_url = "/en/" %}
   {% assign journal_url = "/en/journal/" %}
   {% assign about_url = "/en/about/" %}
+  {% assign brand_url = "/en/brand/" %}
   {% assign contact_url = "/en/contact/" %}
   {% assign privacy_url = "/en/privacy/" %}
   {% assign terms_url = "/en/terms/" %}
@@ -11,6 +12,7 @@
   {% assign home_url = "/" %}
   {% assign journal_url = "/blog/" %}
   {% assign about_url = "/chi-siamo/" %}
+  {% assign brand_url = "/brand/" %}
   {% assign contact_url = "/contatti/" %}
   {% assign privacy_url = "/privacy/" %}
   {% assign terms_url = "/termini/" %}
@@ -18,10 +20,7 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a class="brand brand-footer" href="{{ home_url }}">
-        <img src="/assets/img/brand/abitaresmart-logo-icon-96.png" width="48" height="48" alt="">
-        <span>Abitare<span>Smart</span></span>
-      </a>
+      {% include brand-lockup.html url=home_url inverse=true %}
       <p>{{ t.footer.claim }}</p>
       <a class="social-link" href="https://instagram.com/abitaresmart" rel="me noreferrer" target="_blank">
         <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-instagram"></use></svg>Instagram
@@ -29,7 +28,7 @@
     </div>
     <div class="footer-column">
       <h2>{{ t.footer.explore }}</h2>
-      <a href="{{ home_url }}#solutions">{{ t.nav.services }}</a>
+      <a href="{{ home_url }}#services">{{ t.nav.services }}</a>
       <a href="{{ home_url }}#method">{{ t.nav.method }}</a>
       <a href="{{ home_url }}#projects">{{ t.nav.projects }}</a>
       <a href="{{ journal_url }}">{{ t.nav.journal }}</a>
@@ -37,6 +36,7 @@
     <div class="footer-column">
       <h2>{{ t.footer.company }}</h2>
       <a href="{{ about_url }}">{{ t.footer.about }}</a>
+      <a href="{{ brand_url }}"{% if page.url == brand_url %} aria-current="page"{% endif %}>Brand</a>
       <a href="{{ contact_url }}">{{ t.footer.contact }}</a>
       <a href="mailto:info@abitaresmart.com">info@abitaresmart.com</a>
     </div>
