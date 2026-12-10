@@ -25,9 +25,9 @@ it:
     eyebrow: "Domotica umana · Progettata in Italia"
     title_1: "La tecnologia"
     title_2: "si fa casa."
-    body: "Progettiamo case intelligenti che sembrano semplicemente case: più comode, più sicure e davvero tue. Senza vincoli di marca, senza complicazioni."
+    body: "Progettiamo e integriamo luci, clima e sicurezza in un unico sistema, su misura per la tua casa e senza vincoli di marca."
     primary: "Raccontaci la tua casa"
-    secondary: "Scopri il metodo"
+    secondary: "Vedi gli esempi"
     note: "Prima consulenza conoscitiva, senza impegno"
     image_alt: "Interno contemporaneo con tecnologia smart integrata in modo discreto"
     panel_title: "Demo · Casa"
@@ -41,6 +41,9 @@ it:
     security: "Sicurezza"
     secure: "Protetta"
     rooms: "8 ambienti"
+  demo:
+    title: "Prova i comandi di una casa smart."
+    body: "Accendi le luci, cambia lo stato del clima o prova una scena. I controlli mostrano come puoi riconoscere a colpo d’occhio cosa è attivo."
   proof:
     label: "Un solo sistema, tutto in armonia"
     items:
@@ -203,7 +206,7 @@ en:
     title_2: "made at home."
     body: "We design intelligent homes that simply feel like home: more comfortable, more secure, and unmistakably yours. No brand lock-in. No needless complexity."
     primary: "Tell us about your home"
-    secondary: "See our method"
+    secondary: "See what’s possible"
     note: "A no-obligation first conversation"
     image_alt: "Contemporary interior with discreetly integrated smart-home technology"
     panel_title: "Demo · Home"
@@ -217,6 +220,9 @@ en:
     security: "Security"
     secure: "Protected"
     rooms: "8 rooms"
+  demo:
+    title: "Try the controls of a smart home."
+    body: "Switch the lights, change the climate setting or try a scene. The controls show what’s active at a glance."
   proof:
     label: "One system, everything in harmony"
     items:
