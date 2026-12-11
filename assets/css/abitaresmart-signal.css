@@ -255,8 +255,13 @@ h3 {
   transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.button:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+  .button:not(:disabled):active {
+    transform: translateY(0);
+  }
 }
 
 .button-primary {
@@ -2381,9 +2386,22 @@ main > section[id],
   gap: clamp(24px, 5vw, 72px);
 }
 
-.journey-list article {
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--color-line-inverse);
+.journey-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 3vw, 38px);
+  border: 1px solid var(--color-line-inverse);
+  border-radius: var(--radius);
+  background: var(--color-ink-soft);
+}
+
+.journey-choice:is(:hover, :focus-visible) {
+  border-color: var(--color-secondary-soft);
+}
+
+.journey-choice h3 {
+  margin-bottom: 12px;
 }
 
 .journey-list h3 {
@@ -2395,9 +2413,28 @@ main > section[id],
   color: var(--color-text-inverse-muted);
 }
 
-.journey-list .text-link,
-.journey-list .text-link:hover {
+.journey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: auto;
+  padding-top: 8px;
   color: var(--color-primary);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-choice, .scene-toggle::before {
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .journey-link > span {
+    transition: transform 160ms ease;
+  }
+
+  .journey-choice:is(:hover, :focus-visible) .journey-link > span {
+    transform: translateX(4px);
+  }
 }
 
 .service-detail .prose {
@@ -2449,4 +2486,37 @@ main > section[id],
   color: var(--color-ink);
   background: var(--color-white);
   font: inherit;
+}
+
+.service-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.service-intro h1 {
+  font-size: clamp(2.5rem, 5.3vw, 5.25rem);
+}
+
+.service-intro img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+@media (max-width: 760px) {
+  .service-hero {
+    padding-block: 40px;
+  }
+
+  .service-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-intro img {
+    aspect-ratio: 2 / 1;
+  }
 }

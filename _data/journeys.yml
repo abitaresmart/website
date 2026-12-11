@@ -10,12 +10,14 @@ it:
   reply: "Lavoriamo principalmente a Milano e valutiamo altre zone d’Italia su richiesta. Indica il comune e la prima decisione da prendere. Ti rispondiamo normalmente entro due giorni lavorativi."
   paths:
     - key: assessment
+      image: project-control
       title: "Ho già una casa smart"
       url: /soluzioni/casa-esistente/
       summary: "Luci, clima e sensori usano app diverse? Scopri cosa puoi tenere e cosa conviene collegare."
       link: "Scopri la valutazione"
       subject: "Valutazione della mia casa smart"
     - key: renovation
+      image: project-lighting
       title: "Sto ristrutturando"
       url: /soluzioni/ristrutturazione/
       summary: "Stai definendo l’impianto con architetto ed elettricista? Individua le scelte da fare prima dei lavori."
@@ -33,12 +35,14 @@ en:
   reply: "We work primarily in Milan and consider projects elsewhere in Italy by arrangement. Include the town or city and the first decision you need to make. We usually reply within two business days."
   paths:
     - key: assessment
+      image: project-control
       title: "I already have a smart home"
       url: /en/services/existing-home/
       summary: "Using different apps for lighting, heating and sensors? Find out what you can keep and what could work together."
       link: "Explore the assessment"
       subject: "Assessment of my existing smart home"
     - key: renovation
+      image: project-lighting
       title: "I’m renovating"
       url: /en/services/renovation/
       summary: "Planning with an architect or electrician? Identify the decisions to make before work starts."

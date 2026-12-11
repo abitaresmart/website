@@ -175,10 +175,10 @@ it:
         a: "La prima chiamata è gratuita. Se vuoi proseguire, fissiamo un sopralluogo. La progettazione è a pagamento e include un piano con tutti i prezzi finali. Se approvi il piano e lo realizzi con noi, il compenso di progettazione già versato viene detratto dal totale."
   cta:
     eyebrow: "Iniziamo da una conversazione"
-    title: "La tua casa sa già cosa le serve. Ascoltiamola insieme."
-    body: "Raccontaci spazi, abitudini e desideri. Ti risponderemo con i primi passi concreti, senza tecnicismi inutili."
-    button: "Richiedi una consulenza"
-    response: "Rispondiamo entro 2 giorni lavorativi"
+    title: "Da quale stanza vuoi cominciare?"
+    body: "Dicci dove si trova la casa e cosa vorresti rendere più semplice. Ne parliamo nella prima chiamata."
+    button: "Richiedi la chiamata gratuita"
+    response: "Di solito rispondiamo entro 2 giorni lavorativi"
   footer:
     claim: "Tecnologia discreta per case più semplici, sicure e personali."
     explore: "Esplora"
@@ -368,10 +368,10 @@ en:
         a: "The first call is free. If you want to proceed, we arrange a site visit. Design is a paid service and includes a plan with all final prices itemized. If you approve the plan and go ahead with us, the design fee already paid is deducted from the total."
   cta:
     eyebrow: "Start with a conversation"
-    title: "Your home already knows what it needs. Let’s listen together."
-    body: "Tell us about your spaces, routines, and ideas. We’ll reply with clear first steps—without unnecessary technical jargon."
-    button: "Request a consultation"
-    response: "We reply within 2 business days"
+    title: "Which room would you start with?"
+    body: "Tell us where your home is and what you’d like to make easier. We’ll talk it through on the first call."
+    button: "Request a free call"
+    response: "We usually reply within 2 business days"
   footer:
     claim: "Discreet technology for homes that feel simpler, safer, and more personal."
     explore: "Explore"
