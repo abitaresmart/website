@@ -35,11 +35,11 @@
     <h2>{{ journeys.title }}</h2>
     <div class="journey-list">
       {% for path in journeys.paths %}
-      <article>
-        <h3>{{ path.title }}</h3>
+      <a class="journey-choice" href="{{ path.url }}" aria-labelledby="journey-{{ path.key }} journey-link-{{ path.key }}">
+        <h3 id="journey-{{ path.key }}">{{ path.title }}</h3>
         <p>{{ path.summary }}</p>
-        <a class="text-link" href="{{ path.url }}">{{ path.link }} <span aria-hidden="true">→</span></a>
-      </article>
+        <span class="journey-link" id="journey-link-{{ path.key }}">{{ path.link }} <span aria-hidden="true">→</span></span>
+      </a>
       {% endfor %}
     </div>
   </div>
