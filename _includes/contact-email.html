@@ -1,6 +1,6 @@
 {% assign labels = site.data.i18n[page.lang].contact %}
 <div class="contact-email-actions">
-  <a class="button {% if site.contact_form_endpoint %}contact-email{% else %}button-primary{% endif %}" href="mailto:info@abitaresmart.com?subject={{ labels.email_subject | url_encode | replace: "+", "%20" }}">{{ labels.email_action }} info@abitaresmart.com</a>
+  <a class="button {% if site.contact_form_endpoint %}contact-email{% else %}button-primary{% endif %}" href="mailto:info@abitaresmart.com?subject={{ include.subject | default: labels.email_subject | url_encode | replace: "+", "%20" }}">{{ labels.email_action }} info@abitaresmart.com</a>
   <button type="button" class="copy-email" hidden data-copy-email>{{ labels.copy_email }}</button>
   <span role="status" data-copied="{{ labels.copied }}" data-failed="{{ labels.copy_failed }}"></span>
 </div>

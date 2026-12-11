@@ -166,3 +166,30 @@ if (copyEmail && navigator.clipboard?.writeText) {
     }
   });
 }
+
+const topicField = document.querySelector("[data-enquiry-topic]");
+if (topicField) {
+  const select = topicField.querySelector("select");
+  const emailLink = document.querySelector(".contact-email-actions a");
+  const email = new URL(emailLink.href);
+  const subject = email.searchParams.get("subject");
+  const languageLinks = document.querySelectorAll("[data-language-link]");
+  const initialTopic = new URLSearchParams(location.search).get("topic");
+  if (Array.from(select.options).some(option => option.value === initialTopic)) select.value = initialTopic;
+
+  function updateTopic() {
+    const label = select.selectedOptions[0].textContent;
+    email.search = "subject=" + encodeURIComponent(select.value ? subject + " · " + label : subject);
+    emailLink.href = email.href;
+    for (const link of languageLinks) {
+      const url = new URL(link.href);
+      if (select.value) url.searchParams.set("topic", select.value);
+      else url.searchParams.delete("topic");
+      link.href = url.href;
+    }
+  }
+
+  updateTopic();
+  topicField.hidden = false;
+  select.addEventListener("change", updateTopic);
+}

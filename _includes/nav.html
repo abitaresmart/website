@@ -27,7 +27,7 @@
       <a href="{{ home_url }}#projects">{{ t.nav.projects }}</a>
       <a href="{{ journal_url }}"{% if page.url == journal_url %} aria-current="page"{% endif %}>{{ t.nav.journal }}</a>
       <div class="nav-actions">
-        <a class="language-switch" href="{{ page.translation_url | default: other_home }}" lang="{% if lang == 'en' %}it{% else %}en{% endif %}" hreflang="{% if lang == 'en' %}it{% else %}en{% endif %}" aria-label="{{ t.switch_label }}">{{ t.switch_short }}</a>
+        <a class="language-switch" data-language-link href="{{ page.translation_url | default: other_home }}" lang="{% if lang == 'en' %}it{% else %}en{% endif %}" hreflang="{% if lang == 'en' %}it{% else %}en{% endif %}" aria-label="{{ t.switch_label }}">{{ t.switch_short }}</a>
         <a class="button button-small button-dark" href="{{ contact_url }}"{% if page.url == contact_url %} aria-current="page"{% endif %}>{{ t.nav.contact }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></a>
       </div>
     </nav>

@@ -28,6 +28,10 @@ Home automation touches data, habits, and important physical functions. That is 
 
 Home automation design defines how lighting, climate and access should work together. Cybersecurity informs the network, access controls and decisions about which functions need to remain available locally.
 
+## Where we work
+
+We work primarily in Milan. For projects elsewhere in Italy, we review the location, scope and need for site visits with you.
+
 ## A relationship that continues
 
 A system changes once people live with it. After installation, we review real behaviour, refine scenes and automations, and remain available for maintenance, updates, and new needs.

@@ -1,0 +1,10 @@
+{% assign local = site.data.i18n[page.lang] %}
+<label class="enquiry-topic" hidden data-enquiry-topic>
+  {{ local.contact.topic }}
+  <select name="topic" {% if site.contact_form_endpoint %}form="enquiry-form"{% endif %}>
+    <option value="">{{ local.contact.general }}</option>
+    {% for project in local.projects.list %}
+      <option value="{{ project.topic }}">{{ project.tag }}</option>
+    {% endfor %}
+  </select>
+</label>
