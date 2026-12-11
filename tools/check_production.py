@@ -18,6 +18,8 @@ indexed = {entry.text for entry in sitemap.findall(".//{*}loc")}
 routes = {
     "/": "it", "/en/": "en", "/contatti/": "it", "/en/contact/": "en",
     "/blog/": "it", "/en/journal/": "en", "/chi-siamo/": "it", "/en/about/": "en",
+    "/soluzioni/casa-esistente/": "it", "/en/services/existing-home/": "en",
+    "/soluzioni/ristrutturazione/": "it", "/en/services/renovation/": "en",
     "/brand/": "it", "/en/brand/": "en",
     "/privacy/": "it", "/en/privacy/": "en", "/termini/": "it", "/en/terms/": "en",
 }

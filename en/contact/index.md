@@ -10,7 +10,7 @@ translation_url: /contatti/
 <section class="page-hero">
   <div class="container">
     <p class="eyebrow"><span></span>Contact</p>
-    <h1>Start with a conversation.</h1>
+    <h1>Request a free introductory call.</h1>
     <p>Whether you have architectural drawings, a home already full of devices, or just an idea, we can begin there.</p>
   </div>
 </section>
@@ -20,18 +20,24 @@ translation_url: /contatti/
       <p class="eyebrow eyebrow-light"><span></span>First consultation</p>
       <h2>Tell us about your space, routines, and priorities.</h2>
       <p>Tell us where your home is and what you’d like to improve. We usually reply within two business days.</p>
+      {% include enquiry-topic.html %}
       {% include contact-form.html %}
       {% include contact-email.html %}
     </article>
     <article class="contact-card">
-      <p class="eyebrow"><span></span>What to include</p>
+
       <h2>Three things are enough.</h2>
       <ol class="contact-checklist">
         <li>Town or city, type of home and approximate size.</li>
         <li>The first thing you want to improve and any devices you already use.</li>
         <li>Project stage and any deadlines.</li>
       </ol>
-      <p>In our first conversation, we’ll agree on priorities and confirm which parts of the project we can handle remotely or on site.</p>
+      <p>We work primarily in Milan. We consider projects elsewhere in Italy according to location and scope. In our first conversation, we confirm what we can handle on site or remotely.</p>
+      {% assign process = site.data.journeys[page.lang] %}
+      <details class="contact-process">
+        <summary>{{ process.process }}</summary>
+        <ol class="contact-checklist">{% for step in process.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+      </details>
     </article>
   </div>
 </section>

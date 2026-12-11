@@ -47,13 +47,24 @@ async function run() {
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       for (const path of ["/", "/en/", "/brand/", "/en/brand/", "/blog/", "/en/journal/",
-        "/contatti/", "/en/contact/", "/chi-siamo/", "/en/about/", "/privacy/", "/en/privacy/",
+        "/soluzioni/casa-esistente/", "/en/services/existing-home/",
+        "/soluzioni/ristrutturazione/", "/en/services/renovation/", "/contatti/", "/en/contact/", "/chi-siamo/", "/en/about/", "/privacy/", "/en/privacy/",
         "/termini/", "/en/terms/", "/404.html", "/blog/guida-introduttiva-ad-apple-homekit/",
         "/blog/come-utilizzare-routine-alexa/", "/blog/proteggere-la-tua-casa-intelligente/",
         "/en/journal/getting-started-with-apple-home/", "/en/journal/make-more-of-alexa-routines/",
         "/en/journal/protect-your-smart-home/"]) {
         await checkPage(page, path, width);
       }
+      await page.goto("/en/");
+      await page.locator('.journey-list a[href="/en/services/renovation/"]').click();
+      const email = new URL(await page.locator(".contact-email-actions a").getAttribute("href"));
+      assert.match(email.searchParams.get("subject"), /renovation/i);
+      await page.goto("/contatti/?topic=lighting");
+      const topic = page.locator("[data-enquiry-topic] select");
+      assert.equal(await topic.inputValue(), "lighting");
+      await topic.selectOption("control");
+      await page.locator("[data-language-link]").last().click();
+      assert.equal(await topic.inputValue(), "control");
       await page.goto("/en/brand/");
       const scene = page.locator("[data-scene-toggle]");
       const light = page.locator("[data-room-control]").first();

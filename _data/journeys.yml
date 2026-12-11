@@ -1,0 +1,46 @@
+it:
+  title: "Da dove vuoi partire?"
+  contact: "Richiedi la chiamata gratuita"
+  process: "Dalla prima chiamata al preventivo"
+  steps:
+    - "Nella prima chiamata gratuita parliamo di come usi la casa e di cosa vuoi migliorare."
+    - "Se vuoi approfondire, fissiamo un sopralluogo per esaminare l’impianto e discutere le possibili soluzioni."
+    - "Se ci affidi la progettazione, concordiamo il compenso e prepariamo un piano con l’elenco completo dei prezzi finali, voce per voce."
+    - "Se approvi il piano e lo realizzi con noi, l’importo già pagato per la progettazione viene scalato dal totale del progetto."
+  reply: "Lavoriamo principalmente a Milano e valutiamo altre zone d’Italia su richiesta. Indica il comune e la prima decisione da prendere. Ti rispondiamo normalmente entro due giorni lavorativi."
+  paths:
+    - key: assessment
+      title: "Ho già una casa smart"
+      url: /soluzioni/casa-esistente/
+      summary: "Luci, clima e sensori usano app diverse? Scopri cosa puoi tenere e cosa conviene collegare."
+      link: "Scopri la valutazione"
+      subject: "Valutazione della mia casa smart"
+    - key: renovation
+      title: "Sto ristrutturando"
+      url: /soluzioni/ristrutturazione/
+      summary: "Stai definendo l’impianto con architetto ed elettricista? Individua le scelte da fare prima dei lavori."
+      link: "Prepara il progetto"
+      subject: "Progetto domotico per una ristrutturazione"
+en:
+  title: "Where would you like to start?"
+  contact: "Request your free introductory call"
+  process: "From the first call to an itemized price"
+  steps:
+    - "On the free introductory call, we discuss how you use your home and what you want to improve."
+    - "If you’d like to explore the project, we arrange a site visit to review the existing installation and discuss your options."
+    - "If you commission the design, we agree the fee and prepare a plan with a full, itemized list of final prices."
+    - "If you approve the plan and go ahead with us, the design fee you have already paid is deducted from the project total."
+  reply: "We work primarily in Milan and consider projects elsewhere in Italy by arrangement. Include the town or city and the first decision you need to make. We usually reply within two business days."
+  paths:
+    - key: assessment
+      title: "I already have a smart home"
+      url: /en/services/existing-home/
+      summary: "Using different apps for lighting, heating and sensors? Find out what you can keep and what could work together."
+      link: "Explore the assessment"
+      subject: "Assessment of my existing smart home"
+    - key: renovation
+      title: "I’m renovating"
+      url: /en/services/renovation/
+      summary: "Planning with an architect or electrician? Identify the decisions to make before work starts."
+      link: "Plan the installation"
+      subject: "Smart-home design for a renovation"

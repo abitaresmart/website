@@ -44,7 +44,7 @@
       <h2>{{ t.footer.legal }}</h2>
       <a href="{{ privacy_url }}">{{ t.footer.privacy }}</a>
       <a href="{{ terms_url }}">{{ t.footer.terms }}</a>
-      <a href="{{ page.translation_url | default: home_url }}">{{ t.switch_label }}</a>
+      <a data-language-link href="{{ page.translation_url | default: home_url }}">{{ t.switch_label }}</a>
     </div>
   </div>
   <div class="container footer-bottom">

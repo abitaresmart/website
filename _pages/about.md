@@ -28,6 +28,10 @@ La domotica tocca dati, abitudini e funzioni importanti della casa. Per questo c
 
 La progettazione domotica definisce come luci, clima e accessi devono funzionare insieme. La sicurezza informatica guida le scelte sulla rete, sugli accessi e sulle funzioni che devono restare disponibili in locale.
 
+## Dove lavoriamo
+
+Seguiamo principalmente progetti a Milano. Per interventi in altre zone d’Italia, valutiamo insieme località, attività e necessità di sopralluogo.
+
 ## Un rapporto che continua
 
 Una casa cambia quando viene vissuta. Dopo l’installazione verifichiamo il comportamento reale, affiniamo scenari e automazioni e restiamo disponibili per manutenzione, aggiornamenti e nuove esigenze.

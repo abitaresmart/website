@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% assign journeys = site.data.journeys[page.lang] %}
+{% assign service = journeys.paths | where: "key", page.service | first %}
+<header class="page-hero service-hero">
+  <div class="container">
+    <p class="eyebrow"><span></span>{{ service.title }}</p>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+    <a class="button button-dark" href="#enquiry">{{ page.cta }}</a>
+  </div>
+</header>
+<section class="page-content service-detail">
+  <div class="container">
+    <div class="prose">
+      <h2>{{ journeys.process }}</h2>
+      <ol>{% for step in journeys.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+      {{ content }}
+    </div>
+    <section class="service-enquiry" id="enquiry">
+      <h2>{{ journeys.contact }}</h2>
+      <p>{{ journeys.reply }}</p>
+      {% include contact-form.html subject=service.subject %}
+      {% include contact-email.html subject=service.subject %}
+    </section>
+  </div>
+</section>
