@@ -3,6 +3,7 @@
 {% if lang == "en" %}
   {% assign home_url = "/en/" %}
   {% assign journal_url = "/en/journal/" %}
+  {% assign projects_url = "/en/projects/" %}
   {% assign about_url = "/en/about/" %}
   {% assign contact_url = "/en/contact/" %}
   {% assign privacy_url = "/en/privacy/" %}
@@ -10,6 +11,7 @@
 {% else %}
   {% assign home_url = "/" %}
   {% assign journal_url = "/blog/" %}
+  {% assign projects_url = "/progetti/" %}
   {% assign about_url = "/chi-siamo/" %}
   {% assign contact_url = "/contatti/" %}
   {% assign privacy_url = "/privacy/" %}
@@ -33,7 +35,7 @@
       <h2>{{ t.footer.explore }}</h2>
       <a href="{{ home_url }}#services">{{ t.nav.services }}</a>
       <a href="{{ home_url }}#method">{{ t.nav.method }}</a>
-      <a href="{{ home_url }}#projects">{{ t.nav.projects }}</a>
+      <a href="{{ projects_url }}">{{ t.nav.projects }}</a>
       <a href="{{ journal_url }}">{{ t.nav.journal }}</a>
     </div>
     <div class="footer-column">

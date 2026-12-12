@@ -4,9 +4,11 @@
 {% if lang == "en" %}
   {% assign journal_url = "/en/journal/" %}
   {% assign contact_url = "/en/contact/" %}
+  {% assign projects_url = "/en/projects/" %}
 {% else %}
   {% assign journal_url = "/blog/" %}
   {% assign contact_url = "/contatti/" %}
+  {% assign projects_url = "/progetti/" %}
 {% endif %}
 
 <section class="hero section-pad">
@@ -54,13 +56,9 @@
   <div class="container">
     <div class="section-heading split-heading">
       <div><p class="eyebrow"><span></span>{{ t.projects.eyebrow }}</p><h2>{{ t.projects.title }}</h2></div>
-      <p>{{ t.projects.body }}</p>
+      <div><p>{{ t.projects.body }}</p><a class="text-link" href="{{ projects_url }}">{{ t.projects.all }}<svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a></div>
     </div>
-    <div class="projects-grid">
-      {% for project in t.projects.list %}
-      {% include project-card.html project=project index=forloop.index %}
-      {% endfor %}
-    </div>
+    {% include projects-grid.html lang=lang %}
   </div>
 </section>
 

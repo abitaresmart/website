@@ -358,7 +358,7 @@ const siteTheme = (() => {
     const groups = [
       ".section-heading", ".services-section h2", ".journey-choice", ".project-card", ".bento-card",
       ".method-intro", ".method-steps li", ".journal-card", ".faq-intro", ".faq-list", ".cta-card",
-      ".page-hero .container", ".contact-card", ".service-intro", ".service-detail .prose",
+      ".page-hero .container", ".contact-card", ".service-intro", ".service-detail .prose", ".project-highlights li",
     ];
     const targets = document.querySelectorAll(groups.join(","));
     const observer = new IntersectionObserver(entries => {

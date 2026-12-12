@@ -20,8 +20,9 @@ routes = {
     "/blog/": "it", "/en/journal/": "en", "/chi-siamo/": "it", "/en/about/": "en",
     "/soluzioni/casa-esistente/": "it", "/en/services/existing-home/": "en",
     "/soluzioni/ristrutturazione/": "it", "/en/services/renovation/": "en",
-    "/brand/": "it", "/en/brand/": "en",
     "/privacy/": "it", "/en/privacy/": "en", "/termini/": "it", "/en/terms/": "en",
+    "/progetti/": "it", "/en/projects/": "en",
+    "/progetti/quadro-giornata-di-casa/": "it", "/en/projects/a-frame-for-the-family-day/": "en",
 }
 for route, language in routes.items():
     _, html = fetch(route)

@@ -3,6 +3,10 @@
   {{ local.contact.topic }}
   <select name="topic" {% if site.contact_form_endpoint %}form="enquiry-form"{% endif %}>
     <option value="">{{ local.contact.general }}</option>
+    {% assign cases = site.projects | where: "lang", page.lang | sort: "date" | reverse %}
+    {% for case in cases %}
+      <option value="{{ case.slug }}">{{ case.title }}</option>
+    {% endfor %}
     {% for project in local.projects.list %}
       <option value="{{ project.topic }}">{{ project.tag }}</option>
     {% endfor %}

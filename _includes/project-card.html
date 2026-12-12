@@ -1,7 +1,23 @@
-{% assign heading = include.heading | default: "h3" %}
-<article class="project-card project-{{ include.index }}">
+{%- comment -%}
+One card for both kinds of project:
+- a real project (include.case = a document from _projects): links to its page, labelled "Progetto reale";
+- an idea (include.project = an entry of i18n projects.list): illustrative, labelled "Idea", not a link.
+include.labels = i18n projects (real, idea, read). include.index (1-3) picks the grid position.
+{%- endcomment -%}
+{%- assign heading = include.heading | default: "h3" -%}
+{%- if include.case -%}
+{%- assign c = include.case -%}
+<article class="project-card project-{{ include.index }} is-case">
+  <div class="project-image">
+    <img src="{{ c.cover }}.webp" srcset="{{ c.cover }}-768.webp 768w, {{ c.cover }}.webp 1536w" sizes="(max-width: 680px) 94vw, 50vw" width="1536" height="1024" loading="lazy" alt="{{ c.cover_alt | escape }}">
+  </div>
+  <div class="project-copy"><span>{{ include.labels.real }} · {{ c.place }} · {{ c.year }}</span><{{ heading }}><a class="project-link" href="{{ c.url }}">{{ c.title }}</a></{{ heading }}><p>{{ c.summary }}</p><span class="card-link" aria-hidden="true">{{ include.labels.read }}<svg class="icon"><use href="#icon-arrow"></use></svg></span></div>
+</article>
+{%- else -%}
+<article class="project-card project-{{ include.index }} is-idea">
   <div class="project-image">
     <img src="{{ include.project.image }}" srcset="{{ include.project.image | replace: ".webp", "-768.webp" }} 768w, {{ include.project.image }} 1536w" sizes="(max-width: 680px) 94vw, 50vw" width="1536" height="1024" loading="lazy" alt="{{ include.project.alt }}">
   </div>
-  <div class="project-copy"><span>{{ include.project.tag }}</span><{{ heading }}>{{ include.project.title }}</{{ heading }}><p>{{ include.project.body }}</p></div>
+  <div class="project-copy"><span>{% if include.labels.idea %}{{ include.labels.idea }} · {% endif %}{{ include.project.tag }}</span><{{ heading }}>{{ include.project.title }}</{{ heading }}><p>{{ include.project.body }}</p></div>
 </article>
+{%- endif -%}

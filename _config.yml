@@ -14,6 +14,11 @@ defaults:
       path: ""
     values:
       image: /assets/img/brand/social-card.png
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
 
 plugins:
   - jekyll-feed
@@ -32,6 +37,8 @@ collections:
   pages:
     output: true
     permalink: "/:title"
+  projects:
+    output: true
 
 # soopr:
 #  publish_token: "" # sign up at https://www.soopr.co to get your publish token and personalize share and reaction options

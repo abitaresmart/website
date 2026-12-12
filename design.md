@@ -198,6 +198,13 @@ Depth should remain quiet:
 - Focus rings use a 3 px Accent strong outline with a 3 px offset.
 - Never communicate state through color alone; retain iconography or text.
 
+## Content types: guides and projects
+
+- **Guides** (`/blog/`, "Guide" in the menu): tutorials and practical answers. Article layout, can be longer, ends with a link to the related service.
+- **Projects** (`/progetti/`, "Progetti" in the menu): real work for real clients. Short and photo-led: cover photo, facts strip (where, solution, year), three highlights, then La richiesta · Cosa abbiamo realizzato · Perché è diverso · Il risultato, and a "Vorresti qualcosa di simile?" card that opens the contact page with the project preselected. No technical how-to.
+- **Ideas**: the illustrative cards (AI renderings) are always labelled "Idea" and are not links. On the homepage they only fill the projects row until there are three real projects.
+- Never present an illustration as delivered work, and never publish a client's names or location data: blur names in photos and strip photo metadata.
+
 ## 8. Imagery and illustration
 
 - **Icons** are Lucide shapes (lucide.dev, ISC licence) in one inline sprite, `_includes/icons.html`, included once per page; use `<svg class="icon"><use href="#icon-NAME"></use></svg>`. One weight everywhere: stroke 1.75, round caps and joins (set in CSS, matching the rounded keyhole stroke). Use icons instead of text arrows (→ ↓ ←).

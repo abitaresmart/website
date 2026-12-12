@@ -1,0 +1,33 @@
+{% assign lang = page.lang | default: "it" %}
+{% assign t = site.data.i18n[lang] %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span></span>{{ t.projects.eyebrow }}</p>
+    <h1>{{ t.projects.index_title }}</h1>
+    <p>{{ t.projects.index_body }}</p>
+  </div>
+</section>
+<section class="projects-section section-pad projects-index">
+  <div class="container">
+    {% include projects-grid.html lang=lang ideas="no" limit=99 %}
+  </div>
+</section>
+<section class="projects-section section-pad projects-ideas">
+  <div class="container">
+    <div class="section-heading split-heading">
+      <div><p class="eyebrow"><span></span>{{ t.projects.idea }}</p><h2>{{ t.projects.ideas_title }}</h2></div>
+      <p>{{ t.projects.ideas_body }}</p>
+    </div>
+    <div class="projects-grid">
+      {% for project in t.projects.list %}
+      {% include project-card.html project=project index=forloop.index labels=t.projects %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="container">
+    {% if lang == "en" %}{% assign contact_url = "/en/contact/" %}{% else %}{% assign contact_url = "/contatti/" %}{% endif %}
+    {% include consultation-card.html cta=t.project_cta url=contact_url %}
+  </div>
+</section>

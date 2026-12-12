@@ -49,7 +49,8 @@ async function run() {
       for (const path of ["/", "/en/", "/brand/", "/en/brand/", "/blog/", "/en/journal/",
         "/soluzioni/casa-esistente/", "/en/services/existing-home/",
         "/soluzioni/ristrutturazione/", "/en/services/renovation/", "/contatti/", "/en/contact/", "/chi-siamo/", "/en/about/", "/privacy/", "/en/privacy/",
-        "/termini/", "/en/terms/", "/404.html", "/blog/guida-introduttiva-ad-apple-homekit/",
+        "/termini/", "/en/terms/", "/404.html", "/progetti/", "/en/projects/",
+        "/progetti/quadro-giornata-di-casa/", "/en/projects/a-frame-for-the-family-day/", "/blog/guida-introduttiva-ad-apple-homekit/",
         "/blog/come-utilizzare-routine-alexa/", "/blog/proteggere-la-tua-casa-intelligente/",
         "/en/journal/getting-started-with-apple-home/", "/en/journal/make-more-of-alexa-routines/",
         "/en/journal/protect-your-smart-home/"]) {
