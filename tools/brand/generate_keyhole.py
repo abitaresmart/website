@@ -57,9 +57,13 @@ def svg(vb='0 0 128 128', house_c=INK, key_c=INK, light_c=CORAL, tile=None, rx=2
 CROP = '16 14 96 96'
 MARK = svg()
 INVERSE = svg(vb=CROP, house_c=WHITE, key_c=WHITE)
-ICON = svg(tile=INK, house_c=WHITE, key_c=LIME, s=.74)                        # 48 px and up
-ICON_SMALL = svg(tile=INK, house_c=WHITE, key_c=LIME, light_c=None, s=.8, sw=13)  # 16-32 px: no light dot
-BLEED = svg(tile=INK, rx=0, house_c=WHITE, key_c=LIME, s=.74)                 # iOS / maskable crop it themselves
+# Tiles shrink the mark to leave room around it. The stroke shrinks with it (11 * scale), so every
+# tile is an exact copy of the master mark used on the site.
+TILE_SCALE = .74
+ICON = svg(tile=INK, house_c=WHITE, key_c=LIME, s=TILE_SCALE, sw=11 * TILE_SCALE)          # 48 px and up
+BLEED = svg(tile=INK, rx=0, house_c=WHITE, key_c=LIME, s=TILE_SCALE, sw=11 * TILE_SCALE)   # iOS / maskable crop it themselves
+# The one deliberate exception: at 16-32 px a heavier stroke and no light dot keep the mark legible.
+ICON_SMALL = svg(tile=INK, house_c=WHITE, key_c=LIME, light_c=None, s=.8, sw=13)
 
 
 def p(*a):
@@ -71,7 +75,7 @@ def write(path, text):
 
 
 def png(src, size, path, bg=None):
-    im = render(src, size, ss=8)
+    im = render(src, size, ss=8 if size <= 512 else 3)  # cap the canvas (~6k px) to stay within memory
     if bg:
         base = Image.new('RGBA', im.size, bg)
         base.alpha_composite(im)

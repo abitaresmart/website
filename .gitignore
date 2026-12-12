@@ -8,3 +8,4 @@ node_modules
 vendor
 
 .claude/settings.local.json*
+__pycache__/
