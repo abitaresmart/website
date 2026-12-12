@@ -93,9 +93,12 @@ window.addEventListener(
 
 header?.addEventListener("focusin", () => header.classList.remove("is-hidden"));
 
-scrollTopButton?.addEventListener("click", () => {
+scrollTopButton?.addEventListener("click", event => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelector(".skip-link").focus({ preventScroll: true });
+  // Keyboard users (detail 0) continue from the top of the page; a mouse or touch click just scrolls,
+  // without focusing (and revealing) the "skip to content" link.
+  if (event.detail === 0) document.querySelector(".skip-link").focus({ preventScroll: true });
+  else scrollTopButton.blur();
   window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 });
 
