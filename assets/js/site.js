@@ -74,6 +74,10 @@ const updateHeader = () => {
 };
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
+window.addEventListener("resize", updateHeader);
+if ("ResizeObserver" in window) {
+  new ResizeObserver(updateHeader).observe(document.body);
+}
 
 document.addEventListener("click", (event) => {
   if (event.target.closest('a[href*="#"], [data-scroll-top]')) suppressAutoHide();

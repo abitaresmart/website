@@ -4,9 +4,12 @@
   <p>{{ p.hint }}</p>
   <div class="scene-options">
     {% assign scenes = "morning,cinema,away,night" | split: "," %}
+    {% assign scene_icons = "sun,clapperboard,log-out,moon" | split: "," %}
     {% for scene in scenes %}
       <button type="button" data-scene="{{ scene }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" disabled>
-        <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>{{ p.scenes[forloop.index0] }}
+        <svg class="icon" aria-hidden="true"><use href="#icon-{{ scene_icons[forloop.index0] }}"></use></svg>
+        {{ p.scenes[forloop.index0] }}
+        <svg class="icon scene-check" aria-hidden="true"><use href="#icon-check"></use></svg>
       </button>
     {% endfor %}
   </div>

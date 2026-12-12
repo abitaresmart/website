@@ -790,9 +790,8 @@ body.menu-open .nav-shell {
   display: flex;
   overflow-wrap: anywhere;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 4px;
+  gap: 6px;
+  padding: 4px 10px;
   min-height: var(--control-size);
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-sm);
@@ -800,8 +799,14 @@ body.menu-open .nav-shell {
   font-weight: 650;
 }
 
-.scene-options button[aria-pressed="false"] .icon {
-  display: none;
+.scene-options .scene-check {
+  margin-left: auto;
+  width: 1em;
+  height: 1em;
+}
+
+.scene-options button[aria-pressed="false"] .scene-check {
+  visibility: hidden;
 }
 
 .scene-options button[aria-pressed="true"] {
@@ -2886,6 +2891,16 @@ main > section[id],
 }
 
 @media (max-width: 375px) {
+  .home-panel {
+    width: 100%;
+    padding-inline: 10px;
+  }
+
+  .scene-options button {
+    gap: 4px;
+    padding-inline: 5px;
+  }
+
   .room-stat {
     padding: 8px 4px;
   }

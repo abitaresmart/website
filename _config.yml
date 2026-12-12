@@ -26,6 +26,10 @@ plugins:
   - jekyll-sitemap
   - jekyll-minifier
 
+# cssminify2 breaks custom properties inside calc(), including the scroll ring.
+jekyll-minifier:
+  compress_css: false
+
 css_dir: "assets/css" # defaults to "css"
 
 highlighter: rouge
