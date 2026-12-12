@@ -12,7 +12,7 @@ AbitareSmart should feel like a calm, design-conscious home consultancy that hap
 
 - **Canvas:** warm ivory surfaces instead of clinical white.
 - **Ink:** a very dark green-black for depth, confidence, and high contrast.
-- **Signals:** mint for connected/active states, coral for warmth and human moments, electric lime for small moments of emphasis.
+- **Accents:** lime for the primary action, mint for soft surfaces, coral for the light of the keyhole mark (see `design.md`).
 - **Shape:** generous radii, architectural grids, thin keylines, tactile switches, and soft ambient glows.
 - **Imagery:** editorial Italian interiors with technology integrated discreetly. No floating gadgets, neon circuitry, stock-office scenes, or visible brand logos.
 - **Motion:** restrained entrance reveals, tactile hover states, a live home-status panel, and reduced-motion support.
@@ -57,7 +57,7 @@ AbitareSmart should feel like a calm, design-conscious home consultancy that hap
 - A new custom SVG monogram combines a house outline with a connected-node path.
 - Interface icons are redrawn as a consistent 24px rounded-stroke SVG sprite.
 - New PNG photography is generated specifically for the hero and project stories, then optimized for web delivery.
-- Decorative glows, grids, and signal rings are CSS/SVG so they stay sharp at every density.
+- Decoration is the keyhole mark as inline SVG, so it stays sharp at every density.
 
 
 ## Production checks

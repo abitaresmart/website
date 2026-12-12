@@ -1,9 +1,10 @@
 it:
+  eyebrow: "Soluzioni"
   title: "Da dove vuoi partire?"
-  contact: "Richiedi la chiamata gratuita"
-  process: "Dalla prima chiamata al preventivo"
+  contact: "Scrivici senza impegno"
+  process: "Dal primo contatto al preventivo"
   steps:
-    - "Nella prima chiamata gratuita parliamo di come usi la casa e di cosa vuoi migliorare."
+    - "Nel primo contatto, per email o con una breve chiamata se preferisci, parliamo di come usi la casa e di cosa vuoi migliorare. È gratuito e senza impegno."
     - "Se vuoi approfondire, fissiamo un sopralluogo per esaminare l’impianto e discutere le possibili soluzioni."
     - "Se ci affidi la progettazione, concordiamo il compenso e prepariamo un piano con l’elenco completo dei prezzi finali, voce per voce."
     - "Se approvi il piano e lo realizzi con noi, l’importo già pagato per la progettazione viene scalato dal totale del progetto."
@@ -18,17 +19,18 @@ it:
       subject: "Valutazione della mia casa smart"
     - key: renovation
       image: project-lighting
-      title: "Sto ristrutturando"
+      title: "Sto ristrutturando o costruendo"
       url: /soluzioni/ristrutturazione/
-      summary: "Stai definendo l’impianto con architetto ed elettricista? Individua le scelte da fare prima dei lavori."
+      summary: "Ristrutturazione o casa nuova: stai definendo l’impianto con architetto ed elettricista? Individua le scelte da fare prima dei lavori."
       link: "Prepara il progetto"
-      subject: "Progetto domotico per una ristrutturazione"
+      subject: "Progetto domotico per una ristrutturazione o una casa nuova"
 en:
+  eyebrow: "Services"
   title: "Where would you like to start?"
-  contact: "Request your free introductory call"
-  process: "From the first call to an itemized price"
+  contact: "Write to us, with no obligation"
+  process: "From first contact to an itemized price"
   steps:
-    - "On the free introductory call, we discuss how you use your home and what you want to improve."
+    - "When you first get in touch, by email or a short call if you prefer, we discuss how you use your home and what you want to improve. It is free and without obligation."
     - "If you’d like to explore the project, we arrange a site visit to review the existing installation and discuss your options."
     - "If you commission the design, we agree the fee and prepare a plan with a full, itemized list of final prices."
     - "If you approve the plan and go ahead with us, the design fee you have already paid is deducted from the project total."
@@ -43,8 +45,8 @@ en:
       subject: "Assessment of my existing smart home"
     - key: renovation
       image: project-lighting
-      title: "I’m renovating"
+      title: "I’m renovating or building"
       url: /en/services/renovation/
-      summary: "Planning with an architect or electrician? Identify the decisions to make before work starts."
+      summary: "Renovation or new build: planning with an architect or electrician? Identify the decisions to make before work starts."
       link: "Plan the installation"
-      subject: "Smart-home design for a renovation"
+      subject: "Smart-home design for a renovation or new build"

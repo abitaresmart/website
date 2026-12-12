@@ -3,7 +3,8 @@ layout: post
 lang: en
 title: "Protect your smart home: an essential security guide"
 excerpt: "A practical, layered approach to securing connected devices, household accounts, remote access, and the network at the heart of your smart home."
-image: /assets/img/blog/3-security.png
+image: /assets/img/social/security.jpg
+cover: /assets/img/blog/3-security
 category: "Security"
 author: AbitareSmart
 contact_label: "Talk through your home security needs"

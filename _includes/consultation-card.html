@@ -5,5 +5,5 @@
     <a class="button button-primary" href="{{ include.url }}">{{ include.cta.button }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow"></use></svg></a>
     <span><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-clock"></use></svg>{{ include.cta.response }}</span>
   </div>
-  <div class="cta-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  {% include brand-mark.html class="mark-watermark" %}
 </div>

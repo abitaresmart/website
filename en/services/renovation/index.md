@@ -3,15 +3,14 @@ layout: service
 lang: en
 service: renovation
 title: "Plan your smart home before the walls close."
-description: "Decide how lighting, heating, networking and physical controls should work in each room with the people delivering your renovation."
-cta: "Request a free introductory call"
+description: "Decide how lighting, heating, networking and physical controls should work in each room with the people delivering your renovation or new build."
 permalink: /en/services/renovation/
 translation_url: /soluzioni/ristrutturazione/
 privacy_url: /en/privacy/
 ---
 ## When to involve us
 
-The most useful time is before lighting points, wall controls and wiring provisions are confirmed. If work has started, tell us what has been decided and when the next decision is due. A floor plan, if available, helps us discuss individual rooms.
+This applies to a renovation and to a new build alike: the most useful time is before lighting points, wall controls and wiring provisions are confirmed. If work has started, tell us what has been decided and when the next decision is due. A floor plan, if available, helps us discuss individual rooms.
 
 ## What we agree with you
 

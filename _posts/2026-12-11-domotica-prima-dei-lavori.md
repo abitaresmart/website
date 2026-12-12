@@ -3,7 +3,8 @@ layout: "post"
 lang: "it"
 title: "Domotica: cosa decidere prima dei lavori?"
 excerpt: "Una traccia stanza per stanza da discutere con chi progetta e realizza la casa."
-image: "/assets/img/redesign/project-lighting.png"
+image: /assets/img/social/lighting.jpg
+cover: /assets/img/redesign/project-lighting
 category: "Progettazione"
 author: "AbitareSmart"
 read_time: 2

@@ -3,7 +3,8 @@ layout: post
 lang: it
 title: "Guida introduttiva ad Apple HomeKit"
 excerpt: "Una guida completa per iniziare a utilizzare Apple HomeKit e l’app Apple Casa. Dalla configurazione alle scene e all’automazione domestica."
-image: /assets/img/blog/1-homekit.png
+image: /assets/img/social/homekit.jpg
+cover: /assets/img/blog/1-homekit
 category: "Ecosistemi"
 last_modified_at: 2026-12-10
 author: AbitareSmart

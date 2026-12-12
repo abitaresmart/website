@@ -3,7 +3,8 @@ layout: post
 lang: en
 title: "Getting started with Apple Home"
 excerpt: "A clear guide to setting up Apple Home, choosing compatible accessories, organising rooms, and building dependable scenes and automations."
-image: /assets/img/blog/1-homekit.png
+image: /assets/img/social/homekit.jpg
+cover: /assets/img/blog/1-homekit
 category: "Ecosystems"
 author: AbitareSmart
 contact_label: "Check which devices you can integrate"

@@ -17,7 +17,7 @@
 .brand-guide-hero h1 {
   max-width: 13ch;
   margin-bottom: 24px;
-  font-size: clamp(2.75rem, 6.7vw, 6.5rem);
+  font-size: var(--fs-1);
   overflow-wrap: anywhere;
 }
 
@@ -59,7 +59,7 @@
 
 .brand-guide-section > h2 {
   margin-bottom: 18px;
-  font-size: clamp(2rem, 5vw, 4.25rem);
+  font-size: var(--fs-2);
 }
 
 .brand-guide-section > p,
@@ -70,7 +70,7 @@
 
 .brand-guide-section .brand-guide-promise {
   color: var(--color-ink);
-  font-size: clamp(1.4rem, 3vw, 2.45rem);
+  font-size: var(--fs-3);
   font-weight: 650;
   letter-spacing: -0.035em;
   line-height: 1.15;
@@ -85,8 +85,7 @@
 }
 
 .brand-logo-sample,
-.brand-specimen,
-.brand-service-sample {
+.brand-specimen {
   padding: clamp(18px, 4vw, 42px);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
@@ -104,7 +103,7 @@
 }
 
 .brand-logo-sample figcaption {
-  font-size: 0.83rem;
+  font-size: var(--fs-small);
 }
 
 .brand-surface-inverse {
@@ -114,7 +113,7 @@
 
 .brand-type-display {
   margin-bottom: 12px;
-  font-size: clamp(2rem, 4.6vw, 4rem);
+  font-size: var(--fs-1);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1.04;
@@ -190,13 +189,8 @@
   font-size: clamp(1.35rem, 3vw, 2.25rem);
 }
 
-.brand-guide .home-panel {
-  max-width: 420px;
-  margin-inline: auto;
-}
-
 .brand-faq-sample {
-  background: var(--color-primary-pale);
+  background: var(--color-mint);
 }
 
 .brand-method-sample {
@@ -214,12 +208,6 @@
 
 .brand-guide .bento-copy {
   margin-top: 28px;
-}
-
-.brand-guide .service-card {
-  min-height: 0;
-  padding: 0;
-  border: 0;
 }
 
 .brand-prose-sample {
@@ -247,18 +235,6 @@
   transform: none;
 }
 
-.brand-guide .proof-inner {
-  width: 100%;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  padding-block: 16px;
-}
-
-.brand-guide .proof-list {
-  flex-wrap: wrap;
-  justify-content: flex-start;
-}
-
 .brand-component .cta-card {
   min-height: 0;
   padding-block: clamp(24px, 5vw, 60px);
@@ -275,7 +251,4 @@
     justify-self: start;
   }
 
-  .brand-guide .home-panel {
-    padding: 12px;
-  }
 }

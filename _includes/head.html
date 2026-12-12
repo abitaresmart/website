@@ -11,13 +11,16 @@
     <link rel="alternate" hreflang="{% if lang == 'en' %}it{% else %}en{% endif %}" href="{{ page.translation_url | absolute_url }}">
   {% endif %}
   <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+  {% if page.translation_url and page.sitemap != false %}<link rel="alternate" hreflang="x-default" href="{% if lang == 'it' %}{{ page.url | absolute_url }}{% else %}{{ page.translation_url | absolute_url }}{% endif %}">{% endif %}
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicons/favicon.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicons/favicon-96x96.png">
   <link rel="shortcut icon" href="/assets/img/favicons/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicons/apple-touch-icon.png">
   <link rel="manifest" href="/assets/img/favicons/site.webmanifest">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-200-800-latin.woff2">
   {% if page.home %}<link rel="preload" as="image" href="/assets/img/redesign/hero-smart-home.webp" imagesrcset="/assets/img/redesign/hero-smart-home-768.webp 768w, /assets/img/redesign/hero-smart-home.webp 1536w" imagesizes="(max-width: 900px) 94vw, 55vw" fetchpriority="high">{% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/abitaresmart-signal.css' | relative_url }}?v={{ asset_revision }}">
+  <link rel="stylesheet" href="{{ '/assets/css/abitaresmart.css' | relative_url }}?v={{ asset_revision }}">
   {% if page.brand_guide %}<link rel="stylesheet" href="{{ '/assets/css/brand-guide.css' | relative_url }}?v={{ asset_revision }}">{% endif %}
   {%- feed_meta -%}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ asset_revision }}" defer></script>

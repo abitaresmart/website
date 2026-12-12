@@ -97,43 +97,6 @@ scrollTopButton?.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 });
 
-document.querySelectorAll("[data-home-panel]").forEach(panel => {
-  const sceneToggle = panel.querySelector("[data-scene-toggle]");
-  const sceneLabel = panel.querySelector("[data-scene-label]");
-  const activeScene = sceneLabel.textContent;
-  const controls = panel.querySelectorAll("[data-room-control]");
-
-  function setScene(active) {
-    sceneToggle.setAttribute("aria-pressed", String(active));
-    sceneToggle.classList.toggle("is-on", active);
-    sceneLabel.textContent = active ? activeScene : sceneLabel.dataset.inactive;
-  }
-
-  function setControl(control, active) {
-    const state = control.querySelector("[data-state]");
-    control.setAttribute("aria-pressed", String(active));
-    control.classList.toggle(control.dataset.activeClass, active);
-    state.textContent = active ? state.dataset.active : state.dataset.inactive;
-  }
-
-  controls.forEach(control => {
-    const state = control.querySelector("[data-state]");
-    state.dataset.active = state.textContent;
-    control.dataset.activeClass = control.classList.contains("is-secure") ? "is-secure" : "is-on";
-    control.disabled = false;
-    control.addEventListener("click", () => {
-      setControl(control, control.getAttribute("aria-pressed") !== "true");
-      setScene(false);
-    });
-  });
-  sceneToggle.disabled = false;
-  sceneToggle.addEventListener("click", () => {
-    const active = sceneToggle.getAttribute("aria-pressed") !== "true";
-    if (active) controls.forEach(control => setControl(control, true));
-    setScene(active);
-  });
-});
-
 const contents = document.querySelector(".article-contents");
 if (contents) {
   const headings = document.querySelectorAll('[itemprop="articleBody"] :is(h2, h3)[id]');

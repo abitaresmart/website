@@ -3,7 +3,8 @@ layout: "post"
 lang: "en"
 title: "Can I integrate the devices I already own?"
 excerpt: "Three things to check before replacing lights, sensors or controls."
-image: "/assets/img/redesign/project-control.png"
+image: /assets/img/social/control.jpg
+cover: /assets/img/redesign/project-control
 category: "Planning"
 author: "AbitareSmart"
 read_time: 2

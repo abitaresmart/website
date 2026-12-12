@@ -4,7 +4,6 @@ lang: en
 service: assessment
 title: "Make sense of the smart home you already own."
 description: "An assessment of your existing setup to decide what to keep, what to integrate and where to start."
-cta: "Request a free introductory call"
 permalink: /en/services/existing-home/
 translation_url: /soluzioni/casa-esistente/
 privacy_url: /en/privacy/

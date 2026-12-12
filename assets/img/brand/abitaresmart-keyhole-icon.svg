@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="AbitareSmart">
+  <rect width="128" height="128" rx="28" fill="#0B211F"/>
+  <path d="M35.88 89.9 V63.26 Q35.88 60.3 38.1 58.08 L60.3 39.58 Q64 36.62 67.7 39.58 L89.9 58.08 Q92.12 60.3 92.12 63.26 V89.9" fill="none" stroke="#FFFDF8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M59.19 73.99 A9.25 9.25 0 1 1 68.81 73.99 L71.03 92.81 Q71.55 95.4 68.81 95.4 H59.19 Q56.45 95.4 56.97 92.81 Z" fill="#DDF86A"/>
+  <circle cx="64" cy="66.07" r="4.44" fill="#FF735C"/>
+</svg>

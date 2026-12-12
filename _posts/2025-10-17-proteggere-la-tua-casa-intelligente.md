@@ -1,9 +1,10 @@
 ---
 layout: post
 lang: it
-title: "Proteggere la tua Casa Intelligente: Le Pratiche Essenziali per la Sicurezza"
+title: "Proteggere la tua casa intelligente: le pratiche essenziali per la sicurezza"
 excerpt: "Con la crescita delle smart home, la sicurezza diventa indispensabile. Una casa intelligente deve essere non solo funzionale ma anche protetta da intrusioni e attacchi informatici. Questo articolo presenta le pratiche per garantire un ambiente domestico smart sicuro e affidabile."
-image: /assets/img/blog/3-security.png
+image: /assets/img/social/security.jpg
+cover: /assets/img/blog/3-security
 category: "Sicurezza"
 last_modified_at: 2026-12-10
 author: AbitareSmart

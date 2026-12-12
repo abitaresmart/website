@@ -3,7 +3,8 @@ layout: post
 lang: it
 title: "Come utilizzare le Routine di Alexa per rendere il tuo Amazon Echo ancora più intelligente"
 excerpt: "Lo strumento di automazione potente di Alexa apre infinite possibilità per la tua casa smart. Scopri come configurare, attivare e sfruttare al meglio le Routine di Alexa per rendere il tuo Amazon Echo (e la tua vita) più intelligente ed efficiente."
-image: /assets/img/blog/2-alexa.png
+image: /assets/img/social/alexa.jpg
+cover: /assets/img/blog/2-alexa
 category: "Automazioni"
 author: AbitareSmart
 contact_label: "Progetta le automazioni per la tua casa"
