@@ -14,6 +14,8 @@ Push to `main`. The workflow in `.github/workflows/jekyll.yml`:
 
 If a check fails, nothing is published. `gh-pages` is build output: never edit or delete it.
 
+GitHub Pages must stay set to **Settings → Pages → Deploy from a branch → `gh-pages` / root**. If it is switched to `main`, GitHub builds `main` itself on every push and publishes it even when the checks fail.
+
 To check the live site without deploying, run the workflow manually (`workflow_dispatch`), which runs `tools/check_production.py`.
 
 Local build: `bundle install && bundle exec jekyll serve`.
