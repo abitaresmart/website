@@ -48,6 +48,10 @@ Derived values are written in CSS, not added to the palette: lines (`rgba(11, 33
 - Use no more than one saturated colour as the focal point of a component.
 - Coral, Lime and Green never become body-text colours.
 
+### Dark theme
+
+Each palette entry also has a `dark` value. `site.js` sets `data-theme="dark"` on `<html>` from the header's sun/moon switch, the Luci tile in the hero demo (lights off = dark site), a saved choice, or the system setting on the first visit. The sections that are already dark in the light theme (footer, services, CTA card, security card, first contact card, service enquiry, brand-guide hero and samples) keep their light-theme tokens, so they look the same in both themes. Text on Lime always uses `--color-on-primary` (Ink).
+
 ### Verified contrast pairs
 
 | Foreground | Background | Ratio | Use |
