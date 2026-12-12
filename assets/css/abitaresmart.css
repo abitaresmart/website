@@ -1553,6 +1553,12 @@ body.menu-open .nav-shell {
   font-size: 0.87rem;
 }
 
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
 .social-link {
   display: inline-flex;
   align-items: center;

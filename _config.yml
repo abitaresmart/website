@@ -38,7 +38,14 @@ collections:
 
 
 twitter:
+  username: abitaresmart
   card: summary_large_image
+
+social:
+  name: AbitareSmart
+  links:
+    - https://instagram.com/abitaresmart
+    - https://x.com/abitaresmart
 
 exclude:
   - Gemfile
