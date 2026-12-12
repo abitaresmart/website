@@ -13,7 +13,10 @@
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="eyebrow"><span></span>{{ t.hero.eyebrow }}</p>
-      <h1>{{ t.hero.title_1 }} <span>{{ t.hero.title_2 }}</span></h1>
+      {%- assign words_1 = t.hero.title_1 | split: " " -%}
+      {%- assign words_2 = t.hero.title_2 | split: " " -%}
+      {%- assign offset = words_1 | size -%}
+      <h1>{% for word in words_1 %}<span class="word" style="--i: {{ forloop.index0 }}">{{ word }}</span> {% endfor %}<span>{% for word in words_2 %}<span class="word" style="--i: {{ forloop.index0 | plus: offset }}">{{ word }}</span>{% unless forloop.last %} {% endunless %}{% endfor %}</span></h1>
       <p class="hero-lede">{{ t.hero.body }}</p>
       <div class="hero-actions">
         <a class="button button-primary" href="{{ contact_url }}">{{ t.cta.button }}<svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>

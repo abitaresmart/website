@@ -8,6 +8,7 @@
     {%- include footer.html -%}
     {% assign locale = page.lang | default: site.lang %}
     <button class="scroll-top" type="button" data-scroll-top aria-label="{{ site.data.i18n[locale].footer.back_top }}">
+      <svg class="scroll-progress" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" pathLength="100"/></svg>
       <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
     </button>
   </body>
