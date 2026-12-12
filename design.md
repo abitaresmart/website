@@ -215,6 +215,11 @@ Depth should remain quiet:
 - **Collapsibles** (FAQ, contact process, article contents): height and fade, 300 ms; one FAQ item open at a time.
 - **Theme change**: the new theme is revealed in a circle growing from the control used (header switch or Luci tile), 700 ms, via the View Transitions API; elsewhere it switches instantly. Never fade colours element by element: inherited text colours lag behind.
 - **Menu button**: the three lines of the Lucide menu icon fold into an X (320 ms).
+- **Hero entrance**: the headline rises in word by word (90 ms apart), then the text and buttons, then the demo card (900 ms).
+- **Arrow nudge**: on hover, arrow icons in buttons and links move 3–4 px in their own direction.
+- **Reading progress**: a coral ring around the back-to-top button fills as the page scrolls.
+- **Copied**: "Copia indirizzo" swaps its icon for a check mark for 1.8 s.
+- **Example photos** settle from a 1.08 zoom as their card is revealed. They are not links, so they get no hover zoom.
 
 ## 10. Localization
 

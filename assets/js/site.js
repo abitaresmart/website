@@ -61,6 +61,8 @@ const updateHeader = () => {
     lastY = y;
   }
   scrollTopButton?.classList.toggle("is-visible", y > 600);
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  scrollTopButton?.style.setProperty("--progress", scrollable > 0 ? Math.min(1, y / scrollable).toFixed(3) : "0");
 };
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
@@ -124,6 +126,15 @@ if (copyEmail && navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(email);
       status.textContent = status.dataset.copied;
+      // Swap the copy icon for a check mark for a moment.
+      const use = copyEmail.querySelector("use");
+      use?.setAttribute("href", "#icon-check");
+      copyEmail.classList.add("is-copied");
+      clearTimeout(copyEmail.resetTimer);
+      copyEmail.resetTimer = setTimeout(() => {
+        use?.setAttribute("href", "#icon-copy");
+        copyEmail.classList.remove("is-copied");
+      }, 1800);
     } catch {
       status.textContent = status.dataset.failed;
     }

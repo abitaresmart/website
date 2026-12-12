@@ -651,6 +651,25 @@ body.menu-open .nav-shell {
 
 
 
+/* Reading progress: a coral ring around the back-to-top button fills as the page scrolls (site.js sets --progress). */
+.scroll-progress {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.scroll-progress circle {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--progress, 0) * 100);
+}
+
 .scroll-top.is-visible {
   visibility: visible;
   opacity: 1;
@@ -680,7 +699,7 @@ body.menu-open .nav-shell {
   font-size: var(--fs-display);
 }
 
-.hero-copy h1 span {
+.hero-copy h1 > span:not(.word) {
   display: block;
 }
 
@@ -929,7 +948,76 @@ body.menu-open .nav-shell {
 
 @media (prefers-reduced-motion: no-preference) {
   .home-panel {
-    animation: panel-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 450ms both;
+    animation: panel-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 900ms both;
+  }
+
+  /* Hero entrance: the headline rises in word by word, then the text and buttons, then the demo card. */
+  .hero-copy h1 .word {
+    display: inline-block;
+    animation: word-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(120ms + var(--i) * 90ms) both;
+  }
+
+  .hero-copy > :is(.eyebrow, .hero-lede, .hero-actions, .hero-note) {
+    animation: word-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 520ms both;
+  }
+
+  .hero-copy > .eyebrow {
+    animation-delay: 0ms;
+  }
+
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+    }
+  }
+
+  /* Arrows nudge in their own direction when their button or link is hovered. */
+  :is(.button, .text-link, .card-link, .scroll-top) .icon {
+    transition: transform 220ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  @media (hover: hover) {
+    :is(.button, .text-link, .card-link):hover .icon:has(use[href="#icon-arrow"]) {
+      transform: translateX(4px);
+    }
+
+    :is(.button, .text-link, .card-link):hover .icon:has(use[href="#icon-arrow-up-right"]) {
+      transform: translate(3px, -3px);
+    }
+
+    :is(.button, .text-link, .card-link):hover .icon:has(use[href="#icon-arrow-down"]) {
+      transform: translateY(3px);
+    }
+
+    :is(.button, .text-link, .card-link):hover .icon:has(use[href="#icon-arrow-left"]) {
+      transform: translateX(-4px);
+    }
+
+    .scroll-top:hover .icon {
+      transform: translateY(-3px);
+    }
+  }
+
+  /* "Copied": the check mark pops in. */
+  .copy-email.is-copied .icon {
+    animation: pop 360ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0.4);
+    }
+  }
+
+  /* Example photos settle from a slight zoom as their card is revealed (the cards are not links,
+     so no hover zoom that would suggest a click). */
+  .project-image img {
+    transition: transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .project-card.reveal:not(.is-visible) .project-image img {
+    transform: scale(1.08);
   }
 
   @keyframes panel-in {
@@ -2262,6 +2350,10 @@ main > section[id],
 .article-contents summary .icon {
   margin-right: 8px;
   vertical-align: -0.25em;
+}
+
+.copy-email.is-copied {
+  color: var(--color-primary);
 }
 
 .copy-email {
