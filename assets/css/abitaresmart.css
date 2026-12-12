@@ -2316,6 +2316,12 @@ main > section[id],
   scroll-margin-block-start: calc(var(--header-h) + 12px);
 }
 
+/* The skip-link target only receives focus so keyboard users continue from there: no outline
+   (it showed as a coral line under the header). */
+#main-content:focus {
+  outline: none;
+}
+
 .post-back,
 .contact-email-actions {
   flex-wrap: wrap;
