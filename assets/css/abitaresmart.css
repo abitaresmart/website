@@ -1102,7 +1102,7 @@ body.menu-open .nav-shell {
 /* CTA */
 
 .cta-section {
-  padding: 34px 0 0;
+  padding: 34px 0 clamp(56px, 8vw, 104px);
   background: var(--color-canvas);
 }
 
