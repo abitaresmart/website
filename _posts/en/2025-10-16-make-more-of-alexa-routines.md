@@ -2,11 +2,11 @@
 layout: post
 lang: en
 title: "Make more of Alexa Routines"
-excerpt: "Learn how to combine voice, schedules, sensors, and smart-home actions into Alexa Routines that are useful, predictable, and easy for everyone to use."
+excerpt: "Learn how to combine voice, schedules, sensors, and smart-home actions into Alexa Routines that are useful, predictable, and easy for everyone to use. Updated for Alexa+."
 image: /assets/img/social/alexa.jpg
 cover: /assets/img/blog/2-alexa
 category: "Automations"
-last_modified_at: 2026-07-13
+last_modified_at: 2026-12-12
 author: AbitareSmart
 contact_label: "Plan automations for your home"
 read_time: 7
@@ -29,7 +29,7 @@ Some routines also use delays between actions or conditions that limit when they
 
 ## Create your first routine
 
-In the Alexa app, open **More**, select **Routines**, and choose the option to add a routine. Give it a name that describes the outcome rather than the device involved.
+In the Alexa app, open the **Routines** section (usually under **More**) and choose the option to add a routine. Amazon’s [routine help page](https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=G2PYLKJN3XVZ55EQ) has the current steps for your version of the app. Give it a name that describes the outcome rather than the device involved.
 
 Choose the trigger, add actions in the order you want them to happen, select the Echo device that should respond if needed, and save. Test the routine immediately, then test it again under the conditions in which it will normally run.
 
@@ -66,6 +66,12 @@ Location can be convenient for arrival and departure actions, but test it carefu
 5. **Night path:** use motion to light a hallway dimly for a few minutes during sleeping hours.
 
 Each one solves a small, recognisable moment. That is usually more valuable than a complex “do everything” routine.
+
+## Alexa+ and routines
+
+[Alexa+](https://www.amazon.it/nuovalexa), Amazon’s generative-AI version of Alexa, has been available in Italy in early access on compatible Echo devices since April 2026. It is included with Amazon Prime and paid otherwise, and in Italy it works in Italian only. It understands more natural, multi-part requests, but routines remain the most predictable way to automate a home: they do the same thing, in the same order, even when nobody speaks.
+
+If you move to Alexa+, check that your existing routines still behave as before. It is also a good moment to rename and simplify them.
 
 ## Make routines easier to maintain
 

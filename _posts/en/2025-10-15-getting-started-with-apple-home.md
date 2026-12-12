@@ -6,7 +6,7 @@ excerpt: "A clear guide to setting up Apple Home, choosing compatible accessorie
 image: /assets/img/social/homekit.jpg
 cover: /assets/img/blog/1-homekit
 category: "Ecosystems"
-last_modified_at: 2026-07-13
+last_modified_at: 2026-12-12
 author: AbitareSmart
 contact_label: "Check which devices you can integrate"
 read_time: 8
@@ -34,7 +34,9 @@ Before adding accessories, make sure your home network is stable in every area y
 - an Apple home hub for remote access and dependable automations;
 - a written record of device locations, names, and recovery codes.
 
-An Apple TV or HomePod can act as a home hub. Thread-based accessories also need a compatible Thread border router to reach the rest of your network. Some Apple home hubs include this capability, but it is worth checking the exact model.
+Since 10 February 2026, Apple supports only the new Apple Home architecture; if your home still uses the previous one, [upgrade it](https://support.apple.com/102287). The new architecture needs a home hub: an Apple TV or a HomePod that stays on. It runs your automations and is required for remote control, sharing the home and Home notifications. iPad is no longer supported as a home hub.
+
+Thread-based accessories also need a Thread border router to reach the rest of your network. HomePod mini, HomePod (2nd generation) and the Apple TV 4K models with Thread can do this, but check the exact model.
 
 ## Set up the home clearly
 
