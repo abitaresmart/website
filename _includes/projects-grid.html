@@ -1,0 +1,22 @@
+{%- comment -%}
+Real projects first (newest first), then ideas to fill the grid up to include.limit (default 3).
+ideas="no" shows real projects only.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[include.lang] -%}
+{%- assign cases = site.projects | where: "lang", include.lang | sort: "date" | reverse -%}
+{%- assign limit = include.limit | default: 3 -%}
+<div class="projects-grid">
+  {%- for case in cases limit: limit -%}
+  {% include project-card.html case=case index=forloop.index labels=t.projects %}
+  {%- endfor -%}
+  {%- if include.ideas != "no" -%}
+  {%- assign shown = cases.size -%}
+  {%- if shown < limit -%}
+  {%- assign free = limit | minus: shown -%}
+  {%- for project in t.projects.list limit: free -%}
+  {%- assign position = shown | plus: forloop.index -%}
+  {% include project-card.html project=project index=position labels=t.projects %}
+  {%- endfor -%}
+  {%- endif -%}
+  {%- endif -%}
+</div>

@@ -1,16 +1,30 @@
 ---
-layout: "post"
 lang: "it"
-title: "Progetto: il quadro che racconta la giornata di casa"
-excerpt: "Per una famiglia di Milano abbiamo progettato un quadro a inchiostro elettronico: impegni, meteo, tram e temperatura delle stanze in un solo sguardo."
+title: "Il quadro che racconta la giornata di casa"
+summary: "Per una famiglia di Milano abbiamo progettato un quadro a inchiostro elettronico: impegni, meteo, tram e temperatura delle stanze in un solo sguardo."
+date: 2026-12-12
 image: /assets/img/social/eink-dashboard.jpg
 cover: /assets/img/blog/eink/cover
-category: "Progetti"
-author: "AbitareSmart"
-read_time: 3
+cover_alt: "Il quadro a inchiostro elettronico appeso a una parete, in una cornice di legno chiaro"
+place: "Milano"
+year: 2026
+facts:
+  - label: "Dove"
+    value: "Milano"
+  - label: "Soluzione"
+    value: "Quadro informativo su misura"
+  - label: "Anno"
+    value: "2026"
+highlights:
+  - value: "1 sguardo"
+    label: "per impegni, meteo, tram e casa"
+  - value: "~2 settimane"
+    label: "con una sola carica, senza cavi"
+  - value: "Giorno 1"
+    label: "ha scoperto due sensori guasti da giorni"
 service: "assessment"
-permalink: "/blog/progetto-quadro-giornata-di-casa/"
-translation_url: "/en/journal/project-a-frame-for-the-family-day/"
+permalink: "/progetti/quadro-giornata-di-casa/"
+translation_url: "/en/projects/a-frame-for-the-family-day/"
 ---
 
 Ogni mattina la stessa corsa: aprire il calendario, controllare il meteo, guardare tra quanto passa il tram. Una famiglia di Milano ci ha chiesto un modo più semplice. Il risultato è un quadro appeso in casa che mostra tutto ciò che serve, e niente di più.
@@ -42,7 +56,3 @@ Una cornice in legno con uno schermo a inchiostro elettronico, lo stesso dei let
 ## Il risultato
 
 Basta uno sguardo uscendo di casa per sapere cosa c’è in programma, se serve l’ombrello e se c’è tempo per un caffè prima del tram. E il quadro si è dimostrato utile dal primo giorno: ha segnalato due sensori di temperatura fuori uso da giorni, senza che nessuno in casa se ne fosse accorto.
-
-## Ne vuoi uno anche tu?
-
-Ogni casa ha le sue abitudini. Il tuo quadro può mostrare quello che conta per voi: gli orari della scuola, la raccolta differenziata, i consumi della giornata. [Raccontaci cosa vorresti vedere](/contatti/) e lo progettiamo insieme.

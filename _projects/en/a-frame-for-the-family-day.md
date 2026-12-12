@@ -1,16 +1,30 @@
 ---
-layout: "post"
 lang: "en"
-title: "Project: a picture frame that tells the family’s day"
-excerpt: "For a family in Milan we designed an e-ink picture frame: plans, weather, trams and room temperatures at a single glance."
+title: "A picture frame that tells the family’s day"
+summary: "For a family in Milan we designed an e-ink picture frame: plans, weather, trams and room temperatures at a single glance."
+date: 2026-12-12
 image: /assets/img/social/eink-dashboard.jpg
 cover: /assets/img/blog/eink/cover
-category: "Projects"
-author: "AbitareSmart"
-read_time: 3
+cover_alt: "The e-ink frame hanging on a wall, in a light wooden frame"
+place: "Milan"
+year: 2026
+facts:
+  - label: "Where"
+    value: "Milan"
+  - label: "Solution"
+    value: "Made-to-measure information frame"
+  - label: "Year"
+    value: "2026"
+highlights:
+  - value: "1 glance"
+    label: "for plans, weather, trams and the home"
+  - value: "~2 weeks"
+    label: "on a single charge, no cables"
+  - value: "Day 1"
+    label: "it found two sensors that had been dead for days"
 service: "assessment"
-permalink: "/en/journal/project-a-frame-for-the-family-day/"
-translation_url: "/blog/progetto-quadro-giornata-di-casa/"
+permalink: "/en/projects/a-frame-for-the-family-day/"
+translation_url: "/progetti/quadro-giornata-di-casa/"
 ---
 
 Every morning, the same rush: open the calendar, check the weather, see when the next tram is due. A family in Milan asked us for something simpler. The result is a picture frame on the wall that shows everything they need, and nothing more.
@@ -42,7 +56,3 @@ A wooden frame with an e-ink screen, the same kind used in e-book readers: it re
 ## The result
 
 One glance on the way out tells them what is planned, whether to take an umbrella and if there is time for a coffee before the tram. The frame proved its worth on day one: it flagged two temperature sensors that had been dead for days without anyone at home noticing.
-
-## Would you like one too?
-
-Every home has its own rhythm. Your frame can show what matters to you: school times, recycling days, today’s energy use. [Tell us what you would like to see](/en/contact/) and we will design it with you.

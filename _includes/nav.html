@@ -5,11 +5,13 @@
   {% assign other_home = "/" %}
   {% assign journal_url = "/en/journal/" %}
   {% assign contact_url = "/en/contact/" %}
+  {% assign projects_url = "/en/projects/" %}
 {% else %}
   {% assign home_url = "/" %}
   {% assign other_home = "/en/" %}
   {% assign journal_url = "/blog/" %}
   {% assign contact_url = "/contatti/" %}
+  {% assign projects_url = "/progetti/" %}
 {% endif %}
 <a class="skip-link" href="#main-content">{{ t.nav.skip }}</a>
 <header class="site-header" data-header>
@@ -23,7 +25,7 @@
     <nav class="nav-links" id="primary-navigation" aria-label="{{ t.nav.aria }}" data-menu>
       <a href="{{ home_url }}#services">{{ t.nav.services }}</a>
       <a href="{{ home_url }}#method">{{ t.nav.method }}</a>
-      <a href="{{ home_url }}#projects">{{ t.nav.projects }}</a>
+      <a href="{{ projects_url }}"{% if page.url == projects_url %} aria-current="page"{% elsif page.layout == "project" %} aria-current="true"{% endif %}>{{ t.nav.projects }}</a>
       <a href="{{ journal_url }}"{% if page.url == journal_url %} aria-current="page"{% elsif page.layout == "post" %} aria-current="true"{% endif %}>{{ t.nav.journal }}</a>
       <div class="nav-actions">
         <a class="language-switch" data-language-link href="{{ page.translation_url | default: other_home }}" lang="{% if lang == 'en' %}it{% else %}en{% endif %}" hreflang="{% if lang == 'en' %}it{% else %}en{% endif %}" aria-label="{{ t.switch_label }}">{{ t.switch_short }}</a>

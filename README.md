@@ -25,7 +25,8 @@ Local build: `bundle install && bundle exec jekyll serve`.
 | `index.html`, `en/index.html` | Home pages (content in `_includes/home-experience.html`) |
 | `_pages/`, `en/` | Italian and English pages: about, contact, services, guides index, brand guide, legal |
 | `_pages/legacy/` | Redirects from the 2025 site's URLs (`/about.html`, `/blog/<post>.html`, …) to the current ones |
-| `_posts/`, `_posts/en/` | Guides (blog). Front matter: `image` = 1200×630 share JPEG, `cover` = WebP base path |
+| `_posts/`, `_posts/en/` | **Guides** (tutorials, how-to) at `/blog/…` and `/en/journal/…`. Front matter: `image` = 1200×630 share JPEG, `cover` = WebP base path |
+| `_projects/`, `_projects/en/` | **Projects** (real case studies) at `/progetti/…` and `/en/projects/…`, layout `project`. Front matter: `summary`, `cover`, `cover_alt`, `place`, `year`, `facts`, `highlights`, `service`; the story is the content. They appear first on the homepage and on `/progetti/`, followed by the "Idea" cards from `_data/i18n.yml` (`projects.list`) until there are three real ones |
 | `_data/i18n.yml` | All interface copy, Italian and English |
 | `_data/journeys.yml` | The two service paths (existing home, renovation or new build) and the enquiry process |
 | `_data/brand_palette.yml` | The 11 brand colours, light and dark values: the CSS tokens and logo files come from here |
