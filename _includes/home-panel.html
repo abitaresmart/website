@@ -1,29 +1,25 @@
-{%- assign p = include.panel -%}
+{% assign p = include.panel %}
 <div class="home-panel" role="group" aria-label="{{ p.aria }}" data-home-panel>
-  <div class="panel-head">
-    <div>
-      <span class="panel-kicker">{{ p.title }}</span>
-      <strong>{{ p.rooms }}</strong>
-    </div>
-    <span class="connected"><i></i>{{ p.connected }}</span>
-  </div>
-  <div class="scene-card">
-    <div class="scene-icon"><svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg></div>
-    <div><span>{{ p.scene_label }}</span><strong data-scene-label data-inactive="{{ p.scene_inactive | escape }}" aria-live="polite">{{ p.scene }}</strong></div>
-    <button type="button" class="scene-toggle is-on" aria-label="{{ p.scene_toggle }}" aria-pressed="true" data-scene-toggle disabled><span></span></button>
+  <strong>{{ p.title }}</strong>
+  <p>{{ p.hint }}</p>
+  <div class="scene-options">
+    {% assign scenes = "morning,cinema,away,night" | split: "," %}
+    {% for scene in scenes %}
+      <button type="button" data-scene="{{ scene }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>{{ p.scenes[forloop.index0] }}
+      </button>
+    {% endfor %}
   </div>
   <div class="room-stats">
-    <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control data-room="lights" disabled>
-      <svg class="icon" aria-hidden="true"><use href="#icon-light"></use></svg>
-      <span>{{ p.lights }}</span><strong data-state data-inactive="0%">{{ p.lights_on }}</strong>
-    </button>
-    <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control disabled>
-      <svg class="icon" aria-hidden="true"><use href="#icon-climate"></use></svg>
-      <span>{{ p.climate }}</span><strong data-state data-inactive="{{ p.off_label }}">{{ p.temperature }}</strong>
-    </button>
-    <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control disabled>
-      <svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>
-      <span>{{ p.security }}</span><strong data-state data-inactive="{{ p.disarmed }}">{{ p.secure }}</strong>
-    </button>
+    {% assign controls = "lights,climate,security" | split: "," %}
+    {% assign icons = "light,climate,lock" | split: "," %}
+    {% for control in controls %}
+      <button type="button" class="room-stat" aria-pressed="true" data-room-control data-room="{{ control }}" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#icon-{{ icons[forloop.index0] }}"></use></svg>
+        <span>{{ p[control] }}</span>
+        <strong data-state data-inactive="{% case control %}{% when 'lights' %}0%{% when 'climate' %}{{ p.off_label }}{% else %}{{ p.disarmed }}{% endcase %}">{% case control %}{% when 'lights' %}72%{% when 'climate' %}21 °C{% else %}{{ p.secure }}{% endcase %}</strong>
+      </button>
+    {% endfor %}
   </div>
+  <span class="scene-status" role="status" data-manual="{{ p.custom }}"></span>
 </div>

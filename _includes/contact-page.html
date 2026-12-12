@@ -1,0 +1,20 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign process = site.data.journeys[page.lang] %}
+<section class="container contact-grid">
+  <header class="contact-intro">
+    <p class="eyebrow"><span></span>{{ t.footer.contact }}</p>
+    <h1>{{ page.title }}</h1>
+    <p>{{ t.contact.intro }}</p>
+  </header>
+  <div class="contact-card">
+    {% include contact-form.html topics=true %}
+    {% include contact-email.html %}
+  </div>
+  <div class="contact-details">
+    <p><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg>{{ t.contact.area }}</p>
+    <details class="contact-process">
+      <summary>{{ process.process }}</summary>
+      <ol class="contact-checklist">{% for step in process.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+    </details>
+  </div>
+</section>

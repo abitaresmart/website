@@ -10,19 +10,26 @@ it:
     - "Se approvi il piano e lo realizzi con noi, l’importo già pagato per la progettazione viene scalato dal totale del progetto."
   reply: "Lavoriamo principalmente a Milano e valutiamo altre zone d’Italia su richiesta. Indica il comune e la prima decisione da prendere. Ti rispondiamo normalmente entro due giorni lavorativi."
   paths:
+    - key: start
+      image: project-security
+      title: "Voglio iniziare con la domotica"
+      url: /soluzioni/primi-passi/
+      summary: "Parti da una stanza o da un gesto quotidiano, come accendere la luce quando rientri."
+      link: "Scopri da dove partire"
+      subject: "Primi passi con la domotica"
     - key: assessment
       image: project-control
-      title: "Ho già una casa smart"
+      title: "Ho già dispositivi smart"
       url: /soluzioni/casa-esistente/
       summary: "Luci, clima e sensori usano app diverse? Scopri cosa puoi tenere e cosa conviene collegare."
-      link: "Scopri la valutazione"
+      link: "Migliora il tuo sistema"
       subject: "Valutazione della mia casa smart"
     - key: renovation
       image: project-lighting
       title: "Sto ristrutturando o costruendo"
       url: /soluzioni/ristrutturazione/
-      summary: "Ristrutturazione o casa nuova: stai definendo l’impianto con architetto ed elettricista? Individua le scelte da fare prima dei lavori."
-      link: "Prepara il progetto"
+      summary: "Definisci luci, comandi e rete insieme ad architetto ed elettricista prima di iniziare i lavori."
+      link: "Pianifica il progetto"
       subject: "Progetto domotico per una ristrutturazione o una casa nuova"
 en:
   eyebrow: "Services"
@@ -36,17 +43,24 @@ en:
     - "If you approve the plan and go ahead with us, the design fee you have already paid is deducted from the project total."
   reply: "We work primarily in Milan and consider projects elsewhere in Italy by arrangement. Include the town or city and the first decision you need to make. We usually reply within two business days."
   paths:
+    - key: start
+      image: project-security
+      title: "I’m new to smart homes"
+      url: /en/services/getting-started/
+      summary: "Start with a single room or an everyday task, like turning on the light when you get home."
+      link: "Find a starting point"
+      subject: "Getting started with a smart home"
     - key: assessment
       image: project-control
-      title: "I already have a smart home"
+      title: "I have smart devices"
       url: /en/services/existing-home/
       summary: "Using different apps for lighting, heating and sensors? Find out what you can keep and what could work together."
-      link: "Explore the assessment"
+      link: "Improve your setup"
       subject: "Assessment of my existing smart home"
     - key: renovation
       image: project-lighting
       title: "I’m renovating or building"
       url: /en/services/renovation/
-      summary: "Renovation or new build: planning with an architect or electrician? Identify the decisions to make before work starts."
+      summary: "Plan lighting, controls and networking with your architect and electrician before work begins."
       link: "Plan the installation"
       subject: "Smart-home design for a renovation or new build"

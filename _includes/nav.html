@@ -18,6 +18,9 @@
   <div class="container nav-shell">
     {% include brand-lockup.html url=home_url %}
 
+    {% if page.home %}
+      <a class="mobile-contact button button-small button-dark" href="{{ contact_url }}">{{ t.footer.contact }}</a>
+    {% endif %}
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="{{ t.nav.menu }}" data-open-label="{{ t.nav.menu }}" data-close-label="{{ t.nav.close }}" data-menu-toggle>
       <svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><line class="menu-top" x1="4" x2="20" y1="6" y2="6"/><line class="menu-mid" x1="4" x2="20" y1="12" y2="12"/><line class="menu-bottom" x1="4" x2="20" y1="18" y2="18"/></svg>
     </button>
@@ -28,7 +31,7 @@
       <a href="{{ projects_url }}"{% if page.url == projects_url %} aria-current="page"{% elsif page.layout == "project" %} aria-current="true"{% endif %}>{{ t.nav.projects }}</a>
       <a href="{{ journal_url }}"{% if page.url == journal_url %} aria-current="page"{% elsif page.layout == "post" %} aria-current="true"{% endif %}>{{ t.nav.journal }}</a>
       <div class="nav-actions">
-        <a class="language-switch" data-language-link href="{{ page.translation_url | default: other_home }}" lang="{% if lang == 'en' %}it{% else %}en{% endif %}" hreflang="{% if lang == 'en' %}it{% else %}en{% endif %}" aria-label="{{ t.switch_label }}">{{ t.switch_short }}</a>
+        <a class="language-switch" data-language-link href="{{ page.translation_url | default: other_home }}" lang="{% if lang == 'en' %}it{% else %}en{% endif %}" hreflang="{% if lang == 'en' %}it{% else %}en{% endif %}" aria-label="{{ t.switch_short }} · {{ t.switch_label }}">{{ t.switch_short }}</a>
         <button class="theme-switch" type="button" aria-pressed="false" aria-label="{{ t.nav.theme }}" title="{{ t.nav.theme }}" data-theme-toggle>
           <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
           <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>

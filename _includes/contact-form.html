@@ -1,10 +1,21 @@
 {% assign contact = site.data.i18n[page.lang].contact %}
-{% if site.contact_form_endpoint %}
-<form id="enquiry-form" class="contact-form" method="post" action="{{ site.contact_form_endpoint | escape }}">
+<form id="enquiry-form" class="contact-form" method="post"
+  {% if site.contact_form_endpoint %}action="{{ site.contact_form_endpoint | escape }}"{% else %}data-email-draft hidden{% endif %}>
   <input type="hidden" name="language" value="{{ page.lang }}">
   {% if include.subject %}<input type="hidden" name="service" value="{{ include.subject | escape }}">{% endif %}
+  {% if include.topics %}{% include enquiry-topic.html %}{% endif %}
   {% include contact-fields.html labels=contact %}
-  <p><a href="{{ page.privacy_url }}">{{ contact.privacy }}</a></p>
-  <button class="button button-primary" type="submit">{{ contact.submit }}</button>
+  {% unless site.contact_form_endpoint %}
+    <p id="draft-help">{{ contact.draft_help }}</p>
+  {% endunless %}
+  <button class="button button-primary" type="submit" {% unless site.contact_form_endpoint %}aria-describedby="draft-help"{% endunless %}>
+    {% if site.contact_form_endpoint %}{{ contact.submit }}{% else %}{{ contact.draft }}{% endif %}
+    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+  </button>
+  <a class="privacy-link" href="{{ page.privacy_url }}">{{ contact.privacy }}</a>
+  {% unless site.contact_form_endpoint %}
+    <div data-draft-fallback hidden>
+      <label>{{ contact.fallback }}<textarea rows="4" readonly></textarea></label>
+    </div>
+  {% endunless %}
 </form>
-{% endif %}

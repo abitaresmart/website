@@ -50,7 +50,7 @@ Derived values are written in CSS, not added to the palette: lines (`rgba(11, 33
 
 ### Dark theme
 
-Each palette entry also has a `dark` value. `site.js` sets `data-theme="dark"` on `<html>` from the header's sun/moon switch, the Luci tile in the hero demo (lights off = dark site), a saved choice, or the system setting on the first visit. The sections that are already dark in the light theme (footer, services, CTA card, security card, first contact card, service enquiry, brand-guide hero and samples) keep their light-theme tokens, so they look the same in both themes. Text on Lime always uses `--color-on-primary` (Ink).
+Each palette entry also has a `dark` value. `site.js` sets `data-theme="dark"` on `<html>` from the header's sun/moon switch, a temporary preview in the hero demo, a saved choice, or the system setting on the first visit. The sections that are already dark in the light theme (footer, services, CTA card, security card, contact card, service enquiry, brand-guide hero and samples) keep their light-theme tokens, so they look the same in both themes. Text on Lime always uses `--color-on-primary` (Ink).
 
 ### Verified contrast pairs
 
@@ -123,7 +123,7 @@ The root size is `106.25%`: 17 px at the browser default, and it still follows e
 | Lead (`--fs-lead`) | `clamp(1.05rem, 1.35vw, 1.24rem)` | Intro paragraphs |
 | Body | `1rem / 1.65` (17 px) | Default reading, method steps |
 | UI text | `0.94rem` (16 px) | Navbar links, buttons, text links, card text, footer claim |
-| Header button | `0.88rem` (15 px) | The compact "Chiedi informazioni" in the navbar |
+| Header button | `0.88rem` (15 px) | The compact "Contattaci" in the navbar |
 | Small (`--fs-small`) | `0.875rem` (15 px) | Footer links, social links, captions |
 | Label (`--fs-label`) | `0.75rem` (12.75 px), DM Mono | The minimum size anywhere. Uppercase, tracked, concise |
 
@@ -173,7 +173,7 @@ Depth should remain quiet:
 
 ### Buttons
 
-- **Primary:** Lime background, Ink text, lighter lime on hover. One label everywhere: "Chiedi informazioni" / "Get in touch".
+- **Primary:** Lime background, Ink text, lighter lime on hover. Use a specific label for the action, such as “Parliamo della tua casa” or “Prepara l’email”.
 - **Dark:** Ink background, Canvas text; Mint on hover.
 - Minimum height: **44 px**; preferred primary height: **54 px**.
 - Buttons use pill geometry and a subtle `translateY(-2px)` hover response.
@@ -182,7 +182,7 @@ Depth should remain quiet:
 ### Cards
 
 - Default cards use White on Canvas with a low-contrast Ink border.
-- Soft feature cards use Mint or Lime, never both in the same card.
+- Soft feature cards use Mint or Warm Surface. Reserve Lime for the primary action.
 - Dark cards use Ink with White copy; their decoration is a large, faint keyhole mark (`.mark-watermark`) whose light stays Coral.
 
 ### Navigation
@@ -202,7 +202,7 @@ Depth should remain quiet:
 
 - **Guides** (`/blog/`, "Guide" in the menu): tutorials and practical answers. Article layout, can be longer, ends with a link to the related service.
 - **Projects** (`/progetti/`, "Progetti" in the menu): real work for real clients. Short and photo-led: cover photo, facts strip (where, solution, year), three highlights, then La richiesta · Cosa abbiamo realizzato · Perché è diverso · Il risultato, and a "Vorresti qualcosa di simile?" card that opens the contact page with the project preselected. No technical how-to.
-- **Ideas**: the illustrative cards (AI renderings) are always labelled "Idea" and are not links. On the homepage they only fill the projects row until there are three real projects.
+- **Ideas**: the illustrative cards (AI renderings) are labelled "Idea" and have a separate section on the projects page. Their enquiry links preselect a topic. The homepage features the latest real project.
 - Never present an illustration as delivered work, and never publish a client's names or location data: blur names in photos and strip photo metadata.
 
 ## 8. Imagery and illustration
@@ -223,7 +223,7 @@ Depth should remain quiet:
 - Keep transforms small: 2 px lift, slight icon rotation, or restrained image zoom.
 - Respect `prefers-reduced-motion: reduce`; remove nonessential animation and smooth scrolling.
 - Nothing moves on its own in a loop. Motion answers a click or the first appearance of something.
-- **Hero demo widget** (`_includes/home-panel.html`): floats in once after load (800 ms); the switch knob, tile colours and values animate on click; turning the scene on switches the rooms one after another (90 ms apart).
+- **Hero demo widget** (`_includes/home-panel.html`): floats in once after load (800 ms); four scenes update the room photo, tile values and theme together. Only the header switch saves the theme.
 - **Scroll reveal** (`site.js`): headings and cards fade in and rise 22 px once, staggered 90 ms between siblings, then hand back to their own transitions.
 - **Collapsibles** (FAQ, contact process, article contents): height and fade, 300 ms; one FAQ item open at a time.
 - **Theme change**: the new theme is revealed in a circle growing from the control used (header switch or Luci tile), 700 ms, via the View Transitions API; elsewhere it switches instantly. Never fade colours element by element: inherited text colours lag behind.

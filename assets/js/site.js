@@ -30,6 +30,14 @@ if (menuButton && menu) {
   document.documentElement.classList.remove("no-js");
 }
 
+// On phones keep a compact contact action in the header beyond the hero.
+const hero = document.querySelector(".hero");
+if (hero && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    header.classList.toggle("past-hero", entry.boundingClientRect.bottom <= 0);
+  }).observe(hero);
+}
+
 const scrollTopButton = document.querySelector("[data-scroll-top]");
 const HIDE_AFTER = 260;
 let lastY = window.scrollY;
@@ -160,15 +168,41 @@ if (topicField) {
     emailLink.href = email.href;
     for (const link of languageLinks) {
       const url = new URL(link.href);
-      if (select.value) url.searchParams.set("topic", select.value);
+      if (select.value) url.searchParams.set("topic", select.selectedOptions[0].dataset.translation || select.value);
       else url.searchParams.delete("topic");
       link.href = url.href;
     }
   }
 
   updateTopic();
-  topicField.hidden = false;
+  topicField.hidden = !select.value;
   select.addEventListener("change", updateTopic);
+}
+
+// With no endpoint configured the form only prepares a local draft.
+// Keep the original email link free of personal details and available without JS.
+const draftForm = document.querySelector("[data-email-draft]");
+if (draftForm) {
+  const emailLink = document.querySelector(".contact-email-actions a");
+  const fallback = draftForm.querySelector("[data-draft-fallback]");
+  const message = draftForm.elements.message;
+  draftForm.addEventListener("input", () => { fallback.hidden = true; });
+  draftForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const draft = new URL(emailLink.href);
+    const lines = ["email", "location"].map(name => {
+      const field = draftForm.elements[name];
+      return field.labels[0].textContent.trim() + ": " + field.value.trim();
+    });
+    const body = [...lines, "", message.value.trim()].join("\n");
+    fallback.querySelector("textarea").value = draft.searchParams.get("subject") + "\n\n" + body;
+    fallback.hidden = false;
+    const url = draft.href + "&body=" + encodeURIComponent(body.replaceAll("\n", "\r\n"));
+    // Long mailto URLs can be silently truncated by email clients.
+    if (url.length <= 2000) window.location.href = url;
+    else fallback.querySelector("textarea").focus();
+  });
+  draftForm.hidden = false;
 }
 
 // Collapsible sections (FAQ, contact process, article contents) open and close with a short
@@ -271,7 +305,9 @@ const siteTheme = (() => {
         apply();
       }
     }
-    try { localStorage.setItem("theme", theme); } catch (error) { /* private mode: keep it for this page only */ }
+    if (source === "switch") {
+      try { localStorage.setItem("theme", theme); } catch (error) { /* private browsing */ }
+    }
     sync();
     document.dispatchEvent(new CustomEvent("site-theme", { detail: { theme, source } }));
   }
@@ -282,72 +318,65 @@ const siteTheme = (() => {
   return { set, current };
 })();
 
-// Hero demo widget: the scene switch and the three room tiles behave like a small home app.
-// The Luci tile also drives the site: lights off makes the website go dark, lights on brings it back.
-{
-  const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("[data-home-panel]").forEach(panel => {
-    const sceneToggle = panel.querySelector("[data-scene-toggle]");
-    const sceneLabel = panel.querySelector("[data-scene-label]");
-    const activeScene = sceneLabel.textContent;
-    const controls = [...panel.querySelectorAll("[data-room-control]")];
-    const lights = panel.querySelector('[data-room="lights"]');
+// A scene sets the room controls together. Manual changes clear the preset.
+const panel = document.querySelector("[data-home-panel]");
+if (panel) {
+  const visual = panel.closest(".hero-visual");
+  const status = panel.querySelector(".scene-status");
+  const controls = [...panel.querySelectorAll("[data-room-control]")];
+  const scenes = [...panel.querySelectorAll("[data-scene]")];
+  const presets = {
+    morning: { lights: 72, climate: 21, security: true },
+    cinema: { lights: 15, climate: 22, security: true },
+    away: { lights: 0, climate: 17, security: true },
+    night: { lights: 5, climate: 19, security: true },
+  };
+  const defaults = { ...presets.morning };
+  const secure = panel.querySelector('[data-room="security"] [data-state]').textContent;
+  let room = { ...defaults };
 
-    function swapText(element, text, animate = true) {
-      if (element.textContent === text) return;
-      element.textContent = text;
-      if (animate && !calm()) element.animate({ opacity: [0, 1], transform: ["translateY(6px)", "none"] }, { duration: 260, easing: "ease-out" });
+  function render(scene) {
+    visual.dataset.scene = scene || "manual";
+    visual.classList.toggle("lights-off", !room.lights);
+    scenes.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.scene === scene)));
+    for (const control of controls) {
+      const key = control.dataset.room;
+      const value = room[key];
+      const label = control.querySelector("[data-state]");
+      control.setAttribute("aria-pressed", String(Boolean(value)));
+      label.textContent = !value ? label.dataset.inactive :
+        key === "security" ? secure : key === "lights" ? value + "%" : value + " °C";
     }
+    const selected = scenes.find(button => button.dataset.scene === scene);
+    status.textContent = [selected?.textContent.trim() || status.dataset.manual,
+      ...controls.map(control => control.innerText.trim())].join(", ");
+  }
 
-    const isOn = control => control.getAttribute("aria-pressed") === "true";
-
-    function setScene(active, animate = true) {
-      sceneToggle.setAttribute("aria-pressed", String(active));
-      sceneToggle.classList.toggle("is-on", active);
-      swapText(sceneLabel, active ? activeScene : sceneLabel.dataset.inactive, animate);
-    }
-
-    function setControl(control, active, { animate = true, fromTheme = false } = {}) {
-      const state = control.querySelector("[data-state]");
-      control.setAttribute("aria-pressed", String(active));
-      control.classList.toggle(control.dataset.activeClass, active);
-      swapText(state, active ? state.dataset.active : state.dataset.inactive, animate);
-      if (control === lights && !fromTheme) siteTheme.set(active ? "light" : "dark", "panel", control);
-    }
-
-    controls.forEach(control => {
-      const state = control.querySelector("[data-state]");
-      state.dataset.active = state.textContent;
-      control.dataset.activeClass = control.classList.contains("is-secure") ? "is-secure" : "is-on";
-      control.disabled = false;
-      control.addEventListener("click", () => {
-        setControl(control, !isOn(control));
-        setScene(controls.every(isOn));
-      });
+  for (const button of scenes) {
+    button.disabled = false;
+    button.addEventListener("click", () => {
+      const scene = button.dataset.scene;
+      room = { ...presets[scene] };
+      render(scene);
+      siteTheme.set(scene === "morning" ? "light" : "dark", "panel", button);
     });
-
-    sceneToggle.disabled = false;
-    sceneToggle.addEventListener("click", () => {
-      const active = !isOn(sceneToggle);
-      setScene(active);
-      // A scene switches the rooms one after another, like a real system.
-      controls.forEach((control, index) => {
-        if (calm()) setControl(control, active);
-        else setTimeout(() => setControl(control, active), 90 * index);
-      });
+  }
+  for (const button of controls) {
+    button.disabled = false;
+    button.addEventListener("click", () => {
+      const key = button.dataset.room;
+      room[key] = room[key] ? 0 : defaults[key];
+      render(null);
+      if (key === "lights") siteTheme.set(room.lights ? "light" : "dark", "panel", button);
     });
-
-    // Keep the Luci tile in step with the theme (saved choice, system setting or the header switch).
-    function followTheme(theme, animate) {
-      if (!lights) return;
-      const on = theme === "light";
-      if (isOn(lights) !== on) setControl(lights, on, { animate, fromTheme: true });
-      setScene(controls.every(isOn), animate);
-    }
-    followTheme(siteTheme.current(), false);
-    document.addEventListener("site-theme", event => {
-      if (event.detail.source !== "panel") followTheme(event.detail.theme, true);
-    });
+  }
+  const initial = siteTheme.current() === "dark" ? "night" : "morning";
+  room = { ...presets[initial] };
+  render(initial);
+  document.addEventListener("site-theme", event => {
+    if (event.detail.source === "panel") return;
+    room.lights = event.detail.theme === "light" ? defaults.lights : 0;
+    render(null);
   });
 }
 

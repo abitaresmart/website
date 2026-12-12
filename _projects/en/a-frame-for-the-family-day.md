@@ -1,6 +1,7 @@
 ---
 lang: "en"
 title: "A picture frame that tells the family’s day"
+topic_label: "Family e-ink frame"
 summary: "For a family in Milan we designed an e-ink picture frame: plans, weather, trams and room temperatures at a single glance."
 date: 2026-12-12
 image: /assets/img/social/eink-dashboard.jpg
@@ -18,10 +19,10 @@ facts:
 highlights:
   - value: "1 glance"
     label: "for plans, weather, trams and the home"
-  - value: "~2 weeks"
+  - value: "~4 weeks"
     label: "on a single charge, no cables"
   - value: "Day 1"
-    label: "it found two sensors that had been dead for days"
+    label: "it found two sensors with flat batteries"
 service: "assessment"
 permalink: "/en/projects/a-frame-for-the-family-day/"
 translation_url: "/progetti/quadro-giornata-di-casa/"
@@ -50,9 +51,9 @@ A wooden frame with an e-ink screen, the same kind used in e-book readers: it re
 
 - **Made to measure.** Their stops, their rooms, their calendar, in a frame designed to hang alongside the other pictures in the home.
 - **Calm technology.** No notifications, sounds or lights. It only asks for attention when something needs doing: the battery needs charging, a sensor has stopped responding, rain is coming.
-- **It adapts to the family.** It updates every minute when someone is home, less often when the home is empty, and rests at night. A charge lasts about two weeks, and the frame warns a few days ahead.
+- **It adapts to the family.** It updates every minute when someone is home, less often when the home is empty, and rests at night. A charge lasts about four weeks, and the frame warns a few days ahead.
 - **No new apps.** It uses the calendar and sensors the family already had.
 
 ## The result
 
-One glance on the way out tells them what is planned, whether to take an umbrella and if there is time for a coffee before the tram. The frame proved its worth on day one: it flagged two temperature sensors that had been dead for days without anyone at home noticing.
+One glance on the way out tells them what is planned, whether to take an umbrella and if there is time for a coffee before the tram. The frame proved its worth on day one: it flagged two temperature sensors whose batteries had run out days earlier without anyone at home noticing.

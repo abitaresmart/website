@@ -3,8 +3,8 @@ layout: "post"
 lang: "it"
 title: "Posso integrare i dispositivi che ho già?"
 excerpt: "Tre controlli da fare prima di sostituire luci, sensori o comandi."
-image: /assets/img/social/control.jpg
-cover: /assets/img/redesign/project-control
+image: /assets/img/social/integration.jpg
+cover: /assets/img/blog/integration
 category: "Progettazione"
 author: "AbitareSmart"
 read_time: 2

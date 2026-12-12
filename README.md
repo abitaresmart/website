@@ -28,9 +28,9 @@ Local build: `bundle install && bundle exec jekyll serve`.
 | `_pages/`, `en/` | Italian and English pages: about, contact, services, guides index, brand guide, legal |
 | `_pages/legacy/` | Redirects from the 2025 site's URLs (`/about.html`, `/blog/<post>.html`, …) to the current ones |
 | `_posts/`, `_posts/en/` | **Guides** (tutorials, how-to) at `/blog/…` and `/en/journal/…`. Front matter: `image` = 1200×630 share JPEG, `cover` = WebP base path |
-| `_projects/`, `_projects/en/` | **Projects** (real case studies) at `/progetti/…` and `/en/projects/…`, layout `project`. Front matter: `summary`, `cover`, `cover_alt`, `place`, `year`, `facts`, `highlights`, `service`; the story is the content. They appear first on the homepage and on `/progetti/`, followed by the "Idea" cards from `_data/i18n.yml` (`projects.list`) until there are three real ones |
+| `_projects/`, `_projects/en/` | **Projects** (real case studies) at `/progetti/…` and `/en/projects/…`, layout `project`. Front matter: `summary`, `cover`, `cover_alt`, `place`, `year`, `facts`, `highlights`, `service`; the story is the content. The homepage features the newest case. The project index lists all cases, followed by a separate section of illustrative ideas. Set `topic_label` for a short label in the contact selector and keep `translation_url` paired for both languages |
 | `_data/i18n.yml` | All interface copy, Italian and English |
-| `_data/journeys.yml` | The two service paths (existing home, renovation or new build) and the enquiry process |
+| `_data/journeys.yml` | The three service paths (first steps, existing devices, renovation or new build) and the enquiry process |
 | `_data/brand_palette.yml` | The 11 brand colours, light and dark values: the CSS tokens and logo files come from here |
 | `_data/brand_guide.yml` | Copy for the brand guide (`/brand/`, not indexed) |
 | `_includes/icons.html` | Inline icon sprite (Lucide shapes) |
@@ -51,4 +51,4 @@ Italian is the root (`/`), English lives under `/en/`. Every page sets `lang` an
 
 ## Contact form
 
-The contact and service pages currently use email (`info@abitaresmart.com`). To enable the built-in form, set `contact_form_endpoint` in `_config.yml` to an HTTPS endpoint that accepts a form-encoded POST with `email`, `location`, `message`, `language` (and `service`/`topic` when present), validates input, handles spam and returns a confirmation. Update the privacy pages for the chosen service before enabling it.
+The contact and service forms prepare a draft in the visitor’s email app. They show a copyable draft for long messages and clients without a mail handler. The direct email link (`info@abitaresmart.com`) also works without JavaScript. No visitor data is sent to a server by the form in this mode. To switch to direct submission, set `contact_form_endpoint` in `_config.yml` to an HTTPS endpoint that accepts a form-encoded POST with `email`, `location`, `message`, `language` (and `service`/`topic` when present), validates input, handles spam and returns a confirmation. Update the privacy pages for the chosen service before enabling it.

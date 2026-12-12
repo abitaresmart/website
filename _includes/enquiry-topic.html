@@ -1,13 +1,12 @@
-{% assign local = site.data.i18n[page.lang] %}
 <label class="enquiry-topic" hidden data-enquiry-topic>
-  {{ local.contact.topic }}
-  <select name="topic" {% if site.contact_form_endpoint %}form="enquiry-form"{% endif %}>
-    <option value="">{{ local.contact.general }}</option>
+  {{ contact.topic }}
+  <select name="topic">
+    <option value="">{{ contact.general }}</option>
     {% assign cases = site.projects | where: "lang", page.lang | sort: "date" | reverse %}
     {% for case in cases %}
-      <option value="{{ case.slug }}">{{ case.title }}</option>
+      <option value="{{ case.slug }}" data-translation="{{ case.translation_url | split: '/' | last }}">{{ case.topic_label | default: case.title | escape }}</option>
     {% endfor %}
-    {% for project in local.projects.list %}
+    {% for project in site.data.i18n[page.lang].projects.list %}
       <option value="{{ project.topic }}">{{ project.tag }}</option>
     {% endfor %}
   </select>

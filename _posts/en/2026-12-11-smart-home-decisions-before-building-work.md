@@ -3,8 +3,8 @@ layout: "post"
 lang: "en"
 title: "Which smart-home decisions come before building work?"
 excerpt: "A room-by-room brief to discuss with your architect and electrician."
-image: /assets/img/social/lighting.jpg
-cover: /assets/img/redesign/project-lighting
+image: /assets/img/social/planning.jpg
+cover: /assets/img/blog/planning
 category: "Planning"
 author: "AbitareSmart"
 read_time: 2

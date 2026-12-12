@@ -1,6 +1,7 @@
 ---
 lang: "it"
 title: "Il quadro che racconta la giornata di casa"
+topic_label: "Quadro e-ink"
 summary: "Per una famiglia di Milano abbiamo progettato un quadro a inchiostro elettronico: impegni, meteo, tram e temperatura delle stanze in un solo sguardo."
 date: 2026-12-12
 image: /assets/img/social/eink-dashboard.jpg
@@ -18,10 +19,10 @@ facts:
 highlights:
   - value: "1 sguardo"
     label: "per impegni, meteo, tram e casa"
-  - value: "~2 settimane"
+  - value: "~4 settimane"
     label: "con una sola carica, senza cavi"
   - value: "Giorno 1"
-    label: "ha scoperto due sensori guasti da giorni"
+    label: "ha scoperto due sensori scarichi da giorni"
 service: "assessment"
 permalink: "/progetti/quadro-giornata-di-casa/"
 translation_url: "/en/projects/a-frame-for-the-family-day/"
@@ -50,9 +51,9 @@ Una cornice in legno con uno schermo a inchiostro elettronico, lo stesso dei let
 
 - **Su misura.** Le loro fermate, le loro stanze, il loro calendario, in una cornice pensata per stare accanto agli altri quadri di casa.
 - **Tecnologia calma.** Niente notifiche, suoni o luci. Il quadro chiede attenzione solo quando serve: la batteria da ricaricare, un sensore che non risponde, la pioggia in arrivo.
-- **Si adatta alla famiglia.** Si aggiorna ogni minuto quando qualcuno è in casa, più di rado quando la casa è vuota, e riposa di notte. Così una carica dura circa due settimane, e il quadro avvisa qualche giorno prima.
+- **Si adatta alla famiglia.** Si aggiorna ogni minuto quando qualcuno è in casa, più di rado quando la casa è vuota, e riposa di notte. Così una carica dura circa quattro settimane, e il quadro avvisa qualche giorno prima.
 - **Nessuna nuova app.** Usa il calendario e i sensori che la famiglia aveva già.
 
 ## Il risultato
 
-Basta uno sguardo uscendo di casa per sapere cosa c’è in programma, se serve l’ombrello e se c’è tempo per un caffè prima del tram. E il quadro si è dimostrato utile dal primo giorno: ha segnalato due sensori di temperatura fuori uso da giorni, senza che nessuno in casa se ne fosse accorto.
+Basta uno sguardo uscendo di casa per sapere cosa c’è in programma, se serve l’ombrello e se c’è tempo per un caffè prima del tram. E il quadro si è dimostrato utile dal primo giorno: ha segnalato due sensori di temperatura scarichi da giorni, senza che nessuno in casa se ne fosse accorto.
