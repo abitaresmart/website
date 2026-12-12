@@ -1,0 +1,48 @@
+---
+layout: "post"
+lang: "en"
+title: "Project: a picture frame that tells the family’s day"
+excerpt: "For a family in Milan we designed an e-ink picture frame: plans, weather, trams and room temperatures at a single glance."
+image: /assets/img/social/eink-dashboard.jpg
+cover: /assets/img/blog/eink/cover
+category: "Projects"
+author: "AbitareSmart"
+read_time: 3
+service: "assessment"
+permalink: "/en/journal/project-a-frame-for-the-family-day/"
+translation_url: "/blog/progetto-quadro-giornata-di-casa/"
+---
+
+Every morning, the same rush: open the calendar, check the weather, see when the next tram is due. A family in Milan asked us for something simpler. The result is a picture frame on the wall that shows everything they need, and nothing more.
+
+## The brief
+
+- One place to see the family’s day, without opening an app.
+- No glowing screens around the home: it had to look like a picture, not a tablet.
+- No visible cables and nothing to do every day.
+
+## What we built
+
+A wooden frame with an e-ink screen, the same kind used in e-book readers: it reads like paper, gives off no light and stays legible from across the room. It updates itself and shows:
+
+- **The day**: date, time and the next appointment with a countdown, then the rest of the day and the days ahead, from the calendar the family already shares.
+- **The weather that matters**: temperature, the next days’ forecast and a heads-up when rain is on its way.
+- **Transport outside the door**: how many minutes until the tram and the bus reach the nearest stop.
+- **The home**: temperature and humidity in the kitchen and bedroom, who is home, and the heating.
+
+{% include image.html url="/assets/img/blog/eink/detail.webp" width="1536" height="1152" description="The frame up close: the next appointment, the day, room temperatures, the weather and, at the bottom, the next trams and buses." %}
+
+## What makes it different
+
+- **Made to measure.** Their stops, their rooms, their calendar, in a frame designed to hang alongside the other pictures in the home.
+- **Calm technology.** No notifications, sounds or lights. It only asks for attention when something needs doing: the battery needs charging, a sensor has stopped responding, rain is coming.
+- **It adapts to the family.** It updates every minute when someone is home, less often when the home is empty, and rests at night. A charge lasts about two weeks, and the frame warns a few days ahead.
+- **No new apps.** It uses the calendar and sensors the family already had.
+
+## The result
+
+One glance on the way out tells them what is planned, whether to take an umbrella and if there is time for a coffee before the tram. The frame proved its worth on day one: it flagged two temperature sensors that had been dead for days without anyone at home noticing.
+
+## Would you like one too?
+
+Every home has its own rhythm. Your frame can show what matters to you: school times, recycling days, today’s energy use. [Tell us what you would like to see](/en/contact/) and we will design it with you.
