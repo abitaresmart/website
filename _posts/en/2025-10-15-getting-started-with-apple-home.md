@@ -6,6 +6,7 @@ excerpt: "A clear guide to setting up Apple Home, choosing compatible accessorie
 image: /assets/img/social/homekit.jpg
 cover: /assets/img/blog/1-homekit
 category: "Ecosystems"
+last_modified_at: 2026-07-13
 author: AbitareSmart
 contact_label: "Check which devices you can integrate"
 read_time: 8
