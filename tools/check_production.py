@@ -2,14 +2,16 @@
 
 import re
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 ORIGIN = "https://abitaresmart.com"
 
 
 def fetch(route):
-    with urlopen(ORIGIN + route, timeout=15) as response:
+    # The host refuses Python's default "Python-urllib" user agent (403), so name the client.
+    request = Request(ORIGIN + route, headers={"User-Agent": "abitaresmart-production-check"})
+    with urlopen(request, timeout=15) as response:
         return response.geturl(), response.read().decode("utf-8")
 
 
