@@ -149,7 +149,7 @@
         <p>{{ guide.editorial_note }}</p>
         <div class="brand-guide-grid">
           {% assign project = labels.projects.list | first %}
-          {% include project-card.html heading="h4" project=project index=1 url=contact label=labels.cta.button %}
+          {% include project-card.html heading="h4" project=project index=1 %}
           {% if demo_post %}{% include journal-card.html heading="h4" post=demo_post labels=labels.journal excerpt=true %}{% endif %}
         </div>
         <div class="brand-specimen prose brand-prose-sample">

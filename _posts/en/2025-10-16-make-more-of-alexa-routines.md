@@ -6,6 +6,7 @@ excerpt: "Learn how to combine voice, schedules, sensors, and smart-home actions
 image: /assets/img/social/alexa.jpg
 cover: /assets/img/blog/2-alexa
 category: "Automations"
+last_modified_at: 2026-07-13
 author: AbitareSmart
 contact_label: "Plan automations for your home"
 read_time: 7

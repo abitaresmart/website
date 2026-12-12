@@ -52,7 +52,7 @@
     </div>
     <div class="projects-grid">
       {% for project in t.projects.list %}
-      {% include project-card.html project=project index=forloop.index url=contact_url label=t.cta.button %}
+      {% include project-card.html project=project index=forloop.index %}
       {% endfor %}
     </div>
   </div>

@@ -6,6 +6,7 @@ excerpt: "A practical, layered approach to securing connected devices, household
 image: /assets/img/social/security.jpg
 cover: /assets/img/blog/3-security
 category: "Security"
+last_modified_at: 2026-07-13
 author: AbitareSmart
 contact_label: "Talk through your home security needs"
 read_time: 9
