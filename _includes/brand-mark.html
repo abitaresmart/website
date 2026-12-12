@@ -1,5 +1,5 @@
 {%- comment -%}
 Keyhole mark (header crop of tools/brand/generate_keyhole.py geometry). Colours come from CSS:
-house and keyhole = currentColor, light = var(--mark-light). Decorative: always aria-hidden.
+house and keyhole = currentColor, light = var(--mark-light). Decorative: always aria-hidden. Pass px="40" for a fixed size (not "size": include.size is the parameter count).
 {%- endcomment -%}
-<svg class="brand-mark{% if include.class %} {{ include.class }}{% endif %}" viewBox="16 14 96 96"{% if include.size %} width="{{ include.size }}" height="{{ include.size }}"{% endif %} aria-hidden="true" focusable="false"><path class="mark-house" d="M26 99 V63 Q26 59 29 56 L59 31 Q64 27 69 31 L99 56 Q102 59 102 63 V99" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-key" d="M57.5 77.5 A12.5 12.5 0 1 1 70.5 77.5 L73.5 101 Q74.2 104.5 70.5 104.5 H57.5 Q53.8 104.5 54.5 101 Z"/><circle class="mark-light" cx="64" cy="66.8" r="6"/></svg>
+<svg class="brand-mark{% if include.class %} {{ include.class }}{% endif %}" viewBox="16 14 96 96"{% if include.px %} width="{{ include.px }}" height="{{ include.px }}"{% endif %} aria-hidden="true" focusable="false"><path class="mark-house" d="M26 99 V63 Q26 59 29 56 L59 31 Q64 27 69 31 L99 56 Q102 59 102 63 V99" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-key" d="M57.5 77.5 A12.5 12.5 0 1 1 70.5 77.5 L73.5 101 Q74.2 104.5 70.5 104.5 H57.5 Q53.8 104.5 54.5 101 Z"/><circle class="mark-light" cx="64" cy="66.8" r="6"/></svg>

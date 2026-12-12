@@ -363,7 +363,7 @@ body.menu-open .nav-shell {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-size: 1.04rem;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -372,8 +372,8 @@ body.menu-open .nav-shell {
 .brand .brand-mark {
   display: block;
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
 }
 
@@ -403,7 +403,8 @@ body.menu-open .nav-shell {
 .mark-watermark {
   position: absolute;
   z-index: 1;
-  color: rgba(255, 253, 248, 0.07);
+  height: auto;
+  color: rgba(255, 253, 248, 0.08);
   pointer-events: none;
   --mark-light: var(--color-accent);
 }
@@ -780,22 +781,6 @@ body.menu-open .nav-shell {
   position: relative;
   z-index: 2;
   font-size: var(--fs-2);
-}
-
-.method-mark {
-  display: grid;
-  width: min(300px, 72%);
-  margin: 64px auto 0;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--color-ink);
-  background: var(--color-mint);
-}
-
-.method-mark .brand-mark {
-  width: 56%;
-  height: auto;
 }
 
 .method-steps {
@@ -1646,8 +1631,8 @@ body.menu-open .nav-shell {
   }
 
   .brand .brand-mark {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
   }
 
   .hero-actions {
