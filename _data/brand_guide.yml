@@ -38,7 +38,7 @@ it:
   contact: Contatti e invito all’azione
   contact_note: "Mantieni le etichette dei campi visibili e usa un invito all’azione specifico. L’anteprima del modulo è disattivata."
   layout: Layout e accessibilità
-  layout_note: "Usa il contenitore da 1240 px, colonne fluide, spaziatura ampia tra sezioni e raggi condivisi di 14, 24 e 38 px. Su schermi stretti le colonne si impilano. Conserva il contorno di focus, rendi gli stati identificabili senza dipendere dal colore e rispetta la preferenza di movimento ridotto. Applica la stessa tipografia a pagine informative, avvisi legali e pagina 404, con un percorso chiaro per tornare alla navigazione."
+  layout_note: "Usa il contenitore da 1292 px, colonne fluide, spaziatura ampia tra sezioni e raggi condivisi di 14, 24 e 38 px. Su schermi stretti le colonne si impilano. Conserva il contorno di focus, rendi gli stati identificabili senza dipendere dal colore e rispetta la preferenza di movimento ridotto. Applica la stessa tipografia a pagine informative, avvisi legali e pagina 404, con un percorso chiaro per tornare alla navigazione."
 en:
   eyebrow: Visual identity
   title: The AbitareSmart brand
@@ -79,4 +79,4 @@ en:
   contact: Contact and consultation callout
   contact_note: "Keep form labels visible and use specific action text. The form preview is disabled."
   layout: Layout and accessibility
-  layout_note: "Use the 1240 px container, fluid columns, generous section spacing and shared corner radii of 14, 24 and 38 px. Stack columns on narrow screens. Keep focus visible, distinguish states without relying on colour, and respect reduced-motion preferences. Use the same typography on informational, legal and 404 pages, with a clear path back to navigation."
+  layout_note: "Use the 1292 px container, fluid columns, generous section spacing and shared corner radii of 14, 24 and 38 px. Stack columns on narrow screens. Keep focus visible, distinguish states without relying on colour, and respect reduced-motion preferences. Use the same typography on informational, legal and 404 pages, with a clear path back to navigation."
