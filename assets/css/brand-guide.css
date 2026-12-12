@@ -153,7 +153,7 @@
 }
 
 {% for color in site.data.brand_palette.colors %}
-.brand-swatch-{{ color.token }} { background: var(--color-{{ color.token }}); }
+.brand-swatch-{{ color.token }} { background: {{ color.hex }}; }
 {% endfor %}
 
 .brand-palette strong,

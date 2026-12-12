@@ -4,7 +4,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% assign brand_ink = site.data.brand_palette.colors | where: "token", "ink" | first %}
   <meta name="theme-color" content="{{ brand_ink.hex }}">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   {%- seo -%}
   {% assign lang = page.lang | default: site.lang | default: "it" %}
   {% if page.translation_url and page.sitemap != false %}

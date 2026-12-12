@@ -13,7 +13,7 @@
     <button type="button" class="scene-toggle is-on" aria-label="{{ p.scene_toggle }}" aria-pressed="true" data-scene-toggle disabled><span></span></button>
   </div>
   <div class="room-stats">
-    <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control disabled>
+    <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control data-room="lights" disabled>
       <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-light"></use></svg>
       <span>{{ p.lights }}</span><strong data-state data-inactive="0%">{{ p.lights_on }}</strong>
     </button>

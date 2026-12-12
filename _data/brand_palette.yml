@@ -1,35 +1,46 @@
-# The whole palette: 11 colours. Every CSS colour token (--color-<token>) and the logo files come from here.
+# The whole palette: 11 colours, each with its value in the dark theme (dark). Every CSS colour token (--color-<token>) and the logo files come from here.
 colors:
   - token: ink
     name: Botanical Ink
     hex: "#0B211F"
+    dark: "#EDF0E8"
   - token: canvas
     name: Warm Canvas
     hex: "#F7F4EC"
+    dark: "#12201E"
   - token: surface
     name: Warm Surface
     hex: "#EFEADF"
+    dark: "#182B28"
   - token: white
     name: Warm White
     hex: "#FFFDF8"
+    dark: "#1C302D"
   - token: text-muted
     name: Muted Slate
     hex: "#5D6A65"
+    dark: "#A3B1AB"
   - token: text-inverse-muted
     name: Light Slate
     hex: "#A9B6AD"
+    dark: "#A9B6AD"
   - token: primary
     name: Electric Lime
     hex: "#DDF86A"
+    dark: "#DDF86A"
   - token: mint
     name: Pale Mint
     hex: "#D8F7E8"
+    dark: "#1F3B33"
   - token: accent
     name: Coral
     hex: "#FF735C"
+    dark: "#FF735C"
   - token: accent-strong
     name: Deep Coral
     hex: "#B93A31"
+    dark: "#FF8F7A"
   - token: positive
     name: Deep Green
     hex: "#286F4D"
+    dark: "#7ED3A3"

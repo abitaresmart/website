@@ -223,7 +223,37 @@ if (topicField) {
   document.querySelectorAll(".faq-list details, .contact-process, .article-contents").forEach(setupDetails);
 }
 
+// Light and dark theme. The <head> script has already applied the saved choice (or the system setting).
+const siteTheme = (() => {
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll("[data-theme-toggle]");
+  let settle;
+  const current = () => (root.dataset.theme === "dark" ? "dark" : "light");
+  const sync = () => buttons.forEach(button => button.setAttribute("aria-pressed", String(current() === "dark")));
+
+  function set(theme, source) {
+    if (theme !== "dark" && theme !== "light") return;
+    if (theme !== current()) {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        root.classList.add("theme-changing");
+        clearTimeout(settle);
+        settle = setTimeout(() => root.classList.remove("theme-changing"), 500);
+      }
+      root.dataset.theme = theme;
+    }
+    try { localStorage.setItem("theme", theme); } catch (error) { /* private mode: keep it for this page only */ }
+    sync();
+    document.dispatchEvent(new CustomEvent("site-theme", { detail: { theme, source } }));
+  }
+
+  root.dataset.theme = current();
+  sync();
+  buttons.forEach(button => button.addEventListener("click", () => set(current() === "dark" ? "light" : "dark", "switch")));
+  return { set, current };
+})();
+
 // Hero demo widget: the scene switch and the three room tiles behave like a small home app.
+// The Luci tile also drives the site: lights off makes the website go dark, lights on brings it back.
 {
   const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-home-panel]").forEach(panel => {
@@ -231,24 +261,28 @@ if (topicField) {
     const sceneLabel = panel.querySelector("[data-scene-label]");
     const activeScene = sceneLabel.textContent;
     const controls = [...panel.querySelectorAll("[data-room-control]")];
+    const lights = panel.querySelector('[data-room="lights"]');
 
-    function swapText(element, text) {
+    function swapText(element, text, animate = true) {
       if (element.textContent === text) return;
       element.textContent = text;
-      if (!calm()) element.animate({ opacity: [0, 1], transform: ["translateY(6px)", "none"] }, { duration: 260, easing: "ease-out" });
+      if (animate && !calm()) element.animate({ opacity: [0, 1], transform: ["translateY(6px)", "none"] }, { duration: 260, easing: "ease-out" });
     }
 
-    function setScene(active) {
+    const isOn = control => control.getAttribute("aria-pressed") === "true";
+
+    function setScene(active, animate = true) {
       sceneToggle.setAttribute("aria-pressed", String(active));
       sceneToggle.classList.toggle("is-on", active);
-      swapText(sceneLabel, active ? activeScene : sceneLabel.dataset.inactive);
+      swapText(sceneLabel, active ? activeScene : sceneLabel.dataset.inactive, animate);
     }
 
-    function setControl(control, active) {
+    function setControl(control, active, { animate = true, fromTheme = false } = {}) {
       const state = control.querySelector("[data-state]");
       control.setAttribute("aria-pressed", String(active));
       control.classList.toggle(control.dataset.activeClass, active);
-      swapText(state, active ? state.dataset.active : state.dataset.inactive);
+      swapText(state, active ? state.dataset.active : state.dataset.inactive, animate);
+      if (control === lights && !fromTheme) siteTheme.set(active ? "light" : "dark", "panel");
     }
 
     controls.forEach(control => {
@@ -257,20 +291,32 @@ if (topicField) {
       control.dataset.activeClass = control.classList.contains("is-secure") ? "is-secure" : "is-on";
       control.disabled = false;
       control.addEventListener("click", () => {
-        setControl(control, control.getAttribute("aria-pressed") !== "true");
-        setScene(controls.every(item => item.getAttribute("aria-pressed") === "true"));
+        setControl(control, !isOn(control));
+        setScene(controls.every(isOn));
       });
     });
 
     sceneToggle.disabled = false;
     sceneToggle.addEventListener("click", () => {
-      const active = sceneToggle.getAttribute("aria-pressed") !== "true";
+      const active = !isOn(sceneToggle);
       setScene(active);
       // A scene switches the rooms one after another, like a real system.
       controls.forEach((control, index) => {
         if (calm()) setControl(control, active);
         else setTimeout(() => setControl(control, active), 90 * index);
       });
+    });
+
+    // Keep the Luci tile in step with the theme (saved choice, system setting or the header switch).
+    function followTheme(theme, animate) {
+      if (!lights) return;
+      const on = theme === "light";
+      if (isOn(lights) !== on) setControl(lights, on, { animate, fromTheme: true });
+      setScene(controls.every(isOn), animate);
+    }
+    followTheme(siteTheme.current(), false);
+    document.addEventListener("site-theme", event => {
+      if (event.detail.source !== "panel") followTheme(event.detail.theme, true);
     });
   });
 }
