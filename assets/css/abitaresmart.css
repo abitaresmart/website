@@ -74,7 +74,7 @@
   --radius-lg: 38px;
   --radius-pill: 999px;
   --control-size: 44px;
-  --container: 1240px;
+  --container: 1292px;
   --header-h: 94px;
   --nav-pad: 16px;
   --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
@@ -414,8 +414,8 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  /* The bar grows outward by its own padding, so the logo lines up with the page content and the footer logo. */
-  width: calc(min(100% - 48px, var(--container)) + 2 * var(--nav-pad));
+  /* Same width as the page content (it is a .container); the logo sits inside the bar's padding,
+     and the footer content uses the same inset, so the header and footer logos line up. */
   padding-inline: var(--nav-pad);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -1617,6 +1617,10 @@ body.menu-open .nav-shell {
   padding-top: 110px;
   color: var(--color-canvas);
   background: var(--color-ink);
+}
+
+.site-footer > .container {
+  padding-inline: var(--nav-pad);
 }
 
 .footer-grid {

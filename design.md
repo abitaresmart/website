@@ -137,7 +137,7 @@ Headings use tight tracking (`-0.045em`) and compact line-height (`1.04`). Body 
 
 ## 5. Layout and spacing
 
-- Maximum content width: **1240 px**.
+- Maximum content width: **1292 px** (`--container`), the same as the header bar. The header bar and the footer content share an inner inset (`--nav-pad`: 16 px, 26 px from 1340 px), so their logos line up.
 - Default desktop gutter: **24 px per side**.
 - Standard section spacing: `clamp(88px, 10vw, 152px)`.
 - Desktop layouts may use a 12-column grid.
