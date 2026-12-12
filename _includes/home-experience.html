@@ -22,8 +22,11 @@
       <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-check"></use></svg>{{ t.hero.note }}</p>
     </div>
 
+    <div class="hero-visual">
     <div class="hero-image-wrap">
       <img src="/assets/img/redesign/hero-smart-home.webp" srcset="/assets/img/redesign/hero-smart-home-768.webp 768w, /assets/img/redesign/hero-smart-home.webp 1536w" sizes="(max-width: 900px) 94vw, 55vw" width="1536" height="1024" alt="{{ t.hero.image_alt }}" fetchpriority="high">
+    </div>
+    {% include home-panel.html panel=t.panel %}
     </div>
   </div>
 </section>

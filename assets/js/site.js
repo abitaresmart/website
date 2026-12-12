@@ -222,3 +222,91 @@ if (topicField) {
 
   document.querySelectorAll(".faq-list details, .contact-process, .article-contents").forEach(setupDetails);
 }
+
+// Hero demo widget: the scene switch and the three room tiles behave like a small home app.
+{
+  const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-home-panel]").forEach(panel => {
+    const sceneToggle = panel.querySelector("[data-scene-toggle]");
+    const sceneLabel = panel.querySelector("[data-scene-label]");
+    const activeScene = sceneLabel.textContent;
+    const controls = [...panel.querySelectorAll("[data-room-control]")];
+
+    function swapText(element, text) {
+      if (element.textContent === text) return;
+      element.textContent = text;
+      if (!calm()) element.animate({ opacity: [0, 1], transform: ["translateY(6px)", "none"] }, { duration: 260, easing: "ease-out" });
+    }
+
+    function setScene(active) {
+      sceneToggle.setAttribute("aria-pressed", String(active));
+      sceneToggle.classList.toggle("is-on", active);
+      swapText(sceneLabel, active ? activeScene : sceneLabel.dataset.inactive);
+    }
+
+    function setControl(control, active) {
+      const state = control.querySelector("[data-state]");
+      control.setAttribute("aria-pressed", String(active));
+      control.classList.toggle(control.dataset.activeClass, active);
+      swapText(state, active ? state.dataset.active : state.dataset.inactive);
+    }
+
+    controls.forEach(control => {
+      const state = control.querySelector("[data-state]");
+      state.dataset.active = state.textContent;
+      control.dataset.activeClass = control.classList.contains("is-secure") ? "is-secure" : "is-on";
+      control.disabled = false;
+      control.addEventListener("click", () => {
+        setControl(control, control.getAttribute("aria-pressed") !== "true");
+        setScene(controls.every(item => item.getAttribute("aria-pressed") === "true"));
+      });
+    });
+
+    sceneToggle.disabled = false;
+    sceneToggle.addEventListener("click", () => {
+      const active = sceneToggle.getAttribute("aria-pressed") !== "true";
+      setScene(active);
+      // A scene switches the rooms one after another, like a real system.
+      controls.forEach((control, index) => {
+        if (calm()) setControl(control, active);
+        else setTimeout(() => setControl(control, active), 90 * index);
+      });
+    });
+  });
+}
+
+// Scroll reveal: headings and cards fade and rise once as they enter the screen.
+{
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    const groups = [
+      ".section-heading", ".services-section h2", ".journey-choice", ".project-card", ".bento-card",
+      ".method-intro", ".method-steps li", ".journal-card", ".faq-intro", ".faq-list", ".cta-card",
+      ".page-hero .container", ".contact-card", ".service-intro", ".service-detail .prose",
+    ];
+    const targets = document.querySelectorAll(groups.join(","));
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target;
+        element.classList.add("is-visible");
+        observer.unobserve(element);
+        // Hand transitions back to the element's own styles once the reveal is done.
+        const done = event => {
+          if (event.target !== element || event.propertyName !== "transform") return;
+          element.removeEventListener("transitionend", done);
+          element.classList.remove("reveal", "is-visible");
+          element.style.removeProperty("--reveal-delay");
+        };
+        element.addEventListener("transitionend", done);
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    targets.forEach(element => {
+      const siblings = [...element.parentElement.children].filter(child => child.matches(groups.join(",")));
+      const index = Math.max(0, siblings.indexOf(element));
+      element.style.setProperty("--reveal-delay", Math.min(index, 4) * 90 + "ms");
+      element.classList.add("reveal");
+      observer.observe(element);
+    });
+  }
+}

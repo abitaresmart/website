@@ -1,0 +1,29 @@
+{%- assign p = include.panel -%}
+<div class="home-panel" role="group" aria-label="{{ p.aria }}" data-home-panel>
+  <div class="panel-head">
+    <div>
+      <span class="panel-kicker">{{ p.title }}</span>
+      <strong>{{ p.rooms }}</strong>
+    </div>
+    <span class="connected"><i></i>{{ p.connected }}</span>
+  </div>
+  <div class="scene-card">
+    <div class="scene-icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-spark"></use></svg></div>
+    <div><span>{{ p.scene_label }}</span><strong data-scene-label data-inactive="{{ p.scene_inactive | escape }}" aria-live="polite">{{ p.scene }}</strong></div>
+    <button type="button" class="scene-toggle is-on" aria-label="{{ p.scene_toggle }}" aria-pressed="true" data-scene-toggle disabled><span></span></button>
+  </div>
+  <div class="room-stats">
+    <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control disabled>
+      <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-light"></use></svg>
+      <span>{{ p.lights }}</span><strong data-state data-inactive="0%">{{ p.lights_on }}</strong>
+    </button>
+    <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control disabled>
+      <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-climate"></use></svg>
+      <span>{{ p.climate }}</span><strong data-state data-inactive="{{ p.off_label }}">{{ p.temperature }}</strong>
+    </button>
+    <button type="button" class="room-stat is-on" aria-pressed="true" data-room-control disabled>
+      <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-lock"></use></svg>
+      <span>{{ p.security }}</span><strong data-state data-inactive="{{ p.disarmed }}">{{ p.secure }}</strong>
+    </button>
+  </div>
+</div>
