@@ -203,6 +203,10 @@ Depth should remain quiet:
 - Use motion to explain hierarchy or state, not as decoration.
 - Keep transforms small: 2 px lift, slight icon rotation, or restrained image zoom.
 - Respect `prefers-reduced-motion: reduce`; remove nonessential animation and smooth scrolling.
+- Nothing moves on its own in a loop. Motion answers a click or the first appearance of something.
+- **Hero demo widget** (`_includes/home-panel.html`): floats in once after load (800 ms); the switch knob, tile colours and values animate on click; turning the scene on switches the rooms one after another (90 ms apart).
+- **Scroll reveal** (`site.js`): headings and cards fade in and rise 22 px once, staggered 90 ms between siblings, then hand back to their own transitions.
+- **Collapsibles** (FAQ, contact process, article contents): height and fade, 300 ms; one FAQ item open at a time.
 
 ## 10. Localization
 

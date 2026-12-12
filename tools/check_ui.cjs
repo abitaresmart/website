@@ -65,6 +65,14 @@ async function run() {
       await topic.selectOption("control");
       await page.locator("[data-language-link]").last().click();
       assert.equal(await topic.inputValue(), "control");
+      await page.goto("/en/");
+      const scene = page.locator("[data-scene-toggle]");
+      const light = page.locator("[data-room-control]").first();
+      await light.click();
+      assert.equal(await scene.getAttribute("aria-pressed"), "false");
+      assert.equal(await light.locator("[data-state]").textContent(), "0%");
+      await scene.click();
+      assert.equal(await light.locator("[data-state]").textContent(), "72%");
       await page.goto("/en/brand/");
       await page.locator(".faq-list summary").last().click();
       assert.ok(await page.locator(".faq-list details").last().evaluate(detail => detail.open));

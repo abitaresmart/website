@@ -586,6 +586,222 @@ body.menu-open .nav-shell {
   object-position: 65% center;
 }
 
+/* Demo widget: a small app-like card overlapping the hero image's bottom-left corner. */
+.hero-visual {
+  position: relative;
+}
+
+.home-panel {
+  position: absolute;
+  z-index: 2;
+  bottom: -32px;
+  left: clamp(-48px, -3vw, -16px);
+  width: min(300px, 58%);
+  padding: 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  font-size: var(--fs-label);
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.panel-head > div,
+.scene-card > div:nth-child(2) {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.panel-kicker,
+.scene-card span,
+.room-stat span {
+  color: var(--color-text-muted);
+  font-size: var(--fs-label);
+}
+
+.panel-head strong {
+  font-size: 1rem;
+}
+
+.connected {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: var(--radius-pill);
+  color: var(--color-positive);
+  background: var(--color-mint);
+  font-size: var(--fs-label);
+  font-weight: 700;
+}
+
+.connected i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-positive);
+}
+
+.scene-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 8px 6px 8px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-canvas);
+}
+
+.scene-card strong {
+  font-size: var(--fs-small);
+}
+
+.scene-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--color-primary);
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.scene-card:has(.scene-toggle:not(.is-on)) .scene-icon {
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+}
+
+.scene-toggle {
+  position: relative;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+}
+
+.scene-toggle::before {
+  position: absolute;
+  inset: 11px 2px;
+  border: 1px solid var(--color-line);
+  border-radius: inherit;
+  background: var(--color-surface);
+  content: "";
+  transition: background 220ms ease, border-color 220ms ease;
+}
+
+.scene-toggle span {
+  position: absolute;
+  top: 13px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 2px 4px rgba(11, 33, 31, 0.2);
+  transition: transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.scene-toggle.is-on::before {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+}
+
+.scene-toggle.is-on span {
+  transform: translateX(18px);
+}
+
+.room-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.room-stat {
+  display: flex;
+  min-width: 0;
+  min-height: var(--control-size);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  background: var(--color-white);
+  text-align: left;
+  transition: background 220ms ease, border-color 220ms ease, transform 180ms ease;
+}
+
+.room-stat .icon {
+  margin-bottom: 4px;
+  color: var(--color-text-muted);
+  transition: color 220ms ease, transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.room-stat:is(.is-on, .is-secure) {
+  border-color: transparent;
+  background: var(--color-mint);
+}
+
+.room-stat:is(.is-on, .is-secure) .icon {
+  color: var(--color-positive);
+  transform: scale(1.12);
+}
+
+.room-stat strong {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: var(--fs-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .room-stat:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-panel {
+    animation: panel-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 450ms both;
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+    }
+  }
+
+  /* Scroll reveal: site.js adds .reveal to sections and cards, then .is-visible on entry. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 650ms ease var(--reveal-delay, 0ms), transform 750ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Shared headings */
 
 .section-heading {
@@ -1535,6 +1751,14 @@ body.menu-open .nav-shell {
 
   .hero-image-wrap {
     aspect-ratio: 1.5;
+  }
+
+  .home-panel {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: min(340px, calc(100% - 32px));
+    margin: -56px 0 0 16px;
   }
 
   .hero-copy {
