@@ -3,16 +3,17 @@ layout: page
 lang: en
 title: "Terms of use"
 eyebrow: "Legal information"
-intro: "The essential conditions governing use of this website and its content. Last updated 13 July 2026."
+intro: "How you can use this website and its content. Last updated 12 December 2026."
+description: "Terms for using the AbitareSmart website, including guidance on project quotes, sharing content and external links."
 permalink: /en/terms/
 translation_url: /termini/
 ---
 
 ## Website content
 
-AbitareSmart publishes general information about home automation, integration, security, and the domestic experience. Content is informative and does not replace a technical assessment of a particular building or system.
+Our guides cover home automation, device compatibility and security. For advice about a specific home or installation, you’ll need a technical assessment.
 
-## Proposals and engagements
+## Quotes and project agreements
 
 A conversation, email, or page on this website does not automatically constitute a binding offer. Scope, timing, costs, and responsibilities for a project are set out in a separate proposal or agreement.
 
@@ -22,7 +23,7 @@ You may view the site and share links to its pages for lawful purposes. You may 
 
 ## External links
 
-Some pages refer to third-party sites and products. These links are provided as references; content, availability, pricing, and policies of external services remain the responsibility of their operators.
+Some pages refer to third-party sites and products. We include these links for reference. Each provider is responsible for its content, availability, prices and policies.
 
 ## Updates and availability
 

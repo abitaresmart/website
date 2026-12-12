@@ -47,10 +47,6 @@
   padding-block: 20px;
 }
 
-.brand-guide-index a {
-  min-height: var(--control-size);
-}
-
 .brand-guide-section {
   padding-block: clamp(36px, 6vw, 78px);
   border-top: 1px solid var(--color-line);
@@ -94,6 +90,7 @@
 
 .brand-logo-sample {
   display: flex;
+  color: var(--color-ink);
   min-height: 175px;
   flex-direction: column;
   align-items: flex-start;

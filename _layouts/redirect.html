@@ -1,11 +1,26 @@
+{% if page.lang == "en" %}
+  {% assign moved = "Page moved" %}
+  {% assign action = "Continue to the new page" %}
+{% else %}
+  {% assign moved = "Pagina spostata" %}
+  {% assign action = "Vai alla nuova pagina" %}
+{% endif %}
 <!doctype html>
-<html lang="it">
+<html lang="{{ page.lang | default: site.lang }}">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta http-equiv="refresh" content="0; url={{ page.redirect_to }}">
   <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
-  <title>Pagina spostata | AbitareSmart</title>
+  <title>{{ moved }} | AbitareSmart</title>
+  <link rel="stylesheet" href="{{ '/assets/css/abitaresmart.css' | relative_url }}">
 </head>
-<body><p>La pagina è stata spostata. <a href="{{ page.redirect_to }}">Vai alla nuova pagina</a>.</p></body>
+<body>
+  <main class="container section-pad">
+    {% include brand-lockup.html %}
+    <h1>{{ moved }}</h1>
+    <a class="button button-primary" href="{{ page.redirect_to }}">{{ action }}</a>
+  </main>
+</body>
 </html>

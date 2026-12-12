@@ -3,7 +3,8 @@ layout: page
 lang: en
 title: "An intelligent home should be felt, not seen."
 eyebrow: "About us"
-intro: "AbitareSmart brings together home-automation design, cyber-security, and a simple belief: the best technology leaves more room for living."
+intro: "AbitareSmart brings together home-automation design, cybersecurity, and a simple belief: the best technology leaves more room for living."
+description: "Meet AbitareSmart, a smart home design business working in Milan. Find out how we bring devices together and protect household data."
 permalink: /en/about/
 translation_url: /chi-siamo/
 ---
@@ -22,18 +23,14 @@ The goal is not to fill a house with products. It is to make the necessary parts
 
 ## Secure from the outset
 
-Home automation touches data, habits, and important physical functions. That is why the network, access, updates, local processing, and continuity are considered during design. Privacy is not a mode to enable later.
-
-## What we bring to a project
-
-Home automation design defines how lighting, climate and access should work together. Cybersecurity informs the network, access controls and decisions about which functions need to remain available locally.
+As we plan lighting, heating and access, we check the network and how devices receive updates. Together we decide who can control the home, which data can stay on your devices and which controls need to work offline.
 
 ## Where we work
 
 We work primarily in Milan. For projects elsewhere in Italy, we review the location, scope and need for site visits with you.
 
-## A relationship that continues
+## After installation
 
-A system changes once people live with it. After installation, we review real behaviour, refine scenes and automations, and remain available for maintenance, updates, and new needs.
+We check how scenes and automations work throughout your day and adjust them to fit your routines. We can agree on maintenance and ongoing support separately.
 
 If you are planning a renovation, bringing different products together, or simply deciding where to begin, [tell us about your home](/en/contact/).

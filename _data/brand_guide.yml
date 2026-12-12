@@ -33,8 +33,8 @@ it:
   panels_note: "Le domande frequenti usano elementi espandibili nativi: si aprono con un clic o con la tastiera."
   benefits: Vantaggi e metodo
   benefits_note: "Le schede vantaggio evidenziano il risultato per il cliente. Il metodo usa una sequenza ordinata."
-  editorial: Esempi e Journal
-  editorial_note: "Le schede esempio mostrano una possibilità concreta. Le schede Journal associano titolo, categoria e tempo di lettura. Negli articoli e nelle pagine informative usa una colonna di lettura con link riconoscibili e didascalie per le immagini."
+  editorial: Idee e guide
+  editorial_note: "Le schede delle idee mostrano una possibilità concreta. Le schede delle guide associano titolo, categoria e tempo di lettura. Negli articoli e nelle pagine informative usa una colonna di lettura con link riconoscibili e didascalie per le immagini."
   contact: Contatti e invito all’azione
   contact_note: "Mantieni le etichette dei campi visibili e usa un invito all’azione specifico. L’anteprima del modulo è disattivata."
   layout: Layout e accessibilità
@@ -74,8 +74,8 @@ en:
   panels_note: "Questions use native disclosure elements that open with a click or the keyboard."
   benefits: Benefits and method
   benefits_note: "Benefit cards lead with the outcome for the client. The method uses an ordered sequence."
-  editorial: Examples and Journal
-  editorial_note: "Example cards show what is possible. Journal cards pair a title with a category and reading time. Articles and informational pages use a reading column with distinct links and image captions."
+  editorial: Ideas and guides
+  editorial_note: "Idea cards show what is possible. Guide cards pair a title with a category and reading time. Articles and informational pages use a reading column with distinct links and image captions."
   contact: Contact and consultation callout
   contact_note: "Keep form labels visible and use specific action text. The form preview is disabled."
   layout: Layout and accessibility

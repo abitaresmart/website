@@ -28,7 +28,7 @@ Local build: `bundle install && bundle exec jekyll serve`.
 | `_pages/`, `en/` | Italian and English pages: about, contact, services, guides index, brand guide, legal |
 | `_pages/legacy/` | Redirects from the 2025 site's URLs (`/about.html`, `/blog/<post>.html`, …) to the current ones |
 | `_posts/`, `_posts/en/` | **Guides** (tutorials, how-to) at `/blog/…` and `/en/journal/…`. Front matter: `image` = 1200×630 share JPEG, `cover` = WebP base path |
-| `_projects/`, `_projects/en/` | **Projects** (real case studies) at `/progetti/…` and `/en/projects/…`, layout `project`. Front matter: `summary`, `cover`, `cover_alt`, `place`, `year`, `facts`, `highlights`, `service`; the story is the content. The homepage features the newest case. The project index lists all cases, followed by a separate section of illustrative ideas. Set `topic_label` for a short label in the contact selector and keep `translation_url` paired for both languages |
+| `_projects/`, `_projects/en/` | **Projects** (real case studies) at `/progetti/…` and `/en/projects/…`, layout `project`. Front matter: `description`, `cover`, `cover_alt`, `place`, `year`, `facts`, `highlights`, `service`; the story is the content. The homepage features the newest case. The project index lists all cases, followed by a separate section of illustrative ideas. Set `topic_label` for a short label in the contact selector and keep `translation_url` paired for both languages |
 | `_data/i18n.yml` | All interface copy, Italian and English |
 | `_data/journeys.yml` | The three service paths (first steps, existing devices, renovation or new build) and the enquiry process |
 | `_data/brand_palette.yml` | The 11 brand colours, light and dark values: the CSS tokens and logo files come from here |

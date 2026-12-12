@@ -9,7 +9,7 @@ category: "Ecosystems"
 last_modified_at: 2026-12-12
 author: AbitareSmart
 contact_label: "Check which devices you can integrate"
-read_time: 8
+read_time: 5
 permalink: /en/journal/getting-started-with-apple-home/
 translation_url: /blog/guida-introduttiva-ad-apple-homekit/
 ---
@@ -29,18 +29,18 @@ These terms overlap, but you do not need to become a protocol expert. The practi
 Before adding accessories, make sure your home network is stable in every area you want to automate. A smart plug on weak Wi-Fi will never feel smart. For a larger system, consider:
 
 - consistent Wi-Fi coverage and sensible access-point placement;
-- a separate network or VLAN for connected devices where appropriate;
+- a network that lets your phone, home hub and accessories communicate locally;
 - strong, unique account passwords and multi-factor authentication;
 - an Apple home hub for remote access and dependable automations;
 - a written record of device locations, names, and recovery codes.
 
-Since 10 February 2026, Apple supports only the new Apple Home architecture; if your home still uses the previous one, [upgrade it](https://support.apple.com/102287). The new architecture needs a home hub: an Apple TV or a HomePod that stays on. It runs your automations and is required for remote control, sharing the home and Home notifications. iPad is no longer supported as a home hub.
+Since 10 February 2026, Apple supports only the new Apple Home architecture; if your home still uses the previous one, [upgrade it](https://support.apple.com/102287). A [home hub](https://support.apple.com/en-gb/102557), such as a compatible Apple TV or HomePod, runs your automations. You also need one for remote control, sharing the home and Home notifications. iPad is no longer supported as a home hub.
 
-Thread-based accessories also need a Thread border router to reach the rest of your network. HomePod mini, HomePod (2nd generation) and the Apple TV 4K models with Thread can do this, but check the exact model.
+Thread-based accessories also need a Thread border router to reach the rest of your network. HomePod mini, HomePod (2nd generation) and the Apple TV 4K models with Thread can do this, but [check the exact model](https://support.apple.com/en-gb/102078).
 
 ## Set up the home clearly
 
-Open the Home app and create or select your home. Name rooms the way people naturally refer to them—“Kitchen” is better than “Ground floor zone 03.” Then add accessories one at a time.
+Open the Home app and create or select your home. Name rooms the way people naturally refer to them—“Kitchen” is better than “Ground floor zone 03.” To add your first light, tap **+**, choose **Add Accessory** and follow the prompts to scan the setup code and assign a room.
 
 When scanning a setup code, keep the code somewhere secure. It is often printed on the product and may also be supplied on a card. You will need it again if the accessory is reset.
 
@@ -52,12 +52,12 @@ Rooms are the basic structure of Apple Home. Zones group rooms into larger areas
 
 Keep favourites selective. The Home tab should surface the controls and information you need most often—perhaps the front door, main lights, climate, and a few important sensors. If everything is a favourite, nothing really is.
 
-## Build scenes around moments, not devices
+## Create your first scene
 
-A scene controls several accessories together. The best scene names describe an intention:
+A scene controls several accessories together. Tap **+**, choose **Add Scene**, then pick the accessories and set each one as you want it. Test the scene before saving it. Here are four ideas to try.
 
 - **Good morning** opens selected blinds, sets a comfortable temperature, and brings lights up gently.
-- **Leaving** turns off unnecessary lights, adjusts climate, and checks locks.
+- **Leaving** turns off unnecessary lights, and adjusts the heating.
 - **Dinner** sets a warm lighting layer without changing the rest of the room.
 - **Good night** switches off shared spaces while leaving safe pathway lighting active.
 
@@ -87,8 +87,6 @@ For a simple, high-value start, choose one room and add:
 
 Live with that setup for a week. Notice what feels natural, what creates friction, and what the rest of the household actually uses. A smart home becomes excellent through refinement, not through the number of devices connected on day one.
 
-## The right goal
+## Before you expand
 
-Apple Home can offer a polished, privacy-conscious foundation, especially for households already using Apple devices. Its real value is not controlling a bulb from a phone; it is creating a home that responds consistently while remaining understandable.
-
-If you are planning several rooms, mixing ecosystems, or integrating security and energy management, a system design before purchasing hardware can save significant time and avoid lock-in.
+Before adding another room, check that everyone can still use the wall switches and that the [scenes and automations](https://support.apple.com/en-gb/102313) work as expected. Keep a note of anything that depends on an internet connection.

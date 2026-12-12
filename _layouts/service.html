@@ -18,9 +18,9 @@ layout: default
 <section class="page-content service-detail">
   <div class="container">
     <div class="prose">
-      <h2>{{ journeys.process }}</h2>
-      <ol>{% for step in journeys.steps %}<li>{{ step }}</li>{% endfor %}</ol>
       {{ content }}
+      <h2>{{ journeys.process }}</h2>
+      <ol class="contact-checklist">{% for step in journeys.steps %}<li>{{ step }}</li>{% endfor %}</ol>
     </div>
     <section class="service-enquiry" id="enquiry">
       <h2>{{ journeys.contact }}</h2>

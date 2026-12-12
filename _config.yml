@@ -15,6 +15,20 @@ defaults:
     values:
       image: /assets/img/brand/social-card.png
   - scope:
+      path: "en"
+    values:
+      locale: en_GB
+      # The default Italian share card contains Italian copy.
+      image: /assets/img/social/lighting.jpg
+  - scope:
+      path: "_posts/en"
+    values:
+      locale: en_GB
+  - scope:
+      path: "_projects/en"
+    values:
+      locale: en_GB
+  - scope:
       path: ""
       type: projects
     values:

@@ -3,18 +3,19 @@ layout: page
 lang: it
 title: "Termini di utilizzo"
 eyebrow: "Informazioni legali"
-intro: "Condizioni essenziali per l’uso del sito e dei suoi contenuti. Ultimo aggiornamento: 13 luglio 2026."
+intro: "Come puoi utilizzare il sito e i suoi contenuti. Ultimo aggiornamento del 12 dicembre 2026."
+description: "Termini per l’uso del sito AbitareSmart, con informazioni su preventivi, condivisione dei contenuti e collegamenti esterni."
 permalink: /termini/
 translation_url: /en/terms/
 ---
 
 ## Contenuti del sito
 
-AbitareSmart pubblica informazioni generali su domotica, integrazione, sicurezza ed esperienza domestica. I contenuti hanno finalità informative e non sostituiscono una valutazione tecnica dello specifico impianto o immobile.
+Le nostre guide trattano la domotica, la compatibilità dei dispositivi e la sicurezza. I contenuti hanno finalità informative e non sostituiscono una valutazione tecnica dello specifico impianto o immobile.
 
 ## Preventivi e incarichi
 
-Una conversazione, un messaggio email o una pagina del sito non costituiscono automaticamente un’offerta vincolante. Ambito, tempi, costi e responsabilità di un eventuale progetto vengono definiti in una proposta o accordo separato.
+Una conversazione, un messaggio email o una pagina del sito non costituiscono automaticamente un’offerta vincolante. Ambito, tempi, costi e responsabilità di un eventuale progetto vengono definiti in una proposta o in un accordo separato.
 
 ## Uso corretto
 
@@ -22,7 +23,7 @@ Puoi consultare e condividere collegamenti alle pagine per uso lecito. Non puoi 
 
 ## Collegamenti esterni
 
-Alcune pagine rimandano a siti e prodotti di terze parti. Questi collegamenti sono forniti come riferimento; contenuti, disponibilità, prezzi e politiche dei servizi esterni restano sotto la responsabilità dei rispettivi operatori.
+Alcune pagine rimandano a siti e prodotti di terze parti. Forniamo questi collegamenti per approfondire gli argomenti trattati. Ogni fornitore è responsabile dei propri contenuti, della disponibilità dei servizi, dei prezzi e delle condizioni applicate.
 
 ## Aggiornamenti e disponibilità
 

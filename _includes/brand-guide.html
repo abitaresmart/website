@@ -149,7 +149,7 @@
         <p>{{ guide.editorial_note }}</p>
         <div class="brand-guide-grid">
           {% assign project = labels.projects.list | first %}
-          {% include project-card.html heading="h4" project=project index=1 %}
+          {% include project-card.html heading="h4" project=project index=1 labels=labels.projects %}
           {% if demo_post %}{% include journal-card.html heading="h4" post=demo_post labels=labels.journal excerpt=true %}{% endif %}
         </div>
         <div class="brand-specimen prose brand-prose-sample">
@@ -164,7 +164,11 @@
         <div class="brand-specimen brand-surface-inverse brand-form-sample">
           <fieldset class="contact-form" disabled>
             {% include contact-fields.html labels=labels.contact %}
-            <button type="button" class="button button-primary" disabled>{{ labels.contact.submit }}</button>
+            {% unless site.contact_form_endpoint %}<p>{{ labels.contact.draft_help }}</p>{% endunless %}
+            <button type="button" class="button button-primary" disabled>
+              {% if site.contact_form_endpoint %}{{ labels.contact.submit }}{% else %}{{ labels.contact.draft }}{% endif %}
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+            </button>
           </fieldset>
         </div>
         {% include consultation-card.html heading="h4" cta=labels.cta url=contact %}

@@ -4,6 +4,7 @@ lang: it
 title: "Una casa intelligente dovrebbe sentirsi, non vedersi."
 eyebrow: "Chi siamo"
 intro: "AbitareSmart nasce dall’incontro tra progettazione domotica, sicurezza informatica e una convinzione semplice: la tecnologia migliore è quella che lascia spazio alla vita."
+description: "AbitareSmart progetta soluzioni domotiche a Milano. Scopri come integriamo dispositivi diversi e proteggiamo i dati di casa."
 permalink: /chi-siamo/
 translation_url: /en/about/
 ---
@@ -22,18 +23,14 @@ L’obiettivo non è riempire una casa di prodotti. È far dialogare bene ciò c
 
 ## Sicurezza dall’inizio
 
-La domotica tocca dati, abitudini e funzioni importanti della casa. Per questo consideriamo rete, accessi, aggiornamenti, elaborazione locale e continuità già durante la progettazione. La privacy non è una modalità da attivare dopo.
-
-## Competenze sul progetto
-
-La progettazione domotica definisce come luci, clima e accessi devono funzionare insieme. La sicurezza informatica guida le scelte sulla rete, sugli accessi e sulle funzioni che devono restare disponibili in locale.
+Quando progettiamo luci, clima e accessi, valutiamo anche la rete e gli aggiornamenti dei dispositivi. Decidiamo con te chi può controllare la casa, quali dati possono restare sul posto e quali comandi devono funzionare anche senza internet.
 
 ## Dove lavoriamo
 
 Seguiamo principalmente progetti a Milano. Per interventi in altre zone d’Italia, valutiamo insieme località, attività e necessità di sopralluogo.
 
-## Un rapporto che continua
+## Dopo l’installazione
 
-Una casa cambia quando viene vissuta. Dopo l’installazione verifichiamo il comportamento reale, affiniamo scenari e automazioni e restiamo disponibili per manutenzione, aggiornamenti e nuove esigenze.
+Verifichiamo con te come funzionano le scene e le automazioni durante la giornata e le regoliamo in base alle tue abitudini. Possiamo concordare a parte manutenzione e assistenza.
 
 Se stai progettando una ristrutturazione, vuoi integrare dispositivi diversi o semplicemente capire da dove iniziare, [raccontaci la tua casa](/contatti/).

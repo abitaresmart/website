@@ -2,14 +2,14 @@
 layout: post
 lang: en
 title: "Make more of Alexa Routines"
-excerpt: "Learn how to combine voice, schedules, sensors, and smart-home actions into Alexa Routines that are useful, predictable, and easy for everyone to use. Updated for Alexa+."
+excerpt: "Set up a bedtime routine, try five ideas using voice, schedules and sensors, and check what changes with Alexa+."
 image: /assets/img/social/alexa.jpg
 cover: /assets/img/blog/2-alexa
 category: "Automations"
 last_modified_at: 2026-12-12
 author: AbitareSmart
 contact_label: "Plan automations for your home"
-read_time: 7
+read_time: 5
 permalink: /en/journal/make-more-of-alexa-routines/
 translation_url: /blog/come-utilizzare-routine-alexa/
 ---
@@ -60,7 +60,7 @@ Location can be convenient for arrival and departure actions, but test it carefu
 ## Five routines worth trying
 
 1. **Gentle morning:** raise lights gradually, give the weather, and play a quiet station after the alarm.
-2. **Leaving home:** turn off selected loads, adjust climate, and confirm the state of compatible locks.
+2. **Leaving home:** switch off selected lights and adjust the thermostat.
 3. **Welcome home:** switch on an entrance light only after sunset and set a comfortable temperature.
 4. **Dinner:** change the lighting scene and play music at a restrained volume.
 5. **Night path:** use motion to light a hallway dimly for a few minutes during sleeping hours.
@@ -69,7 +69,7 @@ Each one solves a small, recognisable moment. That is usually more valuable than
 
 ## Alexa+ and routines
 
-[Alexa+](https://www.amazon.it/nuovalexa), Amazon’s generative-AI version of Alexa, has been available in Italy in early access on compatible Echo devices since April 2026. It is included with Amazon Prime and paid otherwise, and in Italy it works in Italian only. It understands more natural, multi-part requests, but routines remain the most predictable way to automate a home: they do the same thing, in the same order, even when nobody speaks.
+With [Alexa+](https://www.amazon.it/nuovalexa), you can describe what you want in more detail. Try explaining how you’d like the living room to feel in the evening. For a sequence you want to repeat every day, check which routine actions your account and devices support in the app.
 
 If you move to Alexa+, check that your existing routines still behave as before. It is also a good moment to rename and simplify them.
 

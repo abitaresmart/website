@@ -1,15 +1,15 @@
 ---
 layout: post
 lang: en
-title: "Protect your smart home: an essential security guide"
-excerpt: "A practical, layered approach to securing connected devices, household accounts, remote access, and the network at the heart of your smart home."
+title: "How to protect your smart home"
+excerpt: "Secure your network and accounts, check for updates and review who can access your devices every three months."
 image: /assets/img/social/security.jpg
 cover: /assets/img/blog/3-security
 category: "Security"
 last_modified_at: 2026-12-12
 author: AbitareSmart
 contact_label: "Talk through your home security needs"
-read_time: 9
+read_time: 6
 permalink: /en/journal/protect-your-smart-home/
 translation_url: /blog/proteggere-la-tua-casa-intelligente/
 ---
@@ -22,7 +22,7 @@ The most effective approach is layered. No single product or password protects e
 
 Your router and Wi-Fi are the shared foundation for many connected devices. Keep router firmware current, use modern wireless security, and replace default administration credentials. Disable remote administration unless you genuinely need it and understand how it is protected.
 
-For larger systems, separate IoT devices from personal computers and work devices using a guest network, dedicated SSID, or VLAN. Segmentation limits what a compromised device can reach. The exact setup depends on your network equipment, and it should be tested so that approved local integrations still work.
+If your router supports it, consider an isolated guest network for devices that can operate independently. A different Wi-Fi name alone does not isolate devices. Check that your phone and hub can still reach the accessories they control locally.
 
 Good coverage matters too. Devices on the edge of a weak network may disconnect, miss updates, or behave unpredictably. Security and reliability often improve together.
 
@@ -44,13 +44,11 @@ Retire devices that no longer receive security support, especially those with ca
 
 ## New EU rules for connected products
 
-Buying in Europe now comes with a few more safeguards:
+When comparing products, ask how long each manufacturer will provide security updates. EU rules for the products they cover apply in stages.
 
-- **Since 1 August 2025**, connected radio equipment (Wi-Fi, Bluetooth and similar) sold in the EU must meet cybersecurity requirements under the [Radio Equipment Directive](https://eur-lex.europa.eu/eli/reg_del/2022/30/2023-10-27), covering protection of the network, personal data and access credentials.
+- **Since 1 August 2025**, certain categories of radio equipment placed on the EU market must meet [cybersecurity requirements](https://eur-lex.europa.eu/eli/reg_del/2022/30/2023-10-27). The requirements depend on the product’s functions.
 - **Since 11 September 2026**, the [Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) requires manufacturers to report actively exploited vulnerabilities and severe incidents, including for products already on the market.
-- **From 11 December 2027**, the Act’s full obligations apply, including security updates throughout the declared support period.
-
-These rules do not replace good practice, but they help when choosing: prefer manufacturers that state clearly how long a product will receive updates.
+- **From 11 December 2027**, the [main obligations](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act) will apply, including managing vulnerabilities during the support period.
 
 ## Prefer local operation where it makes sense
 
@@ -66,11 +64,11 @@ If you use a VPN, keep its software and credentials current. A VPN is a secure r
 
 ## Configure cameras with privacy in mind
 
-Place cameras only where the security benefit is clear. Avoid private living areas unless there is a specific, agreed need. Use privacy zones, activity zones, retention limits, and recording schedules to reduce unnecessary capture.
+For private home cameras in Italy, keep the view within your own private space. Exclude shared landings, neighbouring properties and public streets. See the [Italian privacy authority’s guidance](https://www.garanteprivacy.it/faq/videosorveglianza) for details.
 
 Understand whether footage is processed locally or in the cloud, how long it is retained, and who can view or export it. Review shared access and third-party integrations periodically.
 
-## Reduce the attack surface
+## Switch off unused features
 
 Every unused feature is another thing to maintain. Disable services you do not need, remove old automations and integrations, and uninstall unused apps or voice-assistant skills. Change default PINs and turn off guest access when an event or project ends.
 

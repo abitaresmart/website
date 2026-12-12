@@ -231,7 +231,7 @@ svg.icon {
   top: 12px;
   left: 12px;
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   color: var(--color-canvas);
   background: var(--color-ink);
   transform: translateY(-150%);
@@ -374,6 +374,18 @@ h3 {
   transition: color 180ms ease;
 }
 
+/* Standalone links need a full touch target even with a one-word label. */
+.text-link,
+.brand,
+.nav-links > a,
+.social-link,
+.footer-column a,
+.privacy-link,
+.article-contents a {
+  min-width: var(--control-size);
+  min-height: var(--control-size);
+}
+
 .text-link:hover,
 .card-link:hover {
   color: var(--color-accent-strong);
@@ -491,6 +503,8 @@ body.menu-open .nav-shell {
 }
 
 .nav-links > a {
+  display: inline-flex;
+  align-items: center;
   font-size: 0.94rem;
   font-weight: 650;
 }
@@ -505,9 +519,15 @@ body.menu-open .nav-shell {
   color: var(--color-accent-strong);
 }
 
+.nav-links a[aria-current],
+.footer-column a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 .footer-column a:hover,
 .footer-column a[aria-current="page"] {
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .nav-actions {
@@ -1584,7 +1604,9 @@ body.menu-open .nav-shell {
 
 .journal-meta {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
   margin-bottom: 12px;
   color: var(--color-text-muted);
   font-family: var(--font-mono);
@@ -1828,7 +1850,7 @@ body.menu-open .nav-shell {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 0;
 }
 
 .footer-column h2 {
@@ -1842,7 +1864,9 @@ body.menu-open .nav-shell {
 }
 
 .footer-column a {
-  color: rgba(255, 255, 255, 0.7);
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-inverse-muted);
   font-size: var(--fs-small);
 }
 
@@ -1875,11 +1899,15 @@ body.menu-open .nav-shell {
   font-size: var(--fs-1);
 }
 
-.page-hero > .container > p:last-child {
+.page-hero > .container > h1 + p {
   max-width: 670px;
   margin: 30px 0 0;
   color: var(--color-text-muted);
   font-size: 1.1rem;
+}
+
+.page-hero .hero-actions {
+  margin-top: 30px;
 }
 
 .page-content {
@@ -1915,7 +1943,10 @@ body.menu-open .nav-shell {
 }
 
 .prose a {
-  border-bottom: 1px solid var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-strong);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
 }
 
 .prose a:hover {
@@ -2063,7 +2094,7 @@ body.menu-open .nav-shell {
 }
 
 .post-cover {
-  width: min(calc(100% - 48px), 1360px);
+  width: min(calc(100% - 48px), var(--container));
   max-height: 760px;
   margin: 50px auto 90px;
   overflow: hidden;
@@ -2501,7 +2532,7 @@ body.menu-open .nav-shell {
 
   .post-cover {
     margin: 35px auto 62px;
-    border-radius: 22px;
+    border-radius: var(--radius);
   }
 
   .post-body {
@@ -2587,6 +2618,8 @@ body.menu-open .nav-shell {
 }
 
 .privacy-link {
+  display: inline-flex;
+  align-items: center;
   justify-self: center;
   text-decoration: underline;
   text-underline-offset: .2em;
@@ -2668,7 +2701,7 @@ main > section[id],
 }
 
 .copy-email.is-copied {
-  color: var(--color-primary);
+  color: var(--color-mint);
 }
 
 .copy-email {
@@ -2710,7 +2743,8 @@ main > section[id],
 }
 
 .article-contents a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   padding-block: 0.25rem;
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -2887,6 +2921,13 @@ main > section[id],
 
   .past-hero .mobile-contact {
     padding-inline: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
   }
 }
 

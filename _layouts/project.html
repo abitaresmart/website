@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- comment -%}
-A real project (case study). Front matter: title, summary, cover (WebP base path), cover_alt, place, year,
+A real project (case study). Front matter: title, description, cover (WebP base path), cover_alt, place, year,
 facts (label/value), highlights (value/label), service (journey key), translation_url, permalink.
 The story itself (La richiesta, Cosa abbiamo realizzato, Perché è diverso, Il risultato) is the content.
 {%- endcomment -%}
@@ -14,7 +14,7 @@ The story itself (La richiesta, Cosa abbiamo realizzato, Perché è diverso, Il 
     <div class="container project-head">
       <p class="eyebrow"><span></span>{{ t.projects.real }} · {{ page.place }} · {{ page.year }}</p>
       <h1 itemprop="name">{{ page.title }}</h1>
-      <p class="project-summary" itemprop="abstract">{{ page.summary }}</p>
+      <p class="project-summary" itemprop="abstract">{{ page.description }}</p>
       {% if page.facts %}
       <dl class="project-facts">
         {% for fact in page.facts %}<div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>{% endfor %}

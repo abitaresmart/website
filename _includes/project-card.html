@@ -9,7 +9,7 @@
   <div class="project-copy">
     <span>{{ include.labels.real }} · {{ c.place }} · {{ c.year }}</span>
     <{{ heading }}>{{ c.title }}</{{ heading }}>
-    <p>{{ c.summary }}</p>
+    <p>{{ c.description }}</p>
     <a class="text-link project-link" href="{{ c.url }}">{{ include.labels.read_more }}<svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
     <a class="button button-dark" href="{{ enquiry_url }}?topic={{ c.slug }}">{{ include.labels.similar }}<svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
   </div>

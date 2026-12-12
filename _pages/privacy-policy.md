@@ -3,24 +3,33 @@ layout: page
 lang: it
 title: "Privacy"
 eyebrow: "Informativa"
-intro: "Una panoramica chiara dei dati trattati quando visiti AbitareSmart o ci contatti. Ultimo aggiornamento: 13 luglio 2026."
+intro: "Come trattiamo i dati quando visiti il sito o ci scrivi. Ultimo aggiornamento del 12 dicembre 2026."
+description: "Quali dati usa AbitareSmart per rispondere alle richieste, come funziona la bozza email e dove viene salvato il tema del sito."
 permalink: /privacy/
 translation_url: /en/privacy/
 ---
 
-## Titolare e contatti
+## Contatti per la privacy
 
-Il sito AbitareSmart è raggiungibile all’indirizzo `abitaresmart.com`. Per richieste relative alla privacy puoi scrivere a [info@abitaresmart.com](mailto:info@abitaresmart.com).
+Per domande o per esercitare i tuoi diritti, scrivi a [info@abitaresmart.com](mailto:info@abitaresmart.com).
 
-## Dati trattati
+## Quando ci scrivi
 
 Il sito non utilizza moduli di registrazione e non richiede la creazione di un account. Quando ci contatti via email trattiamo l’indirizzo, il contenuto del messaggio e le eventuali informazioni che scegli di inviare per rispondere alla richiesta e proseguire la conversazione.
+
+{% unless site.contact_form_endpoint %}
+Con “Prepara l’email” il browser compone una bozza e prova ad aprirla nella tua app di posta. Puoi anche copiare il testo. Riceviamo i dati solo quando ci invii l’email. Evita di includere password o codici di accesso.
+{% endunless %}
+
+## Quando visiti il sito
+
+Se cambi il tema dal menu, il browser salva la preferenza sul dispositivo per le visite successive. Puoi modificarla dal menu o cancellarla eliminando i dati del sito nel browser. Le scene della demo cambiano il tema solo temporaneamente.
 
 Il provider che ospita il sito può registrare dati tecnici essenziali, come indirizzo IP, data e ora, pagina richiesta, user agent ed errori, per sicurezza, affidabilità e diagnosi del servizio.
 
 ## Servizi esterni
 
-I caratteri tipografici sono ospitati sul nostro sito. Il sito contiene inoltre collegamenti a servizi esterni, come Instagram: seguendo questi link si applicano le informative dei rispettivi fornitori.
+I caratteri tipografici sono ospitati sul nostro sito. Il sito contiene inoltre collegamenti a servizi esterni, come Instagram e X. Se segui questi link, si applicano le informative dei rispettivi fornitori.
 
 ## Finalità e conservazione
 

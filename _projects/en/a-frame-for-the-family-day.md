@@ -1,12 +1,12 @@
 ---
 lang: "en"
-title: "A picture frame that tells the family’s day"
+title: "A family’s day at a glance"
 topic_label: "Family e-ink frame"
-summary: "For a family in Milan we designed an e-ink picture frame: plans, weather, trams and room temperatures at a single glance."
+description: "We designed an e-ink picture frame for a family in Milan. It shows appointments, the weather, tram arrivals and room temperatures."
 date: 2026-12-12
 image: /assets/img/social/eink-dashboard.jpg
 cover: /assets/img/blog/eink/cover
-cover_alt: "The e-ink frame hanging on a wall, in a light wooden frame"
+cover_alt: "A wall-mounted e-ink display in a light wooden frame"
 place: "Milan"
 year: 2026
 facts:
@@ -41,9 +41,9 @@ Every morning, the same rush: open the calendar, check the weather, see when the
 A wooden frame with an e-ink screen, the same kind used in e-book readers: it reads like paper, gives off no light and stays legible from across the room. It updates itself and shows:
 
 - **The day**: date, time and the next appointment with a countdown, then the rest of the day and the days ahead, from the calendar the family already shares.
-- **The weather that matters**: temperature, the next days’ forecast and a heads-up when rain is on its way.
+- **The weather that matters**: temperature, the forecast for the next few days and a heads-up when rain is on its way.
 - **Transport outside the door**: how many minutes until the tram and the bus reach the nearest stop.
-- **The home**: temperature and humidity in the kitchen and bedroom, who is home, and the heating.
+- **The home**: temperature and humidity in the kitchen and bedroom, who is home, and whether the heating is on.
 
 {% include image.html url="/assets/img/blog/eink/detail.webp" width="1536" height="1152" description="The frame up close: the next appointment, the day, room temperatures, the weather and, at the bottom, the next trams and buses." %}
 
@@ -51,7 +51,7 @@ A wooden frame with an e-ink screen, the same kind used in e-book readers: it re
 
 - **Made to measure.** Their stops, their rooms, their calendar, in a frame designed to hang alongside the other pictures in the home.
 - **Calm technology.** No notifications, sounds or lights. It only asks for attention when something needs doing: the battery needs charging, a sensor has stopped responding, rain is coming.
-- **It adapts to the family.** It updates every minute when someone is home, less often when the home is empty, and rests at night. A charge lasts about four weeks, and the frame warns a few days ahead.
+- **It adapts to the family.** It updates every minute when someone is home, less often when the home is empty, and rests at night. A charge lasts about four weeks. The frame gives the family a few days’ notice before it needs recharging.
 - **No new apps.** It uses the calendar and sensors the family already had.
 
 ## The result

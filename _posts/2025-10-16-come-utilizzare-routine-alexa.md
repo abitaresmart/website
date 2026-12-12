@@ -1,8 +1,8 @@
 ---
 layout: post
 lang: it
-title: "Come utilizzare le Routine di Alexa per rendere il tuo Amazon Echo ancora più intelligente"
-excerpt: "Come combinare voce, orari, sensori e dispositivi in Routine di Alexa utili, prevedibili e facili da usare per tutta la famiglia. Aggiornata con Alexa+."
+title: "Come creare una routine con Alexa"
+excerpt: "Dalla prima routine della sera ai comandi con Alexa+. Cinque esempi da provare con voce, orari e sensori."
 image: /assets/img/social/alexa.jpg
 cover: /assets/img/blog/2-alexa
 category: "Automazioni"
@@ -59,7 +59,7 @@ La posizione è comoda per arrivi e partenze, ma va provata con cura: impostazio
 ## Cinque Routine da provare
 
 1. **Risveglio dolce:** alza gradualmente le luci, legge il meteo e avvia una radio a basso volume dopo la sveglia.
-2. **Esco di casa:** spegne i carichi selezionati, regola il clima e conferma lo stato delle serrature compatibili.
+2. **Esco di casa:** spegne le luci che hai scelto e regola il termostato.
 3. **Bentornato:** accende la luce dell’ingresso solo dopo il tramonto e imposta una temperatura confortevole.
 4. **Cena:** cambia la scena luminosa e avvia musica a volume contenuto.
 5. **Percorso notturno:** con un sensore di movimento accende il corridoio al minimo per qualche minuto nelle ore di sonno.
@@ -68,7 +68,7 @@ Ognuna risolve un piccolo momento riconoscibile. Di solito vale più di una Rout
 
 ## Alexa+ e le Routine
 
-Da aprile 2026 [Alexa+](https://www.amazon.it/nuovalexa), la nuova versione di Alexa basata sull’intelligenza artificiale generativa, è disponibile in Italia in accesso anticipato sugli Echo compatibili: è inclusa in Amazon Prime, altrimenti è a pagamento. Capisce richieste più naturali e articolate, ma le Routine restano il modo più prevedibile per automatizzare la casa: fanno sempre la stessa cosa, nello stesso ordine, anche quando nessuno parla.
+Con [Alexa+](https://www.amazon.it/nuovalexa) puoi usare richieste più naturali e articolate. Per esempio, prova a descrivere come vorresti trovare il soggiorno la sera. Per ripetere una sequenza ogni giorno, controlla nell’app quali azioni sono disponibili per il tuo account e per i dispositivi collegati.
 
 Se passi ad Alexa+, controlla che le Routine esistenti si comportino come prima: è anche il momento giusto per rinominarle e semplificarle.
 

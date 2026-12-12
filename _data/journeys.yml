@@ -4,7 +4,7 @@ it:
   contact: "Scrivici senza impegno"
   process: "Dal primo contatto al preventivo"
   steps:
-    - "Nel primo contatto, per email o con una breve chiamata se preferisci, parliamo di come usi la casa e di cosa vuoi migliorare. È gratuito e senza impegno."
+    - "Parliamo di cosa vorresti migliorare, per email o con una breve chiamata. Il primo confronto è gratuito e senza impegno."
     - "Se vuoi approfondire, fissiamo un sopralluogo per esaminare l’impianto e discutere le possibili soluzioni."
     - "Se ci affidi la progettazione, concordiamo il compenso e prepariamo un piano con l’elenco completo dei prezzi finali, voce per voce."
     - "Se approvi il piano e lo realizzi con noi, l’importo già pagato per la progettazione viene scalato dal totale del progetto."
@@ -32,14 +32,14 @@ it:
       link: "Pianifica il progetto"
       subject: "Progetto domotico per una ristrutturazione o una casa nuova"
 en:
-  eyebrow: "Services"
+  eyebrow: "Solutions"
   title: "Where would you like to start?"
-  contact: "Write to us, with no obligation"
-  process: "From first contact to an itemized price"
+  contact: "Tell us about your home"
+  process: "From first contact to a detailed quote"
   steps:
-    - "When you first get in touch, by email or a short call if you prefer, we discuss how you use your home and what you want to improve. It is free and without obligation."
+    - "We start with a free email exchange or a short call to discuss what you’d like to improve. There’s no obligation to go further."
     - "If you’d like to explore the project, we arrange a site visit to review the existing installation and discuss your options."
-    - "If you commission the design, we agree the fee and prepare a plan with a full, itemized list of final prices."
+    - "If you commission the design, we agree the fee and prepare a plan with an itemised quote."
     - "If you approve the plan and go ahead with us, the design fee you have already paid is deducted from the project total."
   reply: "We work primarily in Milan and consider projects elsewhere in Italy by arrangement. Include the town or city and the first decision you need to make. We usually reply within two business days."
   paths:

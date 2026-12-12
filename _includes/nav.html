@@ -26,7 +26,7 @@
     </button>
 
     <nav class="nav-links" id="primary-navigation" aria-label="{{ t.nav.aria }}" data-menu>
-      <a href="{{ home_url }}#services">{{ t.nav.services }}</a>
+      <a href="{{ home_url }}#services"{% if page.layout == "service" %} aria-current="true"{% endif %}>{{ t.nav.services }}</a>
       <a href="{{ home_url }}#method">{{ t.nav.method }}</a>
       <a href="{{ projects_url }}"{% if page.url == projects_url %} aria-current="page"{% elsif page.layout == "project" %} aria-current="true"{% endif %}>{{ t.nav.projects }}</a>
       <a href="{{ journal_url }}"{% if page.url == journal_url %} aria-current="page"{% elsif page.layout == "post" %} aria-current="true"{% endif %}>{{ t.nav.journal }}</a>

@@ -1,8 +1,8 @@
 ---
 layout: post
 lang: it
-title: "Proteggere la tua casa intelligente: le pratiche essenziali per la sicurezza"
-excerpt: "Rete, account, aggiornamenti, telecamere e accesso remoto: le pratiche essenziali per una casa intelligente sicura, più le nuove regole europee sui prodotti connessi."
+title: "Come proteggere la tua casa smart"
+excerpt: "Proteggi la rete e gli account, verifica gli aggiornamenti e controlla ogni tre mesi chi può accedere ai dispositivi."
 image: /assets/img/social/security.jpg
 cover: /assets/img/blog/3-security
 category: "Sicurezza"
@@ -21,7 +21,7 @@ L’approccio più efficace è a strati. Nessun prodotto e nessuna password prot
 
 Router e Wi-Fi sono la base comune di molti dispositivi connessi. Tieni aggiornato il firmware del router, usa la crittografia Wi-Fi più recente supportata (WPA3 dove possibile) e cambia le credenziali di amministrazione predefinite. Disattiva l’amministrazione remota del router se non ti serve davvero.
 
-Nei sistemi più grandi separa i dispositivi smart da computer e telefoni con una rete ospiti, una rete Wi-Fi dedicata o una VLAN: se un dispositivo viene compromesso, raggiunge meno cose. La configurazione dipende dagli apparati di rete e va provata, perché le integrazioni locali che ti servono devono continuare a funzionare.
+Se il router lo permette, valuta una rete ospiti isolata per i dispositivi che non devono comunicare con il resto della casa. Un secondo nome Wi-Fi da solo non garantisce l’isolamento. Verifica che l’app e la centralina riescano ancora a raggiungere gli accessori che devono controllare.
 
 Conta anche la copertura: i dispositivi al limite del segnale si disconnettono, saltano gli aggiornamenti e si comportano in modo imprevedibile. Sicurezza e affidabilità spesso migliorano insieme.
 
@@ -43,13 +43,11 @@ Sostituisci i dispositivi che non ricevono più aggiornamenti di sicurezza, sopr
 
 ## Le nuove regole europee sui prodotti connessi
 
-Comprare in Europa oggi offre qualche garanzia in più:
+Quando confronti due dispositivi, chiedi fino a quando il produttore fornirà aggiornamenti di sicurezza. Per i prodotti interessati, le regole europee entrano in vigore in più fasi.
 
-- **dal 1° agosto 2025** i dispositivi radio connessi (Wi-Fi, Bluetooth e simili) venduti nell’UE devono rispettare i requisiti di sicurezza informatica della [direttiva sulle apparecchiature radio](https://eur-lex.europa.eu/eli/reg_del/2022/30/2023-10-27), che riguardano la protezione della rete, dei dati personali e delle credenziali di accesso;
-- **dall’11 settembre 2026** il [Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) obbliga i produttori a segnalare le vulnerabilità sfruttate attivamente e gli incidenti gravi, anche per i prodotti già in commercio;
-- **dall’11 dicembre 2027** si applicheranno tutti gli obblighi del Cyber Resilience Act, compresi gli aggiornamenti di sicurezza per tutto il periodo di supporto dichiarato.
-
-Queste regole non sostituiscono le buone pratiche, ma aiutano a scegliere: preferisci produttori che dichiarano chiaramente per quanto tempo aggiorneranno il prodotto.
+- **Dal 1° agosto 2025** alcune categorie di apparecchiature radio immesse sul mercato dell’UE devono rispettare [requisiti di sicurezza informatica](https://eur-lex.europa.eu/eli/reg_del/2022/30/2023-10-27). I requisiti dipendono dalle funzioni del prodotto.
+- **Dall’11 settembre 2026** il [Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) richiede ai produttori di segnalare le vulnerabilità sfruttate attivamente e gli incidenti gravi che incidono sulla sicurezza dei prodotti interessati.
+- **Dall’11 dicembre 2027** si applicheranno i [principali obblighi del regolamento](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act), che comprendono la gestione delle vulnerabilità durante il periodo di supporto.
 
 ## Elaborazione locale, dove ha senso
 
@@ -65,11 +63,11 @@ Se usi una VPN, tieni aggiornati software e credenziali. La VPN è una strada si
 
 ## Telecamere e privacy
 
-Installa telecamere solo dove il beneficio per la sicurezza è chiaro ed evita gli ambienti privati, salvo esigenze specifiche e condivise. Usa zone di privacy, zone di rilevamento, limiti di conservazione e fasce orarie di registrazione per non riprendere più del necessario. Se una telecamera inquadra spazi comuni o la strada, rispetta le regole sulla privacy e sulla videosorveglianza.
+Per la videosorveglianza domestica in Italia, limita l’inquadratura agli spazi di tua esclusiva pertinenza. Escludi pianerottoli condivisi, proprietà dei vicini e strade pubbliche. Consulta le [indicazioni del Garante per la protezione dei dati personali](https://www.garanteprivacy.it/faq/videosorveglianza).
 
 Verifica se le registrazioni sono elaborate in locale o nel cloud, per quanto tempo vengono conservate e chi può vederle o esportarle. Rivedi periodicamente gli accessi condivisi e le integrazioni di terze parti.
 
-## Riduci la superficie di attacco
+## Disattiva le funzioni che non usi
 
 Ogni funzione inutilizzata è qualcosa in più da mantenere. Disattiva i servizi che non ti servono, elimina vecchie automazioni e integrazioni, disinstalla app e skill degli assistenti vocali che non usi. Cambia i PIN predefiniti e disattiva l’accesso ospiti quando un evento o un lavoro è finito.
 

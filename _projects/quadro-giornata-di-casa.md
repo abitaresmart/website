@@ -2,7 +2,7 @@
 lang: "it"
 title: "Il quadro che racconta la giornata di casa"
 topic_label: "Quadro e-ink"
-summary: "Per una famiglia di Milano abbiamo progettato un quadro a inchiostro elettronico: impegni, meteo, tram e temperatura delle stanze in un solo sguardo."
+description: "Per una famiglia di Milano abbiamo progettato un quadro a inchiostro elettronico: impegni, meteo, tram e temperatura delle stanze in un solo sguardo."
 date: 2026-12-12
 image: /assets/img/social/eink-dashboard.jpg
 cover: /assets/img/blog/eink/cover

@@ -1,6 +1,7 @@
 {% assign lang = page.lang | default: site.lang | default: "it" %}
 {% assign t = site.data.i18n[lang] %}
 {% if lang == "en" %}
+  {% assign other_home = "/" %}
   {% assign home_url = "/en/" %}
   {% assign journal_url = "/en/journal/" %}
   {% assign projects_url = "/en/projects/" %}
@@ -9,6 +10,7 @@
   {% assign privacy_url = "/en/privacy/" %}
   {% assign terms_url = "/en/terms/" %}
 {% else %}
+  {% assign other_home = "/en/" %}
   {% assign home_url = "/" %}
   {% assign journal_url = "/blog/" %}
   {% assign projects_url = "/progetti/" %}
@@ -48,7 +50,8 @@
       <h2>{{ t.footer.legal }}</h2>
       <a href="{{ privacy_url }}">{{ t.footer.privacy }}</a>
       <a href="{{ terms_url }}">{{ t.footer.terms }}</a>
-      <a data-language-link href="{{ page.translation_url | default: home_url }}">{{ t.switch_label }}</a>
+      {% if lang == "en" %}{% assign other_lang = "it" %}{% else %}{% assign other_lang = "en" %}{% endif %}
+      <a data-language-link lang="{{ other_lang }}" hreflang="{{ other_lang }}" href="{{ page.translation_url | default: other_home }}">{{ t.switch_label }}</a>
     </div>
   </div>
   <div class="container footer-bottom">
