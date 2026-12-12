@@ -17,8 +17,7 @@
     {% include brand-lockup.html url=home_url %}
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="{{ t.nav.menu }}" data-open-label="{{ t.nav.menu }}" data-close-label="{{ t.nav.close }}" data-menu-toggle>
-      <svg class="icon icon-menu" aria-hidden="true"><use href="/assets/img/icons.svg#icon-menu"></use></svg>
-      <svg class="icon icon-close" aria-hidden="true"><use href="/assets/img/icons.svg#icon-close"></use></svg>
+      <svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><line class="menu-top" x1="4" x2="20" y1="6" y2="6"/><line class="menu-mid" x1="4" x2="20" y1="12" y2="12"/><line class="menu-bottom" x1="4" x2="20" y1="18" y2="18"/></svg>
     </button>
 
     <nav class="nav-links" id="primary-navigation" aria-label="{{ t.nav.aria }}" data-menu>
@@ -29,10 +28,10 @@
       <div class="nav-actions">
         <a class="language-switch" data-language-link href="{{ page.translation_url | default: other_home }}" lang="{% if lang == 'en' %}it{% else %}en{% endif %}" hreflang="{% if lang == 'en' %}it{% else %}en{% endif %}" aria-label="{{ t.switch_label }}">{{ t.switch_short }}</a>
         <button class="theme-switch" type="button" aria-pressed="false" aria-label="{{ t.nav.theme }}" title="{{ t.nav.theme }}" data-theme-toggle>
-          <svg class="icon icon-moon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-moon"></use></svg>
-          <svg class="icon icon-sun" aria-hidden="true"><use href="/assets/img/icons.svg#icon-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
         </button>
-        <a class="button button-small button-dark" href="{{ contact_url }}"{% if page.url == contact_url %} aria-current="page"{% endif %}>{{ t.nav.contact }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></a>
+        <a class="button button-small button-dark" href="{{ contact_url }}"{% if page.url == contact_url %} aria-current="page"{% endif %}>{{ t.nav.contact }}<svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
       </div>
     </nav>
   </div>

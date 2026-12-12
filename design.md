@@ -194,6 +194,8 @@ Depth should remain quiet:
 
 ## 8. Imagery and illustration
 
+- **Icons** are Lucide shapes (lucide.dev, ISC licence) in one inline sprite, `_includes/icons.html`, included once per page; use `<svg class="icon"><use href="#icon-NAME"></use></svg>`. One weight everywhere: stroke 1.75, round caps and joins (set in CSS, matching the rounded keyhole stroke). Use icons instead of text arrows (→ ↓ ←).
+
 - Favor calm, believable interiors with natural light and authentic materials.
 - UI mockups should use the same semantic palette as the website.
 - Avoid heavy neon filters over photography; saturated color belongs to the interface layer.
@@ -211,6 +213,8 @@ Depth should remain quiet:
 - **Hero demo widget** (`_includes/home-panel.html`): floats in once after load (800 ms); the switch knob, tile colours and values animate on click; turning the scene on switches the rooms one after another (90 ms apart).
 - **Scroll reveal** (`site.js`): headings and cards fade in and rise 22 px once, staggered 90 ms between siblings, then hand back to their own transitions.
 - **Collapsibles** (FAQ, contact process, article contents): height and fade, 300 ms; one FAQ item open at a time.
+- **Theme change**: the new theme is revealed in a circle growing from the control used (header switch or Luci tile), 700 ms, via the View Transitions API; elsewhere it switches instantly. Never fade colours element by element: inherited text colours lag behind.
+- **Menu button**: the three lines of the Lucide menu icon fold into an X (320 ms).
 
 ## 10. Localization
 

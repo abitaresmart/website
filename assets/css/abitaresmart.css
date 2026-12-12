@@ -136,13 +136,12 @@
   background: rgba(255, 255, 255, 0.06);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root.theme-changing,
-  :root.theme-changing *,
-  :root.theme-changing *::before,
-  :root.theme-changing *::after {
-    transition: background-color 450ms ease, color 450ms ease, border-color 450ms ease, fill 450ms ease, stroke 450ms ease !important;
-  }
+/* Theme change: the whole new page is revealed at once in a circle that grows from the switch
+   that was used (site.js animates the clip-path). No per-element colour fades, so nothing lags. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 *,
@@ -198,14 +197,24 @@ button:disabled {
   cursor: default;
 }
 
+/* Icons: Lucide shapes (_includes/icons.html), one weight for the whole site.
+   1.75 with round caps and joins echoes the rounded stroke of the keyhole mark. */
 svg.icon {
   width: 1.25em;
   height: 1.25em;
+  flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.75;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 ::selection {
@@ -581,8 +590,29 @@ body.menu-open .nav-shell {
   background: transparent;
 }
 
-.nav-toggle .icon-close {
-  display: none;
+.menu-icon line {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 320ms cubic-bezier(0.3, 1.25, 0.5, 1), opacity 180ms ease;
+}
+
+.nav-toggle[aria-expanded="true"] .menu-top {
+  transform: rotate(45deg) translateY(6px);
+}
+
+.nav-toggle[aria-expanded="true"] .menu-mid {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
+.nav-toggle[aria-expanded="true"] .menu-bottom {
+  transform: rotate(-45deg) translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-icon line {
+    transition: none;
+  }
 }
 
 .scroll-top {
@@ -610,9 +640,7 @@ body.menu-open .nav-shell {
     border-color 160ms ease, background 160ms ease;
 }
 
-.scroll-top .icon {
-  transform: rotate(-45deg);
-}
+
 
 .scroll-top.is-visible {
   visibility: visible;
@@ -672,7 +700,7 @@ body.menu-open .nav-shell {
 }
 
 .hero-note .icon {
-  color: var(--color-positive);
+  color: var(--color-accent-strong);
 }
 
 .hero-image-wrap {
@@ -1730,6 +1758,7 @@ body.menu-open .nav-shell {
 .post-meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
   margin-top: 30px;
   color: var(--color-text-muted);
@@ -1784,14 +1813,6 @@ body.menu-open .nav-shell {
 @media (max-width: 900px) {
   .nav-toggle {
     display: grid;
-  }
-
-  .nav-toggle[aria-expanded="true"] .icon-menu {
-    display: none;
-  }
-
-  .nav-toggle[aria-expanded="true"] .icon-close {
-    display: block;
   }
 
   .nav-shell { position: relative; }
@@ -2217,7 +2238,21 @@ main > section[id],
   gap: 8px 16px;
 }
 
+.post-meta > :is(time, span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.article-contents summary .icon {
+  margin-right: 8px;
+  vertical-align: -0.25em;
+}
+
 .copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-height: var(--control-size);
   padding: 4px 0;
   border: 0;
@@ -2307,11 +2342,11 @@ main > section[id],
     transition: border-color 160ms ease, background-color 160ms ease;
   }
 
-  .journey-link > span {
+  .journey-link .icon {
     transition: transform 160ms ease;
   }
 
-  .journey-choice:is(:hover, :focus-visible) .journey-link > span {
+  .journey-choice:is(:hover, :focus-visible) .journey-link .icon {
     transform: translateX(4px);
   }
 }

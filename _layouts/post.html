@@ -14,7 +14,7 @@ layout: default
       <h1 itemprop="headline">{{ page.title }}</h1>
       <p class="post-deck" itemprop="description">{{ page.excerpt }}</p>
       <div class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%d.%m.%Y" }}</time><span>·</span><span>{{ page.read_time | default: 6 }} {{ t.journal.min_read }}</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished"><svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>{{ page.date | date: "%d.%m.%Y" }}</time><span>·</span><span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>{{ page.read_time | default: 6 }} {{ t.journal.min_read }}</span>
         {% if page.author %}<span itemprop="author" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">{{ page.author }}</span></span>{% endif %}
         {% if page.last_modified_at %}<span>{{ t.post.updated }} <time itemprop="dateModified" datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: "%d.%m.%Y" }}</time></span>{% endif %}
       </div>
@@ -25,10 +25,10 @@ layout: default
   </header>
   <div class="container post-body">
     <details class="article-contents" hidden>
-      <summary>{{ t.post.contents }}</summary>
+      <summary><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg>{{ t.post.contents }}</summary>
       <ol></ol>
     </details>
     <div class="prose" itemprop="articleBody">{{ content }}</div>
-    <div class="post-back"><a class="text-link" href="{{ journal_url }}">← {{ t.post.back }}</a><a class="text-link" href="{{ related_service.url }}">{{ related_service.link }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></a></div>
+    <div class="post-back"><a class="text-link" href="{{ journal_url }}"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>{{ t.post.back }}</a><a class="text-link" href="{{ related_service.url }}">{{ related_service.link }}<svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></div>
   </div>
 </article>

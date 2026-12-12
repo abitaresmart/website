@@ -21,7 +21,7 @@
       {% include brand-lockup.html url=home_url inverse=true %}
       <p>{{ t.footer.claim }}</p>
       <a class="social-link" href="https://instagram.com/abitaresmart" rel="me noreferrer" target="_blank">
-        <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-instagram"></use></svg>Instagram
+        <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>Instagram
       </a>
     </div>
     <div class="footer-column">
@@ -46,6 +46,6 @@
   </div>
   <div class="container footer-bottom">
     <p>© {{ site.time | date: '%Y' }} AbitareSmart. {{ t.footer.rights }}</p>
-    <a href="#top">{{ t.footer.back_top }} <span aria-hidden="true">↑</span></a>
+    <a href="#top">{{ t.footer.back_top }} <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></a>
   </div>
 </footer>
