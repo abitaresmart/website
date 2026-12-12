@@ -156,3 +156,69 @@ if (topicField) {
   topicField.hidden = false;
   select.addEventListener("change", updateTopic);
 }
+
+// Collapsible sections (FAQ, contact process, article contents) open and close with a short
+// height + fade animation. Without JS, or with reduced motion, they behave as native <details>.
+// FAQ items keep their one-open-at-a-time behaviour: the native "name" grouping is handled
+// here instead, so the item that closes can animate too.
+{
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const groups = new Map();
+
+  function setupDetails(details) {
+    const summary = details.querySelector(":scope > summary");
+    if (!summary) return;
+    const group = details.getAttribute("name");
+    if (group) {
+      details.removeAttribute("name");
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push(details);
+    }
+    let animation = null;
+
+    function toggle(open) {
+      if (open === details.open && !details.classList.contains("is-closing")) return;
+      const start = details.offsetHeight;
+      if (animation) {
+        animation.oncancel = null;
+        animation.cancel();
+      }
+      details.classList.toggle("is-closing", !open);
+      if (reduceMotion.matches) {
+        details.open = open;
+        details.classList.remove("is-closing");
+        return;
+      }
+      // Measure the final height, then stay open while the animation runs.
+      details.open = open;
+      const end = details.offsetHeight;
+      details.open = true;
+      details.style.overflow = "hidden";
+      animation = details.animate(
+        { height: [start + "px", end + "px"] },
+        { duration: 300, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+      );
+      for (const child of details.children) {
+        if (child !== summary) child.animate({ opacity: open ? [0, 1] : [1, 0] }, { duration: open ? 300 : 180, easing: "ease-out" });
+      }
+      animation.onfinish = () => {
+        details.open = open;
+        details.classList.remove("is-closing");
+        details.style.overflow = "";
+        animation = null;
+      };
+    }
+
+    details.toggleAnimated = toggle;
+    summary.addEventListener("click", event => {
+      event.preventDefault();
+      const open = !details.open || details.classList.contains("is-closing");
+      if (open && group) {
+        for (const other of groups.get(group)) if (other !== details && other.open) other.toggleAnimated(false);
+      }
+      toggle(open);
+    });
+  }
+
+  document.querySelectorAll(".faq-list details, .contact-process, .article-contents").forEach(setupDetails);
+}

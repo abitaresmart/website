@@ -185,7 +185,7 @@ svg.icon {
 }
 
 .section-pad {
-  padding-block: clamp(88px, 10vw, 152px);
+  padding-block: clamp(72px, 9vw, 128px);
 }
 
 .eyebrow {
@@ -404,9 +404,13 @@ body.menu-open .nav-shell {
   position: absolute;
   z-index: 1;
   height: auto;
-  color: rgba(255, 253, 248, 0.08);
+  color: rgba(255, 253, 248, 0.06);
   pointer-events: none;
   --mark-light: var(--color-accent);
+}
+
+.mark-watermark .mark-light {
+  opacity: 0.5;
 }
 
 .nav-links {
@@ -428,7 +432,7 @@ body.menu-open .nav-shell {
 }
 
 .nav-links > a:hover,
-.nav-links > a[aria-current="page"] {
+.nav-links > a[aria-current] {
   color: var(--color-accent-strong);
 }
 
@@ -1078,6 +1082,13 @@ body.menu-open .nav-shell {
   transform: rotate(180deg);
 }
 
+/* While an item animates closed it is still [open]: turn the chevron back right away. */
+.faq-list details.is-closing summary i {
+  color: inherit;
+  background: transparent;
+  transform: none;
+}
+
 .faq-list details > p {
   max-width: 650px;
   margin: -6px 60px 30px 0;
@@ -1105,10 +1116,11 @@ body.menu-open .nav-shell {
   background: var(--color-ink);
 }
 
+/* Kept in the top-right corner, clear of the button and the reply note. */
 .cta-card .mark-watermark {
-  top: -14%;
-  right: 4%;
-  width: min(440px, 46%);
+  top: -30%;
+  right: 3%;
+  width: min(360px, 32%);
 }
 
 .cta-copy,
@@ -1714,10 +1726,7 @@ body.menu-open .nav-shell {
   }
 
   .cta-card .mark-watermark {
-    top: auto;
-    right: -12%;
-    bottom: -10%;
-    width: 70%;
+    display: none;
   }
 
   .cta-action .button {
