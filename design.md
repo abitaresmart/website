@@ -2,7 +2,7 @@
 
 Version: Keyhole 2.0
 
-Applies to: `redesign-original-brand`
+Applies to: `main`
 
 Primary implementation: `assets/css/abitaresmart.css` (tokens from `_data/brand_palette.yml`)
 
