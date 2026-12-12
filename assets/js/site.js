@@ -224,31 +224,47 @@ if (topicField) {
 }
 
 // Light and dark theme. The <head> script has already applied the saved choice (or the system setting).
+// A change is revealed as a circle growing from the control that was used (View Transitions API);
+// without that API, or with reduced motion, the theme switches at once.
 const siteTheme = (() => {
   const root = document.documentElement;
   const buttons = document.querySelectorAll("[data-theme-toggle]");
-  let settle;
-  const current = () => (root.dataset.theme === "dark" ? "dark" : "light");
-  const sync = () => buttons.forEach(button => button.setAttribute("aria-pressed", String(current() === "dark")));
+  let state = root.dataset.theme === "dark" ? "dark" : "light";
+  const current = () => state;
+  const sync = () => buttons.forEach(button => button.setAttribute("aria-pressed", String(state === "dark")));
+  const centre = element => {
+    const box = element?.getBoundingClientRect();
+    return box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: innerWidth / 2, y: 0 };
+  };
 
-  function set(theme, source) {
+  function set(theme, source, from) {
     if (theme !== "dark" && theme !== "light") return;
-    if (theme !== current()) {
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        root.classList.add("theme-changing");
-        clearTimeout(settle);
-        settle = setTimeout(() => root.classList.remove("theme-changing"), 500);
+    const changed = theme !== state;
+    state = theme;
+    const apply = () => { root.dataset.theme = theme; };
+    if (changed) {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (document.startViewTransition && !calm) {
+        const { x, y } = centre(from);
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document.startViewTransition(apply).ready.then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 700, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+          );
+        }).catch(apply);
+      } else {
+        apply();
       }
-      root.dataset.theme = theme;
     }
     try { localStorage.setItem("theme", theme); } catch (error) { /* private mode: keep it for this page only */ }
     sync();
     document.dispatchEvent(new CustomEvent("site-theme", { detail: { theme, source } }));
   }
 
-  root.dataset.theme = current();
+  root.dataset.theme = state;
   sync();
-  buttons.forEach(button => button.addEventListener("click", () => set(current() === "dark" ? "light" : "dark", "switch")));
+  buttons.forEach(button => button.addEventListener("click", () => set(state === "dark" ? "light" : "dark", "switch", button)));
   return { set, current };
 })();
 
@@ -282,7 +298,7 @@ const siteTheme = (() => {
       control.setAttribute("aria-pressed", String(active));
       control.classList.toggle(control.dataset.activeClass, active);
       swapText(state, active ? state.dataset.active : state.dataset.inactive, animate);
-      if (control === lights && !fromTheme) siteTheme.set(active ? "light" : "dark", "panel");
+      if (control === lights && !fromTheme) siteTheme.set(active ? "light" : "dark", "panel", control);
     }
 
     controls.forEach(control => {

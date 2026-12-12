@@ -8,6 +8,6 @@
     <div class="journal-meta">{% if include.post.last_modified_at %}<span>{{ site.data.i18n[include.post.lang].post.updated }} <time datetime="{{ include.post.last_modified_at | date: '%Y-%m-%d' }}">{{ include.post.last_modified_at | date: "%d.%m.%Y" }}</time></span>{% else %}<time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%d.%m.%Y" }}</time>{% endif %}<span>·</span><span>{{ include.post.read_time | default: 6 }} {{ include.labels.min_read }}</span></div>
     <{{ heading }}>{{ include.post.title }}</{{ heading }}>
     {% if include.excerpt %}<p>{{ include.post.excerpt | strip_html | truncate: 150 }}</p>{% endif %}
-    <span class="card-link" aria-hidden="true">{{ include.labels.read }}<svg class="icon"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></span>
+    <span class="card-link" aria-hidden="true">{{ include.labels.read }}<svg class="icon"><use href="#icon-arrow-up-right"></use></svg></span>
   </a>
 </article>
