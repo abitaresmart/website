@@ -17,9 +17,6 @@ it:
     back: "Torna alle guide"
     contents: "In questa guida"
     category: "Guida"
-  code: "IT"
-  locale: "it_IT"
-  language_name: "Italiano"
   switch_label: "Switch to English"
   switch_short: "EN"
   nav:
@@ -184,9 +181,6 @@ en:
     back: "Back to the guides"
     contents: "On this page"
     category: "Guide"
-  code: "EN"
-  locale: "en_US"
-  language_name: "English"
   switch_label: "Passa all’italiano"
   switch_short: "IT"
   nav:

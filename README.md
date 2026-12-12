@@ -1,0 +1,51 @@
+# AbitareSmart website
+
+Bilingual Jekyll site for AbitareSmart, a smart-home design studio in Milan: https://abitaresmart.com
+
+The visual system (logo, palette, type scale, icons, motion) is documented in [`design.md`](design.md). This file covers how the site is built and run.
+
+## Deploy
+
+Push to `main`. The workflow in `.github/workflows/jekyll.yml`:
+
+1. builds the site with Jekyll (`JEKYLL_ENV=production`);
+2. runs `tools/check_ui.cjs` in Chrome at 360, 768 and 1280 px (no horizontal overflow, every page has a title, menu, FAQ, language switch, contact topic, demo widget and light/dark theme work);
+3. publishes `_site` to the `gh-pages` branch, which GitHub Pages serves.
+
+If a check fails, nothing is published. `gh-pages` is build output: never edit or delete it.
+
+To check the live site without deploying, run the workflow manually (`workflow_dispatch`), which runs `tools/check_production.py`.
+
+Local build: `bundle install && bundle exec jekyll serve`.
+
+## Structure
+
+| Path | What |
+| --- | --- |
+| `index.html`, `en/index.html` | Home pages (content in `_includes/home-experience.html`) |
+| `_pages/`, `en/` | Italian and English pages: about, contact, services, guides index, brand guide, legal |
+| `_pages/legacy/` | Redirects from the 2025 site's URLs (`/about.html`, `/blog/<post>.html`, …) to the current ones |
+| `_posts/`, `_posts/en/` | Guides (blog). Front matter: `image` = 1200×630 share JPEG, `cover` = WebP base path |
+| `_data/i18n.yml` | All interface copy, Italian and English |
+| `_data/journeys.yml` | The two service paths (existing home, renovation or new build) and the enquiry process |
+| `_data/brand_palette.yml` | The 11 brand colours, light and dark values: the CSS tokens and logo files come from here |
+| `_data/brand_guide.yml` | Copy for the brand guide (`/brand/`, not indexed) |
+| `_includes/icons.html` | Inline icon sprite (Lucide shapes) |
+| `_includes/brand-mark.html` | The keyhole mark drawn inline (header, footer, watermarks) |
+| `assets/css/abitaresmart.css` | The whole design system (Liquid-processed for the palette) |
+| `assets/js/site.js` | Menu, header, theme, demo widget, collapsibles, scroll reveal, contact helpers |
+| `_assets-src/` | Full-size PNG sources of the published images (not published) |
+| `tools/` | Image and logo generators, CI checks (not published) |
+
+## Languages
+
+Italian is the root (`/`), English lives under `/en/`. Every page sets `lang` and `translation_url`, which drive the language switch and `hreflang` links. Interface text comes from `_data/i18n.yml`; page and article text lives in each file.
+
+## Images and logo
+
+- New or replaced photos: put the PNG in `_assets-src/img/<path>.png`, run `python3 tools/optimize_images.py` (writes `assets/img/<path>.webp` and `-768.webp`).
+- Logo, favicons, app icons, avatar and share card: edit the geometry or `_data/brand_palette.yml`, then run `python3 tools/brand/generate_keyhole.py`. Never edit those exports by hand.
+
+## Contact form
+
+The contact and service pages currently use email (`info@abitaresmart.com`). To enable the built-in form, set `contact_form_endpoint` in `_config.yml` to an HTTPS endpoint that accepts a form-encoded POST with `email`, `location`, `message`, `language` (and `service`/`topic` when present), validates input, handles spam and returns a confirmation. Update the privacy pages for the chosen service before enabling it.
