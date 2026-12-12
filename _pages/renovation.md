@@ -4,14 +4,13 @@ lang: it
 service: renovation
 title: "Decidi come vivrai la casa prima di chiudere le pareti."
 description: "Definiamo con te e con chi segue i lavori le priorità per luci, clima, rete e comandi di ogni ambiente."
-cta: "Richiedi una prima chiamata gratuita"
 permalink: /soluzioni/ristrutturazione/
 translation_url: /en/services/renovation/
 privacy_url: /privacy/
 ---
 ## Quando coinvolgerci
 
-Il momento più utile è prima di confermare punti luce, comandi e predisposizioni. Se il cantiere è già avviato, indica cosa è stato deciso e la data della prossima scelta. Una planimetria, se disponibile, aiuta a discutere gli ambienti.
+Vale per una ristrutturazione come per una casa nuova: il momento più utile è prima di confermare punti luce, comandi e predisposizioni. Se il cantiere è già avviato, indica cosa è stato deciso e la data della prossima scelta. Una planimetria, se disponibile, aiuta a discutere gli ambienti.
 
 ## Cosa definiamo con te
 

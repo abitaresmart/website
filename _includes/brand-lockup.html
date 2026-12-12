@@ -1,4 +1,4 @@
 {% if include.url %}<a class="brand{% if include.inverse %} brand-inverse{% endif %}" href="{{ include.url }}">{% else %}<span class="brand{% if include.inverse %} brand-inverse{% endif %}">{% endif %}
-  <img src="/assets/img/brand/abitaresmart-logo-icon-96.png" width="48" height="48" alt="">
+  {% include brand-mark.html size="48" %}
   <span>Abitare<span>Smart</span></span>
 {% if include.url %}</a>{% else %}</span>{% endif %}

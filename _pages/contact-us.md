@@ -2,7 +2,7 @@
 layout: default
 lang: it
 title: "Parliamo della tua casa"
-description: "Richiedi una prima consulenza con AbitareSmart e raccontaci il tuo progetto di casa intelligente."
+description: "Chiedi informazioni ad AbitareSmart e raccontaci il tuo progetto di casa intelligente, senza impegno."
 privacy_url: /privacy/
 permalink: /contatti/
 translation_url: /en/contact/
@@ -10,16 +10,16 @@ translation_url: /en/contact/
 <section class="page-hero">
   <div class="container">
     <p class="eyebrow"><span></span>Contatti</p>
-    <h1>Richiedi una prima chiamata gratuita.</h1>
+    <h1>Chiedi informazioni, senza impegno.</h1>
     <p>Che tu abbia una planimetria, una casa già piena di dispositivi o soltanto un’idea, possiamo partire da lì.</p>
   </div>
 </section>
 <section class="page-content">
   <div class="container contact-grid">
     <article class="contact-card">
-      <p class="eyebrow eyebrow-light"><span></span>Prima consulenza</p>
+      <p class="eyebrow eyebrow-light"><span></span>Primo contatto</p>
       <h2>Raccontaci spazi, abitudini e priorità.</h2>
-      <p>Indica dove si trova la casa e cosa vorresti migliorare. Di solito rispondiamo entro due giorni lavorativi.</p>
+      <p>Indica dove si trova la casa e cosa vorresti migliorare. Ti rispondiamo per email, di solito entro due giorni lavorativi, e ci sentiamo al telefono solo se lo preferisci.</p>
       {% include enquiry-topic.html %}
       {% include contact-form.html %}
       {% include contact-email.html %}

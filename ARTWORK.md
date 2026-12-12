@@ -1,6 +1,8 @@
 # Artwork provenance
 
-The smart-home source artwork at `assets/img/brand/abitaresmart-smart-home-artwork.png` was generated from scratch with Codex's built-in image-generation tool. It did not use the Portale logo or either previous website icon as an image reference.
+> **Status (Keyhole 2.0):** both artworks described below are retired and no longer used on the site. The logo is now the Keyhole mark (see `design.md`, section 3). The smart-home artwork source is kept in `_assets-src/img/artwork/`; the navbar logo artwork and its exports were removed (they remain in git history). This file is kept as a record of how they were made.
+
+The smart-home source artwork at `_assets-src/img/artwork/abitaresmart-smart-home-artwork.png` was generated from scratch with Codex's built-in image-generation tool. It did not use the Portale logo or either previous website icon as an image reference.
 
 `tools/brand/prepare_smart_home_artwork.py` applies the rounded-square layout separately and creates the preserved 1024 px campaign master at `assets/img/brand/abitaresmart-premium-icon.png`. It does not modify the active navbar or favicon assets.
 

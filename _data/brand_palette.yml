@@ -1,10 +1,8 @@
+# The whole palette: 11 colours. Every CSS colour token (--color-<token>) and the logo files come from here.
 colors:
   - token: ink
     name: Botanical Ink
     hex: "#0B211F"
-  - token: ink-soft
-    name: Botanical Ink Soft
-    hex: "#17302D"
   - token: canvas
     name: Warm Canvas
     hex: "#F7F4EC"
@@ -14,39 +12,24 @@ colors:
   - token: white
     name: Warm White
     hex: "#FFFDF8"
+  - token: text-muted
+    name: Muted Slate
+    hex: "#5D6A65"
+  - token: text-inverse-muted
+    name: Light Slate
+    hex: "#A9B6AD"
   - token: primary
     name: Electric Lime
     hex: "#DDF86A"
-  - token: primary-hover
-    name: Electric Lime Hover
-    hex: "#EBFF98"
-  - token: primary-pale
+  - token: mint
     name: Pale Mint
     hex: "#D8F7E8"
-  - token: secondary
-    name: Sky Blue
-    hex: "#76C7F2"
-  - token: secondary-soft
-    name: Soft Mint
-    hex: "#AEECCF"
   - token: accent
     name: Coral
     hex: "#FF735C"
   - token: accent-strong
     name: Deep Coral
     hex: "#B93A31"
-  - token: text-muted
-    name: Muted Slate
-    hex: "#5D6A65"
   - token: positive
-    name: Positive Green
-    hex: "#38A36D"
-  - token: positive-strong
     name: Deep Green
     hex: "#286F4D"
-  - token: energy-pale
-    name: Pale Lime
-    hex: "#F1F7DA"
-  - token: text-inverse-muted
-    name: Light Slate
-    hex: "#A9B6AD"

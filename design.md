@@ -1,10 +1,10 @@
 # AbitareSmart Design Guidelines
 
-Version: Signal 1.2
+Version: Keyhole 2.0
 
 Applies to: `redesign-original-brand`
 
-Primary implementation: `assets/css/abitaresmart-signal.css`
+Primary implementation: `assets/css/abitaresmart.css` (tokens from `_data/brand_palette.yml`)
 
 ## 1. Brand direction
 
@@ -20,63 +20,33 @@ The system follows five principles:
 
 ## 2. Color system
 
-The Signal palette restores the original neon character of the redesign: botanical ink and warm paper provide a grounded base, while electric lime, mint, coral, and sky communicate intelligent energy. Saturated colors are accents, not page backgrounds.
+Eleven colours, all defined once in `_data/brand_palette.yml`; the CSS tokens (`--color-<token>`), the brand guide swatches, the web manifest and the logo files are generated from it. Warm neutrals and Ink carry the pages; Lime is the action colour; Coral is the light of the keyhole mark. Saturated colours are accents, never page backgrounds.
 
-### Core palette
+### Palette
 
-| Family | Token | Hex | Role |
+| Token | Name | Hex | Role |
 | --- | --- | --- | --- |
-| Botanical | Ink | `#0B211F` | Primary text, dark sections, footer, dark buttons |
-| Botanical | Ink soft | `#17302D` | Secondary dark text and elevated dark surfaces |
-| Warm neutral | Canvas | `#F7F4EC` | Page background and editorial negative space |
-| Warm neutral | Surface | `#EFEADF` | Alternate sections, panels, inactive surfaces |
-| Warm neutral | White | `#FFFDF8` | Cards, overlays, and inverse copy |
-| Electric | Primary | `#DDF86A` | Primary actions, energy cards, active diagrams |
-| Electric | Primary hover | `#EBFF98` | Hover and pressed states |
-| Mint | Primary pale | `#D8F7E8` | Informational and connected surfaces |
-| Mint | Secondary soft | `#AEECCF` | Supporting feature surfaces and dark-button hover |
-| Sky | Secondary | `#76C7F2` | Restrained supporting graphic details |
-| Coral | Accent | `#FF735C` | Large highlights, nodes, and graphic emphasis |
-| Coral | Accent strong | `#B93A31` | Accessible small accent text and focus rings |
-| Slate | Muted text | `#66736F` | Secondary copy and metadata |
-| Positive | Status | `#38A36D` | Connected state only, never decorative |
-| Positive | Status strong | `#2E7D59` | Connected labels and check icons |
+| `ink` | Botanical Ink | `#0B211F` | Text, dark sections, footer, dark buttons, the logo |
+| `canvas` | Warm Canvas | `#F7F4EC` | Page background |
+| `surface` | Warm Surface | `#EFEADF` | Alternate sections and panels |
+| `white` | Warm White | `#FFFDF8` | Cards, inverse text, the inverse logo |
+| `text-muted` | Muted Slate | `#5D6A65` | Secondary copy and metadata on light surfaces |
+| `text-inverse-muted` | Light Slate | `#A9B6AD` | Secondary copy on Ink |
+| `primary` | Electric Lime | `#DDF86A` | The primary action only (buttons, links on Ink), the keyhole in app icons |
+| `mint` | Pale Mint | `#D8F7E8` | Soft feature surfaces and dark-button hover |
+| `accent` | Coral | `#FF735C` | The light in the logo; coral details on Ink |
+| `accent-strong` | Deep Coral | `#B93A31` | Coral text on light surfaces ("Smart", small accents), focus rings |
+| `positive` | Deep Green | `#286F4D` | Check icons and positive states, always with text or an icon |
 
-### Semantic CSS tokens
-
-```css
-:root {
-  --color-ink: #0b211f;
-  --color-ink-soft: #17302d;
-  --color-canvas: #f7f4ec;
-  --color-surface: #efeadf;
-  --color-white: #fffdf8;
-  --color-primary: #ddf86a;
-  --color-primary-hover: #ebff98;
-  --color-primary-soft: #ddf86a;
-  --color-primary-pale: #d8f7e8;
-  --color-secondary: #76c7f2;
-  --color-secondary-soft: #aeeccf;
-  --color-accent: #ff735c;
-  --color-accent-strong: #b93a31;
-  --color-text-muted: #66736f;
-  --color-positive: #38a36d;
-  --color-positive-strong: #2e7d59;
-  --color-line: rgba(11, 33, 31, 0.14);
-  --color-line-inverse: rgba(255, 255, 255, 0.16);
-}
-```
+Derived values are written in CSS, not added to the palette: lines (`rgba(11, 33, 31, 0.14)`), the lime hover (`color-mix` of Lime and White) and translucent overlays on Ink.
 
 ### Color usage rules
 
-- Use **Canvas + Ink** as the default page pairing.
-- Use **Ink + White/Canvas** for dark editorial sections.
-- Use **Primary + Ink** for the main call to action.
-- Use bright **Accent** for large display text and graphic nodes; use **Accent strong** for small text, links, and focus rings.
-- Use **Primary**, **Primary pale**, and **Secondary soft** for feature cards and diagrams.
-- Use no more than one saturated color as the focal point in a component.
-- Coral and status green must never become general-purpose body-text colors.
-- Do not use Primary, Primary pale, Secondary, or Secondary soft for body text.
+- Use **Canvas + Ink** as the default pairing and **Ink + White/Canvas** for dark sections.
+- Use **Lime + Ink** for the main call to action, and nowhere else on light surfaces.
+- The logo's light is always **Coral** (it sits on the Ink keyhole); coral text is **Deep Coral** on light surfaces and **Coral** on Ink.
+- Use no more than one saturated colour as the focal point of a component.
+- Coral, Lime and Green never become body-text colours.
 
 ### Verified contrast pairs
 
@@ -86,76 +56,46 @@ The Signal palette restores the original neon character of the redesign: botanic
 | `#0B211F` | `#DDF86A` | 14.15:1 | Primary buttons |
 | `#0B211F` | `#AEECCF` | 12.54:1 | Soft feature surfaces |
 | `#B93A31` | `#F7F4EC` | 5.15:1 | Small accent text and links |
-| `#66736F` | `#F7F4EC` | 4.50:1 | Muted body copy |
+| `#5D6A65` | `#F7F4EC` | 5.14:1 | Muted body copy |
 | `#FFFDF8` | `#0B211F` | 16.51:1 | Dark sections |
 
 ## 3. Logo
 
-The AbitareSmart **Portale mark** is a freestanding smart-home icon, not a badge or app tile. Four elements create the meaning:
+The AbitareSmart **Keyhole mark** is a house drawn in one continuous rounded stroke, with a keyhole for its front door and a coral light glowing inside it. Three elements carry the meaning:
 
-- the solid botanical-ink **architectural shell** — a softly rounded gabled silhouette — gives the mark confident, protective mass;
-- the warm-white **arched doorway** (the *portale*) opens the shell to the ground, welcoming you into the inhabited home;
-- the electric-lime **lunetta** — the fanlight window glowing at the top of the arch — communicates live intelligent energy without any Wi-Fi cliché;
-- the coral **hub** floats in the doorway: the intelligent heart of the home.
+- the **house outline** (Ink): short vertical walls and a softly rounded gable, open at the ground, so the mark reads as a home at every size and never as an arrow or a badge;
+- the **keyhole** (Ink): the front door and the promise of security, standing on the same baseline as the walls;
+- the **light** (Coral): a home that is lived in and switched on. It is the only accent and the part people remember.
 
-The composition is solid mass plus luminous portal: you look through the wall of a secure home into its warm, connected centre. The geometry is pure vector, so it stays crisp from a 16 px favicon to full-bleed print. The PNG exports add restrained material lighting — a satin vertical tone with a quiet top-light on the shell, a recessed rim shadow under the arch, an enamel hub with a small specular, and soft contact shadows — composited at 2048 px and supersampled down. The materials stay quiet; the geometry carries the mark. There is no square container in the primary mark.
+The geometry is pure vector on a 128-unit grid (stroke 11, round caps and joins), so it stays crisp from a 16 px favicon to print. There is no container in the primary mark; tiles exist only for app icons and favicons.
 
 ### Source assets
 
-All assets are generated from a single script; never edit the exports by hand.
+Every file is generated by `tools/brand/generate_keyhole.py` (Pillow only) from the geometry and `_data/brand_palette.yml`; never edit the exports by hand. The site draws the same geometry inline with `_includes/brand-mark.html` (header and footer lockup, method section, watermarks on dark cards). Its colours come from CSS: `currentColor` for the house and keyhole, `--mark-light` for the light, which is always Coral.
 
-- Vector master: `assets/img/brand/abitaresmart-mark.svg` — 512 viewBox, transparent
-- Primary website mark: `assets/img/abitaresmart-mark.png` — 1400 × 1400 transparent PNG
-- Web-optimized mark: `assets/img/abitaresmart-mark-web.png` — 512 × 512 transparent PNG
-- Circular presentation (vector): `assets/img/abitaresmart-mark-disc.svg` — SVG favicon
-- Circular presentation (raster): `assets/img/abitaresmart-mark-disc.png` — 512 × 512 PNG favicon fallback and footer mark
-- Social avatar: `assets/img/abitaresmart-mark-avatar.png` — 2048 × 2048 circular PNG
-- Generator: `tools/brand/generate_mark.py` (requires `cairosvg`)
-
-The transparent high-resolution mark is used in structured organization metadata; its optimized export is used in navigation. The circular presentation remains the footer treatment, and its 2048 px version remains available as a clean logo-first social avatar. Browser, touch, and PWA icon surfaces use the premium website presentation described below.
-
-### Primary brand icon
-
-The navbar pairs a restrained **Smart Threshold** mark with the live HTML wordmark **AbitareSmart**. A honed warm-white architectural frame surrounds an Ink doorway, with a calm electric lunetta, coral hub, and a single mint reveal. The medium-low complexity keeps the mark immediate at 16 px, while shallow relief, precise negative space, and controlled material lighting give the 48 px navbar and larger touch surfaces a mature premium finish.
-
-- Generated source: `assets/img/brand/abitaresmart-logo-artwork.png` — full-resolution RGB artwork
-- Rounded master: `assets/img/brand/abitaresmart-logo-icon.png` — 1024 × 1024 RGBA
-- Navbar export: `assets/img/brand/abitaresmart-logo-icon-96.png` — 96 × 96 RGBA
-- Browser favicon: `assets/img/favicons/favicon.ico` — 16, 32, and 48 px
-- High-resolution favicon: `assets/img/favicons/favicon-96x96.png`
-- Apple touch icon: `assets/img/favicons/apple-touch-icon.png` — 180 × 180
-- PWA icons: `assets/img/favicons/web-app-manifest-192x192.png` and `web-app-manifest-512x512.png`
-- Exporter: `tools/brand/prepare_brand_logo.py` (requires Pillow)
-
-The exporter creates transparent rounded corners for the navbar and browser assets, plus Canvas-backed Apple/PWA variants. The lettering remains HTML text rather than being embedded in the generated image.
-
-### Detailed smart-home artwork
-
-The detailed **smart-home illustration generated from scratch** remains available as a separate campaign-quality asset. A warm contemporary Italian home, connected energy paths, and a coral control hub communicate the product category directly without altering or imitating the canonical Portale logo.
-
-- Source artwork: `assets/img/brand/abitaresmart-smart-home-artwork.png` — full-bleed generated RGB artwork
-- Rounded master: `assets/img/brand/abitaresmart-premium-icon.png` — 1024 × 1024 RGBA
-- Exporter: `tools/brand/prepare_smart_home_artwork.py` (requires Pillow)
-
-The source artwork uses the complete site palette: Ink and Ink soft for structure, Canvas/Surface/White for architecture and atmosphere, Electric and Mint for connected energy, Sky for restrained system details, and Coral for the central hub. Its exporter applies a rounded-square crop and subtle Ink shadow without touching any active logo or favicon files.
+- Master mark: `assets/img/brand/abitaresmart-keyhole.svg`: 128 viewBox, transparent, Ink + Coral
+- Inverse mark: `assets/img/brand/abitaresmart-keyhole-inverse.svg`: White + Coral for Ink surfaces (tight crop)
+- App-icon tile: `assets/img/brand/abitaresmart-keyhole-icon.svg`: Ink tile, White house, Lime keyhole, Coral light
+- Organisation logo and download: `assets/img/brand/abitaresmart-keyhole-512.png`: master on Canvas
+- Social avatar: `assets/img/brand/abitaresmart-keyhole-avatar.png`: 2048 px full-bleed tile
+- Share card: `assets/img/brand/social-card.png`: 1200 × 630; the generator redraws its right-hand panel with the mark
+- Favicons: `assets/img/favicons/favicon.svg` and `favicon.ico` (16/32/48) use the small tile; `favicon-96x96.png` uses the full tile
+- Apple touch icon (180) and PWA icons (192, 512): full-bleed Ink squares; the platforms round the corners, and the mark sits inside the maskable safe zone
 
 ### Logo rules
 
-- Minimum digital size: **16 × 16 px** (favicon); prefer **42 px or larger** in layouts.
-- Recommended navigation size: **42–48 px**.
-- Keep external clear space equal to at least **12.5% of the primary mark width** on every side.
-- Scale proportionally; never stretch, skew, rotate, crop, outline, recolor, or retrace the geometry.
-- Do not add external shadows, glows, gradients, badges, borders, or square containers.
-- Use the transparent primary mark on Canvas, Surface, White, or quiet light imagery.
-- Use the circular presentation on Ink or other dark surfaces; do not place the ink portal directly on Ink.
-- For social profiles, upload the 2048 px circular asset directly. The meaningful geometry is centred inside the circular crop-safe area.
-- Keep the wordmark separate and editable as HTML text. Do not bake “AbitareSmart” into the image.
+- Minimum digital size: **16 × 16 px** (favicon); prefer **42 px or larger** in layouts. Navigation: **42–48 px** (38 px on small screens).
+- Keep clear space of at least **12.5% of the mark width** on every side.
+- Use the Ink mark on Canvas, Surface, White or quiet light imagery, and the inverse (White) mark on Ink.
+- At 32 px and below use the small tile: the light dot is dropped and the keyhole turns Lime so it still reads in a browser tab.
+- Scale proportionally; never stretch, rotate, outline, add shadows, glows or gradients, or recolour beyond the variants above.
+- Keep the wordmark separate and editable as HTML text, "Abitare" plus "Smart" in the accent colour. Do not bake it into the image.
 
-### Construction and color
+### Construction and colour
 
-The logo is anchored to four palette colors: Ink `#0B211F` for the solid architectural shell, White `#FFFDF8` for the arched doorway, Primary `#DDF86A` for the lunetta fanlight, and Accent `#FF735C` for the hub. The shell is a filled gabled pentagon with rounded corners; the doorway is a half-circle arch cut to the base of the silhouette; the lunetta is a filled half-disc concentric with the arch; the hub is a circle floating in the doorway. The material lighting in the exports uses only shaded derivatives of these colors and may not introduce a new decorative hue; no further colors, strokes, or effects may be added to the mark.
+The mark uses four palette colours: Ink `#0B211F` for the house and keyhole, Coral `#FF735C` for the light, White `#FFFDF8` for the inverse mark and the house in tiles, and Electric Lime `#DDF86A` for the keyhole in tiles. No other colours, strokes or effects may be added.
 
-The primary mark has a transparent background. The circular presentation adds a Canvas-to-Surface tonal field so the mark survives dark browser chrome, platform downsampling, and Ink surfaces. This field must never be baked into the transparent website mark.
+Earlier marks (the Portale threshold icon and the generated "Smart Threshold" artwork in `assets/img/brand/abitaresmart-logo-*.png`) are retired and no longer referenced by the site.
 
 ## 4. Typography
 
@@ -169,11 +109,17 @@ The primary mark has a transparent background. The circular presentation adds a 
 
 | Style | Implementation | Guidance |
 | --- | --- | --- |
-| Hero H1 | `clamp(4rem, 7.2vw, 7.25rem)` | One clear idea, short line lengths |
-| Section H2 | `clamp(2.75rem, 5vw, 5.2rem)` | Editorial section statement |
-| H3 | `1.65rem` | Card or subsection title |
-| Body | `1rem / 1.65` | Default long-form reading |
-| Label | `0.62–0.72rem`, DM Mono | Uppercase, tracked, concise |
+| Display (`--fs-display`) | `clamp(2.6rem, 5.4vw, 5.25rem)` | Home hero only |
+| H1 (`--fs-1`) | `clamp(2.3rem, 4.4vw, 4rem)` | Page, service, post and guide titles |
+| H2 (`--fs-2`) | `clamp(1.9rem, 3.4vw, 3.25rem)` | Section statements |
+| H3 (`--fs-3`) | `clamp(1.4rem, 2.2vw, 2.1rem)` | Large cards, steps, prose H2 |
+| H4 (`--fs-4`) | `clamp(1.2rem, 1.5vw, 1.45rem)` | Small cards, prose H3 |
+| Lead (`--fs-lead`) | `clamp(1.05rem, 1.35vw, 1.24rem)` | Intro paragraphs |
+| Body | `1rem / 1.65` | Default reading |
+| Small (`--fs-small`) | `0.875rem` | Footer links, captions |
+| Label (`--fs-label`) | `0.75rem` (12 px), DM Mono | The minimum size anywhere. Uppercase, tracked, concise |
+
+Use only these steps; do not add one-off `font-size` values for headings.
 
 Headings use tight tracking (`-0.045em`) and compact line-height (`1.04`). Body copy should remain relaxed and readable.
 
@@ -217,8 +163,8 @@ Depth should remain quiet:
 
 ### Buttons
 
-- **Primary:** Electric-lime Primary background, Ink text, pale-lime hover background.
-- **Dark:** Ink background, Canvas text; may invert to Secondary soft on hover.
+- **Primary:** Lime background, Ink text, lighter lime on hover. One label everywhere: "Chiedi informazioni" / "Get in touch".
+- **Dark:** Ink background, Canvas text; Mint on hover.
 - Minimum height: **44 px**; preferred primary height: **54 px**.
 - Buttons use pill geometry and a subtle `translateY(-2px)` hover response.
 - Every icon-only control must have an accessible name.
@@ -226,10 +172,8 @@ Depth should remain quiet:
 ### Cards
 
 - Default cards use White on Canvas with a low-contrast Ink border.
-- Informational cards use Primary pale.
-- Secondary feature cards use Primary soft or Secondary soft.
-- Dark technical cards use Ink with White copy and electric-lime details.
-- Avoid mixing Primary soft and Secondary soft inside the same small card.
+- Soft feature cards use Mint or Lime, never both in the same card.
+- Dark cards use Ink with White copy; their decoration is a large, faint keyhole mark (`.mark-watermark`) whose light stays Coral.
 
 ### Navigation
 
@@ -240,8 +184,7 @@ Depth should remain quiet:
 
 ### Status and focus
 
-- Connected states use Positive, Positive strong, and Primary pale.
-- Energy/active diagrams use Primary; supporting feature states use Secondary soft.
+- Positive states use Deep Green with a check icon or text.
 - Focus rings use a 3 px Accent strong outline with a 3 px offset.
 - Never communicate state through color alone; retain iconography or text.
 
@@ -250,7 +193,7 @@ Depth should remain quiet:
 - Favor calm, believable interiors with natural light and authentic materials.
 - UI mockups should use the same semantic palette as the website.
 - Avoid heavy neon filters over photography; saturated color belongs to the interface layer.
-- Keep technical diagrams sparse, using Ink, Primary soft, and Accent as the center node.
+- Decorative motifs use the keyhole mark, not rings, signal waves or network nodes.
 - Generated imagery must not include text, third-party logos, or imaginary product branding.
 
 ## 9. Motion

@@ -4,7 +4,6 @@ lang: it
 service: assessment
 title: "Facciamo il punto sulla tua casa smart."
 description: "Una valutazione dell’impianto esistente per decidere quali dispositivi tenere, cosa integrare e da dove iniziare."
-cta: "Richiedi una prima chiamata gratuita"
 permalink: /soluzioni/casa-esistente/
 translation_url: /en/services/existing-home/
 privacy_url: /privacy/

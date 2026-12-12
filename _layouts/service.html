@@ -2,6 +2,7 @@
 layout: default
 ---
 {% assign journeys = site.data.journeys[page.lang] %}
+{% assign t = site.data.i18n[page.lang] %}
 {% assign service = journeys.paths | where: "key", page.service | first %}
 <header class="page-hero service-hero">
   <div class="container service-intro">
@@ -9,7 +10,7 @@ layout: default
       <p class="eyebrow"><span></span>{{ service.title }}</p>
       <h1>{{ page.title }}</h1>
       <p>{{ page.description }}</p>
-      <a class="button button-primary" href="#enquiry">{{ page.cta }}</a>
+      <a class="button button-primary" href="#enquiry">{{ t.cta.button }}</a>
     </div>
     <img src="/assets/img/redesign/{{ service.image }}-768.webp" srcset="/assets/img/redesign/{{ service.image }}-768.webp 768w, /assets/img/redesign/{{ service.image }}.webp 1536w" sizes="(max-width: 760px) 94vw, 40vw" width="1536" height="1024" fetchpriority="high" alt="">
   </div>

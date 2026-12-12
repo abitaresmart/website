@@ -1,7 +1,0 @@
-{% assign heading = include.heading | default: "h3" %}
-<article class="service-card">
-  <span class="service-number">{{ include.service.number }}</span>
-  <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-{{ include.service.icon }}"></use></svg></div>
-  <{{ heading }}>{{ include.service.title }}</{{ heading }}>
-  <p>{{ include.service.body }}</p>
-</article>

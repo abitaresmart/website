@@ -3,14 +3,14 @@ layout: default
 ---
 {% assign lang = page.lang | default: "it" %}
 {% assign t = site.data.i18n[lang] %}
-{% if lang == "en" %}{% assign journal_url = "/en/journal/" %}{% assign back_label = "Back to the journal" %}{% else %}{% assign journal_url = "/blog/" %}{% assign back_label = "Torna al journal" %}{% endif %}
+{% if lang == "en" %}{% assign journal_url = "/en/journal/" %}{% else %}{% assign journal_url = "/blog/" %}{% endif %}
 {% assign journeys = site.data.journeys[lang] %}
 {% assign service_key = page.service | default: "assessment" %}
 {% assign related_service = journeys.paths | where: "key", service_key | first %}
 <article itemscope itemtype="https://schema.org/BlogPosting">
   <header class="post-hero">
     <div class="container post-head">
-      <span class="post-category">{{ page.category | default: "Smart living" }}</span>
+      <span class="post-category">{{ page.category | default: t.post.category }}</span>
       <h1 itemprop="headline">{{ page.title }}</h1>
       <p class="post-deck" itemprop="description">{{ page.excerpt }}</p>
       <div class="post-meta">
@@ -20,15 +20,15 @@ layout: default
       </div>
     </div>
     <div class="post-cover">
-      <img src="{{ page.image | replace: ".png", ".webp" }}" srcset="{{ page.image | replace: ".png", "-768.webp" }} 768w, {{ page.image | replace: ".png", ".webp" }} 1536w" sizes="(max-width: 680px) 94vw, 95vw" width="1536" height="1024" alt="" fetchpriority="high" itemprop="image">
+      <img src="{{ page.cover }}.webp" srcset="{{ page.cover }}-768.webp 768w, {{ page.cover }}.webp 1536w" sizes="(max-width: 680px) 94vw, 95vw" width="1536" height="1024" alt="" fetchpriority="high" itemprop="image">
     </div>
   </header>
   <div class="container post-body">
     <details class="article-contents" hidden>
-      <summary>{% if lang == "en" %}On this page{% else %}In questa guida{% endif %}</summary>
+      <summary>{{ t.post.contents }}</summary>
       <ol></ol>
     </details>
     <div class="prose" itemprop="articleBody">{{ content }}</div>
-    <div class="post-back"><a class="text-link" href="{{ journal_url }}">← {{ back_label }}</a><a class="text-link" href="{{ related_service.url }}">{{ related_service.link }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></a></div>
+    <div class="post-back"><a class="text-link" href="{{ journal_url }}">← {{ t.post.back }}</a><a class="text-link" href="{{ related_service.url }}">{{ related_service.link }}<svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#icon-arrow-up-right"></use></svg></a></div>
   </div>
 </article>

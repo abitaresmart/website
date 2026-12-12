@@ -2,7 +2,7 @@
 layout: default
 lang: en
 title: "Tell us about your home"
-description: "Request an initial consultation with AbitareSmart and tell us about your smart-home project."
+description: "Get in touch with AbitareSmart and tell us about your smart-home project, with no obligation."
 privacy_url: /en/privacy/
 permalink: /en/contact/
 translation_url: /contatti/
@@ -10,16 +10,16 @@ translation_url: /contatti/
 <section class="page-hero">
   <div class="container">
     <p class="eyebrow"><span></span>Contact</p>
-    <h1>Request a free introductory call.</h1>
+    <h1>Get in touch, with no obligation.</h1>
     <p>Whether you have architectural drawings, a home already full of devices, or just an idea, we can begin there.</p>
   </div>
 </section>
 <section class="page-content">
   <div class="container contact-grid">
     <article class="contact-card">
-      <p class="eyebrow eyebrow-light"><span></span>First consultation</p>
+      <p class="eyebrow eyebrow-light"><span></span>First contact</p>
       <h2>Tell us about your space, routines, and priorities.</h2>
-      <p>Tell us where your home is and what you’d like to improve. We usually reply within two business days.</p>
+      <p>Tell us where your home is and what you’d like to improve. We reply by email, usually within two business days, and only call if you prefer.</p>
       {% include enquiry-topic.html %}
       {% include contact-form.html %}
       {% include contact-email.html %}
