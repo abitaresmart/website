@@ -76,6 +76,7 @@
   --control-size: 44px;
   --container: 1240px;
   --header-h: 94px;
+  --nav-pad: 16px;
   --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "DM Mono", monospace;
   /* Type scale: use these steps only. */
@@ -87,6 +88,12 @@
   --fs-lead: clamp(1.05rem, 1.35vw, 1.24rem);
   --fs-small: 0.875rem;
   --fs-label: 0.75rem;
+}
+
+@media (min-width: 1340px) {
+  :root {
+    --nav-pad: 26px;
+  }
 }
 
 /* Dark theme: site.js sets data-theme on <html> (sun/moon switch, or the Luci tile in the hero demo). */
@@ -407,7 +414,9 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  padding-inline: clamp(16px, 2.5vw, 26px);
+  /* The bar grows outward by its own padding, so the logo lines up with the page content and the footer logo. */
+  width: calc(min(100% - 48px, var(--container)) + 2 * var(--nav-pad));
+  padding-inline: var(--nav-pad);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: rgba(255, 253, 248, 0);
