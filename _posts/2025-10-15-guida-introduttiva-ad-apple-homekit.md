@@ -6,7 +6,7 @@ excerpt: "Una guida completa per iniziare a utilizzare Apple HomeKit e l’app A
 image: /assets/img/social/homekit.jpg
 cover: /assets/img/blog/1-homekit
 category: "Ecosistemi"
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-12
 author: AbitareSmart
 contact_label: "Valuta la compatibilità dei tuoi dispositivi"
 read_time: 9
@@ -27,9 +27,9 @@ L’app Casa offre funzioni avanzate di automazione che consentono ai dispositiv
 
 ### Accesso remoto ad Apple Casa
 
-Per le versioni attuali di Apple Home, consulta i [requisiti ufficiali degli hub domestici](https://support.apple.com/it-it/102287).
+Dal 10 febbraio 2026 Apple supporta solo la nuova architettura di Apple Casa: se la tua casa usa ancora quella precedente, [aggiornala](https://support.apple.com/it-it/102287). Con la nuova architettura serve un **hub domestico**, cioè una [Apple TV](https://www.apple.com/it/apple-tv/) o un [HomePod](https://www.apple.com/it/homepod/) sempre acceso: è necessario per controllare la casa da fuori, condividerla con altre persone, ricevere le notifiche e far funzionare le automazioni. L’iPad non è più supportato come hub.
 
-L’accesso remoto tramite un Home Hub ([Apple TV](https://www.apple.com/it/apple-tv/), [HomePod](https://www.apple.com/it/homepod/)) consente di monitorare e controllare la casa da qualsiasi luogo. Inoltre, grazie all’integrazione con Siri, puoi gestire la tua casa intelligente a mani libere con i comandi vocali.
+Con l’hub puoi monitorare e controllare la casa da qualsiasi luogo e, grazie a Siri, gestirla a mani libere con i comandi vocali. Per gli accessori Thread serve anche un hub che faccia da router di confine Thread, come HomePod mini, HomePod (2ª generazione) o le Apple TV 4K con Thread: controlla il modello.
 
 Il processo è suddiviso in quattro fasi principali:
 
@@ -97,7 +97,7 @@ Esempi di automazioni:
 - Basate sulla posizione – Si attivano quando una persona arriva o lascia casa.  
 - Basate sui sensori – Rispondono a input come temperatura o movimento (es. accendere una luce per 5 minuti se viene rilevato movimento di notte).
 
-Configura una Apple TV compatibile o un HomePod come hub domestico per far funzionare le automazioni anche quando sei fuori casa.
+Le automazioni vengono eseguite dall’hub domestico (Apple TV o HomePod): senza hub non funzionano.
 
 ### Conclusione
 
@@ -121,14 +121,13 @@ Per chi desidera funzioni di registrazione dati, è possibile affiancare Home As
 [Apple Home](https://www.apple.com/it/home-app/) e [Apple HomeKit](https://developer.apple.com/homekit/) sono collegati ma non identici. Apple Home è l’applicazione che consente di gestire i dispositivi smart su iPhone, iPad, Mac e Apple Watch, mentre Apple HomeKit è il framework tecnologico che rende tutto ciò possibile, garantendo sicurezza, privacy e integrazione con Siri e iCloud.  
 Scopri di più su [privacy e sicurezza in Apple Home](https://support.apple.com/it-it/guide/security/sec3a881ccb1/web).
 
-Affidati a noi per creare e configurare la tua casa intelligente su misura: contattaci oggi stesso e scopri come trasformare la tua abitazione in un ambiente davvero smart!
-
 ---
 
-## 📚 Appendice – Fonti e link utili
+## Fonti e link utili
 
-### 🔗 Risorse ufficiali Apple
+### Risorse ufficiali Apple
 - [Guida ufficiale Apple Home e HomeKit](https://support.apple.com/it-it/guide/home/welcome/)  
+- [Aggiornare Apple Casa alla nuova architettura](https://support.apple.com/it-it/102287)
 - [Apple Home App](https://www.apple.com/it/home-app/)  
 - [Apple HomeKit – Pagina sviluppatori](https://developer.apple.com/homekit/)  
 - [Apple TV](https://www.apple.com/it/apple-tv/)  
@@ -136,11 +135,11 @@ Affidati a noi per creare e configurare la tua casa intelligente su misura: cont
 - [Privacy e sicurezza in Apple Home](https://support.apple.com/it-it/guide/security/sec3a881ccb1/web)  
 - [Accessori compatibili con Apple HomeKit](https://www.apple.com/it/shop/accessories/all/homekit)
 
-### 🌐 Standard di connettività
+### Standard di connettività
 - [Matter – buildwithmatter.com](https://buildwithmatter.com/)  
 - [Thread – Connectivity Standards Alliance](https://openthread.io)
 
-### 🏷️ Prodotti consigliati
+### Prodotti consigliati
 - [TP Link Tapo P110M Plug](https://www.tp-link.com/it/home-networking/smart-plug/tapo-p110m/)  
 - [Tapo Matter Power Strip](https://uk.store.tapo.com/products/tapo-wi-fi-power-strip-energy-monitoring-matter)  
 - [Philips Hue Starter Kit](https://www.philips-hue.com/it-it/products/smart-light-starter-kits)  

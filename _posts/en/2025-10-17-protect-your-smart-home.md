@@ -6,7 +6,7 @@ excerpt: "A practical, layered approach to securing connected devices, household
 image: /assets/img/social/security.jpg
 cover: /assets/img/blog/3-security
 category: "Security"
-last_modified_at: 2026-07-13
+last_modified_at: 2026-12-12
 author: AbitareSmart
 contact_label: "Talk through your home security needs"
 read_time: 9
@@ -41,6 +41,16 @@ Firmware updates fix vulnerabilities as well as reliability issues. Enable autom
 Before purchasing, look at the manufacturer’s update policy and product history. A cheap connected device can become expensive if support ends quickly or the vendor’s cloud service disappears.
 
 Retire devices that no longer receive security support, especially those with cameras, microphones, direct internet exposure, or control over physical access.
+
+## New EU rules for connected products
+
+Buying in Europe now comes with a few more safeguards:
+
+- **Since 1 August 2025**, connected radio equipment (Wi-Fi, Bluetooth and similar) sold in the EU must meet cybersecurity requirements under the [Radio Equipment Directive](https://eur-lex.europa.eu/eli/reg_del/2022/30/2023-10-27), covering protection of the network, personal data and access credentials.
+- **Since 11 September 2026**, the [Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) requires manufacturers to report actively exploited vulnerabilities and severe incidents, including for products already on the market.
+- **From 11 December 2027**, the Act’s full obligations apply, including security updates throughout the declared support period.
+
+These rules do not replace good practice, but they help when choosing: prefer manufacturers that state clearly how long a product will receive updates.
 
 ## Prefer local operation where it makes sense
 
