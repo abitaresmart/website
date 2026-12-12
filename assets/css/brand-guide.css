@@ -160,7 +160,7 @@
 .brand-palette code {
   display: block;
   padding-inline: 9px;
-  font-size: 0.76rem;
+  font-size: var(--fs-small);
 }
 
 .brand-palette code {
