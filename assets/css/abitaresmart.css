@@ -2658,11 +2658,15 @@ main > section[id],
 
 .enquiry-topic:not([hidden]) {
   display: grid;
+  /* minmax(0, 1fr): a long option (a project title) must not widen the column past the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   margin-block: 1.25rem;
 }
 
 .enquiry-topic select {
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
   min-height: var(--control-size);
   padding: 0.6rem;
