@@ -111,6 +111,8 @@ Earlier marks (the Portale threshold icon and the generated "Smart Threshold" ar
 
 ### Type hierarchy
 
+The root size is `106.25%`: 17 px at the browser default, and it still follows each visitor's own font-size setting (WCAG 1.4.4). All sizes are in `rem`, so they scale with it; pixel values below are at the default.
+
 | Style | Implementation | Guidance |
 | --- | --- | --- |
 | Display (`--fs-display`) | `clamp(2.6rem, 5.4vw, 5.25rem)` | Home hero only |
@@ -119,9 +121,13 @@ Earlier marks (the Portale threshold icon and the generated "Smart Threshold" ar
 | H3 (`--fs-3`) | `clamp(1.4rem, 2.2vw, 2.1rem)` | Large cards, steps, prose H2 |
 | H4 (`--fs-4`) | `clamp(1.2rem, 1.5vw, 1.45rem)` | Small cards, prose H3 |
 | Lead (`--fs-lead`) | `clamp(1.05rem, 1.35vw, 1.24rem)` | Intro paragraphs |
-| Body | `1rem / 1.65` | Default reading |
-| Small (`--fs-small`) | `0.875rem` | Footer links, captions |
-| Label (`--fs-label`) | `0.75rem` (12 px), DM Mono | The minimum size anywhere. Uppercase, tracked, concise |
+| Body | `1rem / 1.65` (17 px) | Default reading, method steps |
+| UI text | `0.94rem` (16 px) | Navbar links, buttons, text links, card text, footer claim |
+| Header button | `0.88rem` (15 px) | The compact "Chiedi informazioni" in the navbar |
+| Small (`--fs-small`) | `0.875rem` (15 px) | Footer links, social links, captions |
+| Label (`--fs-label`) | `0.75rem` (12.75 px), DM Mono | The minimum size anywhere. Uppercase, tracked, concise |
+
+Long text (articles, service pages) is capped at `--measure: 68ch`, about 68 characters per line (WCAG 1.4.8 recommends 80 or fewer). Every text colour pair passes WCAG AA (4.5:1) in both themes; the lowest is muted text on Warm Surface, 4.71:1.
 
 Use only these steps; do not add one-off `font-size` values for headings.
 
