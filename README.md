@@ -33,7 +33,7 @@ Local build: `bundle install && bundle exec jekyll serve`.
 | `_data/journeys.yml` | The three service paths (first steps, existing devices, renovation or new build) and the enquiry process |
 | `_data/brand_palette.yml` | The 11 brand colours, light and dark values: the CSS tokens and logo files come from here |
 | `_data/brand_guide.yml` | Copy for the brand guide (`/brand/`, not indexed) |
-| `_includes/icons.html` | Inline icon sprite (Lucide shapes) |
+| `_includes/icons.html` | Inline icon sprite with Lucide icons and a custom X social icon |
 | `_includes/brand-mark.html` | The keyhole mark drawn inline (header, footer, watermarks) |
 | `assets/css/abitaresmart.css` | The whole design system (Liquid-processed for the palette) |
 | `assets/js/site.js` | Menu, header, theme, demo widget, collapsibles, scroll reveal, contact helpers |

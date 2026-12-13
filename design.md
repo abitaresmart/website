@@ -191,6 +191,7 @@ Depth should remain quiet:
 - The active experience relies on spacing and contrast rather than a heavy container.
 - Language switching must remain visible and keyboard accessible.
 - Mobile navigation must lock page scroll only while open.
+- Keep the header visible while following an anchor, including when the link opens another page. Resume automatic hiding on manual downward scrolling.
 
 ### Status and focus
 
@@ -207,7 +208,7 @@ Depth should remain quiet:
 
 ## 8. Imagery and illustration
 
-- **Icons** are Lucide shapes (lucide.dev, ISC licence) in one inline sprite, `_includes/icons.html`, included once per page; use `<svg class="icon"><use href="#icon-NAME"></use></svg>`. One weight everywhere: stroke 1.75, round caps and joins (set in CSS, matching the rounded keyhole stroke). Use icons instead of text arrows (→ ↓ ←).
+- **Icons** use Lucide shapes (lucide.dev, ISC licence). The footer’s X social icon is a custom drawing on the same 24 × 24 grid. Both use a 1.75 stroke, round caps and joins, and the current text colour. Reference the shared sprite in `_includes/icons.html` with `<svg class="icon" aria-hidden="true"><use href="#icon-NAME"></use></svg>`. Use icons instead of text arrows (→ ↓ ←).
 
 - Favor calm, believable interiors with natural light and authentic materials.
 - UI mockups should use the same semantic palette as the website.
@@ -227,7 +228,7 @@ Depth should remain quiet:
 - **Hero demo widget** (`_includes/home-panel.html`) updates the room photo, tile values and theme together. Use the same filter sequence for every lighting preset so brightness and colour interpolate over 480 ms. Only the header switch saves the theme.
 - **Scroll reveal** applies once to cards and headings entering from below the initial viewport. The 420 ms rise is 12 px. Keep focused content visible.
 - **Collapsibles** (FAQ, contact process, article contents) animate height and opacity together for 300 ms. One FAQ item stays open at a time.
-- **Theme change** uses a 700 ms circular reveal on larger screens with hover support. Switch directly on mobile and with reduced motion. Ink sections keep their original palette throughout.
+- **Theme change** reveals the new theme in a circle from the control, over 540 ms on mobile and 700 ms on desktop. The incoming sun or moon rotates into place over 420 ms. Keep ink sections dark throughout and switch instantly with reduced motion.
 - **Menu button** folds the three Lucide lines into an X over 320 ms.
 - **Contact topics** use the native select with a Lucide chevron. On browsers with customisable pickers, use warm white, the small radius, and a mint selection with a check mark.
 - **Arrow nudge**: on hover, arrow icons in buttons and links move 3–4 px in their own direction.

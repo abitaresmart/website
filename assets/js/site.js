@@ -40,16 +40,20 @@ if (hero && "IntersectionObserver" in window) {
 const scrollTopButton = document.querySelector("[data-scroll-top]");
 const HIDE_AFTER = 260;
 let lastY = window.scrollY;
-let anchorScrolling = false;
+// Cross-page links start scrolling on the destination, which never saw the click.
+let anchorScrolling = Boolean(location.hash);
 let settleTimer;
 
 const suppressAutoHide = () => {
   anchorScrolling = true;
   header?.classList.remove("is-hidden");
   clearTimeout(settleTimer);
-  settleTimer = setTimeout(() => {
-    anchorScrolling = false;
-  }, 160);
+  // The browser may wait for images or fonts before landing on the fragment.
+  if (document.readyState === "complete") {
+    settleTimer = setTimeout(() => {
+      anchorScrolling = false;
+    }, 160);
+  }
 };
 
 const updateHeader = () => {
@@ -81,6 +85,12 @@ if ("ResizeObserver" in window) {
 document.addEventListener("click", (event) => {
   if (event.target.closest('a[href*="#"], [data-scroll-top]')) suppressAutoHide();
 });
+
+// Include history navigation, restored pages and direct changes to the URL.
+window.addEventListener("pageshow", () => {
+  if (location.hash || anchorScrolling) suppressAutoHide();
+});
+window.addEventListener("hashchange", suppressAutoHide);
 
 ["wheel", "touchmove"].forEach((type) =>
   window.addEventListener(
@@ -290,8 +300,7 @@ if (draftForm) {
 const siteTheme = (() => {
   const root = document.documentElement;
   const buttons = document.querySelectorAll("[data-theme-toggle]");
-  // Full-page snapshots can flash as mobile browsers resize their visible viewport.
-  const revealTheme = matchMedia("(min-width: 901px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   let transition;
   let state = root.dataset.theme === "dark" ? "dark" : "light";
   const current = () => state;
@@ -305,10 +314,21 @@ const siteTheme = (() => {
     if (theme !== "dark" && theme !== "light") return;
     const changed = theme !== state;
     state = theme;
-    const apply = () => { root.dataset.theme = state; };
+    const apply = () => {
+      if (root.dataset.theme === state) return;
+      root.dataset.theme = state;
+      // Start only on a real change, after the old theme has been captured.
+      if (motion.matches) {
+        const icon = document.querySelector(state === "dark" ? ".theme-switch .icon-sun" : ".theme-switch .icon-moon");
+        icon?.animate?.(
+          [{ opacity: 0, transform: "rotate(-90deg) scale(0.6)" }, { opacity: 1, transform: "none" }],
+          { duration: 420, easing: "cubic-bezier(0.3, 1.4, 0.5, 1)" },
+        );
+      }
+    };
     transition?.skipTransition();
     if (changed) {
-      if (document.startViewTransition && revealTheme.matches) {
+      if (document.startViewTransition && motion.matches) {
         const { x, y } = centre(from);
         const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
         const next = document.startViewTransition(apply);
@@ -318,7 +338,7 @@ const siteTheme = (() => {
           if (transition !== next) return;
           root.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-            { duration: 700, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+            { duration: innerWidth <= 900 ? 540 : 700, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
           );
         }).catch(() => { if (transition === next) apply(); });
       } else {
