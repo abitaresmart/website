@@ -9,14 +9,14 @@ The visual system (logo, palette, type scale, icons, motion) is documented in [`
 Push to `main`. The workflow in `.github/workflows/jekyll.yml`:
 
 1. builds the site with Jekyll (`JEKYLL_ENV=production`);
-2. runs `tools/check_ui.cjs` in Chrome at 360, 768 and 1280 px (no horizontal overflow, every page has a title, menu, FAQ, language switch, contact topic, demo widget and light/dark theme work);
+2. checks the rendered pages in Chrome at 360, 768 and 1280 px for titles, headings, horizontal overflow, broken icons and JavaScript errors, then checks desktop anchor navigation and header behaviour;
 3. publishes `_site` to the `gh-pages` branch, which GitHub Pages serves.
 
 If a check fails, nothing is published. `gh-pages` is build output: never edit or delete it.
 
 GitHub Pages must stay set to **Settings → Pages → Deploy from a branch → `gh-pages` / root**. If it is switched to `main`, GitHub builds `main` itself on every push and publishes it even when the checks fail.
 
-To check the live site without deploying, run the workflow manually (`workflow_dispatch`), which runs `tools/check_production.py`.
+To check the live site without deploying, run the workflow manually (`workflow_dispatch`), which verifies the sitemap and published pages.
 
 Local build: `bundle install && bundle exec jekyll serve`.
 
@@ -38,7 +38,6 @@ Local build: `bundle install && bundle exec jekyll serve`.
 | `assets/css/abitaresmart.css` | The whole design system (Liquid-processed for the palette) |
 | `assets/js/site.js` | Menu, header, theme, demo widget, collapsibles, scroll reveal, contact helpers |
 | `_assets-src/` | Full-size PNG sources of the published images (not published) |
-| `tools/` | Image and logo generators, CI checks (not published) |
 
 ## Languages
 
@@ -46,8 +45,10 @@ Italian is the root (`/`), English lives under `/en/`. Every page sets `lang` an
 
 ## Images and logo
 
-- New or replaced photos: put the PNG in `_assets-src/img/<path>.png`, run `python3 tools/optimize_images.py` (writes `assets/img/<path>.webp` and `-768.webp`).
-- Logo, favicons, app icons, avatar and share card: edit the geometry or `_data/brand_palette.yml`, then run `python3 tools/brand/generate_keyhole.py`. Never edit those exports by hand.
+The local `tools/` directory is ignored by Git and excluded from the site. A fresh clone includes the exported assets and can build without those utilities.
+
+- Keep photo sources in `_assets-src/img/` and commit the full-size and 768 px WebP exports under `assets/img/`.
+- Regenerate the logo, favicon, app icons, avatar and share card together from the keyhole geometry and `_data/brand_palette.yml`. Keep the inline mark in sync with the exports.
 
 ## Contact form
 

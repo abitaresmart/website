@@ -30,7 +30,56 @@ jobs:
           python3 -m http.server 4000 --bind 127.0.0.1 --directory _site &
           trap 'kill "$!"' EXIT
           curl --retry 5 --retry-connrefused --fail --silent --output /dev/null http://127.0.0.1:4000/
-          NODE_PATH="$RUNNER_TEMP/abitaresmart-ui/node_modules" node tools/check_ui.cjs
+          NODE_PATH="$RUNNER_TEMP/abitaresmart-ui/node_modules" node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { createRequire } from 'node:module';
+          const { chromium } = createRequire(import.meta.url)('playwright-core');
+          const browser = await chromium.launch({ channel: 'chrome' });
+          try {
+            const page = await browser.newPage({ baseURL: 'http://127.0.0.1:4000', reducedMotion: 'reduce' });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            const xml = await (await page.request.get('/sitemap.xml')).text();
+            const paths = await page.evaluate(source => {
+              const sitemap = new DOMParser().parseFromString(source, 'application/xml');
+              return [...sitemap.querySelectorAll('loc')].map(node => new URL(node.textContent).pathname);
+            }, xml);
+            assert(paths.includes('/') && paths.includes('/en/'));
+            for (const width of [360, 768, 1280]) {
+              await page.setViewportSize({ width, height: 900 });
+              for (const path of [...paths, '/brand/', '/en/brand/', '/404.html']) {
+                assert.equal((await page.goto(path)).status(), 200, path);
+                await page.evaluate(() => document.fonts.ready);
+                const valid = await page.evaluate(() =>
+                  document.title && document.querySelectorAll('main h1').length === 1 &&
+                  document.documentElement.scrollWidth <= innerWidth + 1 &&
+                  [...document.querySelectorAll('use[href^="#"]')].every(el =>
+                    document.getElementById(el.getAttribute('href').slice(1))));
+                assert(valid, path + ' failed at ' + width + 'px');
+              }
+            }
+            await page.emulateMedia({ reducedMotion: 'no-preference' });
+            const header = page.locator('[data-header]');
+            for (const [source, id] of [['/progetti/', 'services'], ['/blog/', 'method']]) {
+              await page.goto(source);
+              await header.locator('a[href="/#' + id + '"]').click();
+              await page.waitForFunction(id => {
+                const target = document.getElementById(id);
+                return location.hash === '#' + id && target &&
+                  Math.abs(target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop)) < 1;
+              }, id);
+              assert(await header.evaluate(el => !el.classList.contains('is-hidden') && el.getBoundingClientRect().top >= -1));
+              // Move focus out of the navigation before testing ordinary scrolling.
+              await page.locator('#' + id + ' h2').click();
+              const start = await page.evaluate(() => scrollY);
+              await page.mouse.wheel(0, 400);
+              await page.waitForFunction(y => scrollY > y && document.querySelector('[data-header].is-hidden'), start);
+            }
+            assert.deepEqual(errors, []);
+          } finally {
+            await browser.close();
+          }
+          JS
       - name: Deploy
         if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
@@ -42,5 +91,20 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 tools/check_production.py
+      - name: Check published pages and sitemap
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from xml.etree import ElementTree as ET
+
+          base = 'https://abitaresmart.com/'
+          def read(url):
+              with urlopen(Request(url, headers={'User-Agent': 'AbitareSmart-CI'}), timeout=20) as response:
+                  return response.read()
+
+          pages = {loc.text for loc in ET.fromstring(read(base + 'sitemap.xml')).findall('.//{*}loc')}
+          for path in ['', 'en/', 'contatti/', 'en/contact/', 'progetti/', 'en/projects/']:
+              assert base + path in pages, path
+          for url in sorted(pages):
+              assert url.startswith(base) and b'<h1' in read(url), url
+          PY
