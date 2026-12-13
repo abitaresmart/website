@@ -1,13 +1,16 @@
-<label class="enquiry-topic" hidden data-enquiry-topic>
-  {{ contact.topic }}
-  <select name="topic">
-    <option value="">{{ contact.general }}</option>
-    {% assign cases = site.projects | where: "lang", page.lang | sort: "date" | reverse %}
-    {% for case in cases %}
-      <option value="{{ case.slug }}" data-translation="{{ case.translation_url | split: '/' | last }}">{{ case.topic_label | default: case.title | escape }}</option>
-    {% endfor %}
-    {% for project in site.data.i18n[page.lang].projects.list %}
-      <option value="{{ project.topic }}">{{ project.tag }}</option>
-    {% endfor %}
-  </select>
+<label class="enquiry-topic"{% unless include.preview %} hidden data-enquiry-topic{% endunless %}>
+  {{ include.labels.topic }}
+  <span class="topic-picker">
+    <select name="topic">
+      <option value="">{{ include.labels.general }}</option>
+      {% assign cases = site.projects | where: "lang", page.lang | sort: "date" | reverse %}
+      {% for case in cases %}
+        <option value="{{ case.slug }}" data-translation="{{ case.translation_url | split: '/' | last }}">{{ case.topic_label | default: case.title | escape }}</option>
+      {% endfor %}
+      {% for project in site.data.i18n[page.lang].projects.list %}
+        <option value="{{ project.topic }}">{{ project.tag }}</option>
+      {% endfor %}
+    </select>
+    <svg class="icon" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+  </span>
 </label>

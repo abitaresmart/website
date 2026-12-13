@@ -223,16 +223,17 @@ Depth should remain quiet:
 - Keep transforms small: 2 px lift, slight icon rotation, or restrained image zoom.
 - Respect `prefers-reduced-motion: reduce`; remove nonessential animation and smooth scrolling.
 - Nothing moves on its own in a loop. Motion answers a click or the first appearance of something.
-- **Hero demo widget** (`_includes/home-panel.html`): floats in once after load (800 ms); four scenes update the room photo, tile values and theme together. Only the header switch saves the theme.
-- **Scroll reveal** (`site.js`): headings and cards fade in and rise 22 px once, staggered 90 ms between siblings, then hand back to their own transitions.
-- **Collapsibles** (FAQ, contact process, article contents): height and fade, 300 ms; one FAQ item open at a time.
-- **Theme change**: the new theme is revealed in a circle growing from the control used (header switch or Luci tile), 700 ms, via the View Transitions API; elsewhere it switches instantly. Never fade colours element by element: inherited text colours lag behind.
-- **Menu button**: the three lines of the Lucide menu icon fold into an X (320 ms).
-- **Hero entrance**: the headline rises in word by word (90 ms apart), then the text and buttons, then the demo card (900 ms).
+- **Initial load** shows the header, hero, controls and visible content together. The theme icon stays still on refresh.
+- **Hero demo widget** (`_includes/home-panel.html`) updates the room photo, tile values and theme together. Use the same filter sequence for every lighting preset so brightness and colour interpolate over 480 ms. Only the header switch saves the theme.
+- **Scroll reveal** applies once to cards and headings entering from below the initial viewport. The 420 ms rise is 12 px. Keep focused content visible.
+- **Collapsibles** (FAQ, contact process, article contents) animate height and opacity together for 300 ms. One FAQ item stays open at a time.
+- **Theme change** uses a 700 ms circular reveal on larger screens with hover support. Switch directly on mobile and with reduced motion. Ink sections keep their original palette throughout.
+- **Menu button** folds the three Lucide lines into an X over 320 ms.
+- **Contact topics** use the native select with a Lucide chevron. On browsers with customisable pickers, use warm white, the small radius, and a mint selection with a check mark.
 - **Arrow nudge**: on hover, arrow icons in buttons and links move 3–4 px in their own direction.
 - **Reading progress**: a coral ring around the back-to-top button fills as the page scrolls.
 - **Copied**: "Copia indirizzo" swaps its icon for a check mark for 1.8 s.
-- **Example photos** settle from a 1.08 zoom as their card is revealed. They are not links, so they get no hover zoom.
+- **Project photos** zoom gently on hover only when the image links to a case study.
 
 ## 10. Localization
 

@@ -3,7 +3,7 @@
   {% if site.contact_form_endpoint %}action="{{ site.contact_form_endpoint | escape }}"{% else %}data-email-draft hidden{% endif %}>
   <input type="hidden" name="language" value="{{ page.lang }}">
   {% if include.subject %}<input type="hidden" name="service" value="{{ include.subject | escape }}">{% endif %}
-  {% if include.topics %}{% include enquiry-topic.html %}{% endif %}
+  {% if include.topics %}{% include enquiry-topic.html labels=contact %}{% endif %}
   {% include contact-fields.html labels=contact %}
   {% unless site.contact_form_endpoint %}
     <p id="draft-help">{{ contact.draft_help }}</p>

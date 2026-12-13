@@ -27,7 +27,6 @@ if (menuButton && menu) {
   window.addEventListener("resize", () => {
     if (window.innerWidth > 900 && menu.classList.contains("is-open")) setMenuOpen(false);
   });
-  document.documentElement.classList.remove("no-js");
 }
 
 // On phones keep a compact contact action in the header beyond the hero.
@@ -227,16 +226,22 @@ if (draftForm) {
       groups.get(group).push(details);
     }
     let animation = null;
+    let fades = [];
 
     function toggle(open) {
-      if (open === details.open && !details.classList.contains("is-closing")) return;
+      const wasClosing = details.classList.contains("is-closing");
+      if (open === (details.open && !wasClosing)) return;
       const start = details.offsetHeight;
+      const children = [...details.children].filter(child => child !== summary);
+      const opacity = children.map(child => details.open ? getComputedStyle(child).opacity : "0");
       if (animation) {
-        animation.oncancel = null;
+        animation.onfinish = null;
         animation.cancel();
+        for (const fade of fades) fade.cancel();
       }
       details.classList.toggle("is-closing", !open);
-      if (reduceMotion.matches) {
+      if (reduceMotion.matches || !details.animate) {
+        details.style.overflow = "";
         details.open = open;
         details.classList.remove("is-closing");
         return;
@@ -250,14 +255,18 @@ if (draftForm) {
         { height: [start + "px", end + "px"] },
         { duration: 300, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
       );
-      for (const child of details.children) {
-        if (child !== summary) child.animate({ opacity: open ? [0, 1] : [1, 0] }, { duration: open ? 300 : 180, easing: "ease-out" });
-      }
+      // Keep the content faded out until the closing height animation completes.
+      fades = children.map((child, index) => child.animate(
+        { opacity: [opacity[index], open ? 1 : 0] },
+        { duration: 300, easing: "ease-out", fill: "forwards" },
+      ));
       animation.onfinish = () => {
         details.open = open;
         details.classList.remove("is-closing");
         details.style.overflow = "";
+        for (const fade of fades) fade.cancel();
         animation = null;
+        fades = [];
       };
     }
 
@@ -281,6 +290,9 @@ if (draftForm) {
 const siteTheme = (() => {
   const root = document.documentElement;
   const buttons = document.querySelectorAll("[data-theme-toggle]");
+  // Full-page snapshots can flash as mobile browsers resize their visible viewport.
+  const revealTheme = matchMedia("(min-width: 901px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
+  let transition;
   let state = root.dataset.theme === "dark" ? "dark" : "light";
   const current = () => state;
   const sync = () => buttons.forEach(button => button.setAttribute("aria-pressed", String(state === "dark")));
@@ -293,18 +305,22 @@ const siteTheme = (() => {
     if (theme !== "dark" && theme !== "light") return;
     const changed = theme !== state;
     state = theme;
-    const apply = () => { root.dataset.theme = theme; };
+    const apply = () => { root.dataset.theme = state; };
+    transition?.skipTransition();
     if (changed) {
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (document.startViewTransition && !calm) {
+      if (document.startViewTransition && revealTheme.matches) {
         const { x, y } = centre(from);
         const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        document.startViewTransition(apply).ready.then(() => {
+        const next = document.startViewTransition(apply);
+        transition = next;
+        next.finished.then(() => { if (transition === next) transition = null; });
+        next.ready.then(() => {
+          if (transition !== next) return;
           root.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
             { duration: 700, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
           );
-        }).catch(apply);
+        }).catch(() => { if (transition === next) apply(); });
       } else {
         apply();
       }
@@ -340,8 +356,10 @@ if (panel) {
   let room = { ...defaults };
 
   function render(scene) {
-    visual.dataset.scene = scene || "manual";
-    visual.classList.toggle("lights-off", !room.lights);
+    // Adjusting temperature or security clears the preset but keeps the lighting.
+    if (scene) visual.dataset.lighting = scene;
+    else if (!room.lights) visual.dataset.lighting = "away";
+    else if (room.lights === defaults.lights) visual.dataset.lighting = "morning";
     scenes.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.scene === scene)));
     for (const control of controls) {
       const key = control.dataset.room;
@@ -384,38 +402,31 @@ if (panel) {
   });
 }
 
-// Scroll reveal: headings and cards fade and rise once as they enter the screen.
-{
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce && "IntersectionObserver" in window) {
-    const groups = [
-      ".section-heading", ".services-section h2", ".journey-choice", ".project-card", ".bento-card",
-      ".method-intro", ".method-steps li", ".journal-card", ".faq-intro", ".faq-list", ".cta-card",
-      ".page-hero .container", ".contact-card", ".service-intro", ".service-detail .prose", ".project-highlights li",
-    ];
-    const targets = document.querySelectorAll(groups.join(","));
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const element = entry.target;
-        element.classList.add("is-visible");
-        observer.unobserve(element);
-        // Hand transitions back to the element's own styles once the reveal is done.
-        const done = event => {
-          if (event.target !== element || event.propertyName !== "transform") return;
-          element.removeEventListener("transitionend", done);
-          element.classList.remove("reveal", "is-visible");
-          element.style.removeProperty("--reveal-delay");
-        };
-        element.addEventListener("transitionend", done);
-      }
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-    targets.forEach(element => {
-      const siblings = [...element.parentElement.children].filter(child => child.matches(groups.join(",")));
-      const index = Math.max(0, siblings.indexOf(element));
-      element.style.setProperty("--reveal-delay", Math.min(index, 4) * 90 + "ms");
+// Everything is visible by default. Animate only items entering from below the
+// first viewport, so a reload, deep link or keyboard jump never hides content.
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const element = entry.target;
+      observer.unobserve(element);
+      if (entry.boundingClientRect.top < innerHeight / 2 || element.matches(":focus-within")) continue;
       element.classList.add("reveal");
-      observer.observe(element);
-    });
-  }
+      const finish = event => {
+        if (event.target !== element || event.animationName !== "reveal") return;
+        element.classList.remove("reveal");
+        element.removeEventListener("animationend", finish);
+        element.removeEventListener("animationcancel", finish);
+      };
+      element.addEventListener("animationend", finish);
+      element.addEventListener("animationcancel", finish);
+    }
+  }, { rootMargin: "0px 0px 48px" });
+  document.querySelectorAll([
+    ".section-heading", ".services-section h2", ".journey-choice", ".project-card", ".bento-card",
+    ".method-intro", ".method-steps li", ".journal-card", ".faq-intro", ".faq-list", ".cta-card",
+    ".project-highlights li",
+  ].join(",")).forEach(element => {
+    if (element.getBoundingClientRect().top > innerHeight + 48) observer.observe(element);
+  });
 }
