@@ -54,7 +54,10 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-:root {
+/* These surfaces always use the original palette, even during a theme change. */
+:root,
+.site-footer, .services-section, .cta-card, .bento-security, .contact-card,
+.service-enquiry, .brand-guide-hero, .brand-surface-inverse, .brand-logo-sample {
 
   --color-ink: #0B211F;
 
@@ -83,6 +86,9 @@
   --color-line-inverse: rgba(255, 255, 255, 0.16);
   --color-on-primary: #0b211f;
   --surface-glass: rgba(255, 253, 248, 0.95);
+}
+
+:root {
   color-scheme: light;
   --shadow-sm: 0 12px 35px rgba(11, 33, 31, 0.08);
   --shadow-lg: 0 32px 90px rgba(11, 33, 31, 0.18);
@@ -143,37 +149,6 @@
   --color-line: rgba(237, 240, 232, 0.14);
   --color-line-strong: rgba(237, 240, 232, 0.24);
   --surface-glass: rgba(28, 48, 45, 0.92);
-}
-
-/* Sections that are dark in the light theme keep exactly the same look in the dark theme;
-   so do samples that must show the light version (brand guide). */
-:root[data-theme="dark"] :is(.site-footer, .services-section, .cta-card, .bento-security, .contact-card, .service-enquiry, .brand-guide-hero, .brand-surface-inverse, .brand-logo-sample) {
-
-  --color-ink: #0B211F;
-
-  --color-canvas: #F7F4EC;
-
-  --color-surface: #EFEADF;
-
-  --color-white: #FFFDF8;
-
-  --color-text-muted: #5D6A65;
-
-  --color-text-inverse-muted: #A9B6AD;
-
-  --color-primary: #DDF86A;
-
-  --color-mint: #D8F7E8;
-
-  --color-accent: #FF735C;
-
-  --color-accent-strong: #B93A31;
-
-  --color-positive: #286F4D;
-
-  --color-line: rgba(11, 33, 31, 0.14);
-  --color-line-strong: rgba(11, 33, 31, 0.25);
-  --surface-glass: rgba(255, 253, 248, 0.95);
 }
 
 :root[data-theme="dark"] .journal-image > span {
@@ -634,19 +609,6 @@ body.menu-open .nav-shell {
   display: block;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .theme-switch .icon {
-    animation: theme-icon-in 420ms cubic-bezier(0.3, 1.4, 0.5, 1);
-  }
-
-  @keyframes theme-icon-in {
-    from {
-      opacity: 0;
-      transform: rotate(-90deg) scale(0.6);
-    }
-  }
-}
-
 .no-js .theme-switch {
   display: none;
 }
@@ -767,7 +729,7 @@ body.menu-open .nav-shell {
   font-size: var(--fs-display);
 }
 
-.hero-copy h1 > span:not(.word) {
+.hero-copy h1 > span {
   display: block;
 }
 
@@ -907,21 +869,22 @@ body.menu-open .nav-shell {
   color: var(--color-text-muted);
 }
 
-/* Show the effect on the room itself without loading four more photos. */
-.hero-image-wrap img {
+/* Keep the same filter functions in the same order so every scene interpolates. */
+.hero-visual[data-lighting] img {
   transition: filter 480ms ease;
 }
 
-.hero-visual[data-scene="cinema"] img {
+.hero-visual[data-lighting="cinema"] img {
   filter: brightness(.58) sepia(.35) saturate(1.45);
 }
 
-.hero-visual[data-scene="night"] img {
-  filter: brightness(.36) saturate(.65);
+:root[data-theme="dark"] .hero-visual:not([data-lighting]) img,
+.hero-visual[data-lighting="night"] img {
+  filter: brightness(.36) sepia(0) saturate(.65);
 }
 
-.hero-visual.lights-off img {
-  filter: brightness(.24) saturate(.45);
+.hero-visual[data-lighting="away"] img {
+  filter: brightness(.24) sepia(0) saturate(.45);
 }
 
 .room-stats {
@@ -977,31 +940,6 @@ body.menu-open .nav-shell {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-panel {
-    animation: panel-in 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 900ms both;
-  }
-
-  /* Hero entrance: the headline rises in word by word, then the text and buttons, then the demo card. */
-  .hero-copy h1 .word {
-    display: inline-block;
-    animation: word-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(120ms + var(--i) * 90ms) both;
-  }
-
-  .hero-copy > :is(.eyebrow, .hero-lede, .hero-actions, .hero-note) {
-    animation: word-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 520ms both;
-  }
-
-  .hero-copy > .eyebrow {
-    animation-delay: 0ms;
-  }
-
-  @keyframes word-in {
-    from {
-      opacity: 0;
-      transform: translateY(0.45em);
-    }
-  }
-
   /* Arrows nudge in their own direction when their button or link is hovered. */
   :is(.button, .text-link, .card-link, .scroll-top) .icon {
     transition: transform 220ms cubic-bezier(0.3, 1.4, 0.5, 1);
@@ -1040,19 +978,9 @@ body.menu-open .nav-shell {
     }
   }
 
-  /* Example photos settle from a slight zoom as their card is revealed (the cards are not links,
-     so no hover zoom that would suggest a click). */
-  .project-image img {
-    transition: transform 1400ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .project-card.reveal:not(.is-visible) .project-image img {
-    transform: scale(1.08);
-  }
-
-  /* Real project cards are links: a gentle zoom and arrow nudge on hover. */
+  /* Only linked project photos zoom on hover. */
   .project-card.is-case .project-image img {
-    transition-duration: 600ms;
+    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   @media (hover: hover) {
@@ -1065,23 +993,16 @@ body.menu-open .nav-shell {
     }
   }
 
-  @keyframes panel-in {
+  /* Elements already on screen at load never receive this animation. */
+  .reveal:not(:focus-within) {
+    animation: reveal 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @keyframes reveal {
     from {
-      opacity: 0;
-      transform: translateY(28px) scale(0.96);
+      opacity: 0.5;
+      transform: translateY(12px);
     }
-  }
-
-  /* Scroll reveal: site.js adds .reveal to sections and cards, then .is-visible on entry. */
-  .reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 650ms ease var(--reveal-delay, 0ms), transform 750ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -2598,30 +2519,12 @@ body.menu-open .nav-shell {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .site-header,
-  .nav-shell,
-  .scroll-top {
-    transition: none;
+    transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -2657,6 +2560,80 @@ body.menu-open .nav-shell {
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.45;
+}
+
+/* Keep native selection, type-ahead and mobile picker behaviour. */
+.topic-picker {
+  position: relative;
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.contact-form .topic-picker select {
+  appearance: none;
+  padding-inline-end: 46px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.topic-picker .icon {
+  position: absolute;
+  inset-inline-end: 15px;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+
+.topic-picker select:open + .icon {
+  transform: rotate(180deg);
+}
+
+@supports (appearance: base-select) {
+  .contact-form .topic-picker select,
+  .topic-picker select::picker(select) {
+    appearance: base-select;
+  }
+
+  .topic-picker select::picker-icon {
+    display: none;
+  }
+
+  .topic-picker select::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .topic-picker option {
+    min-height: var(--control-size);
+    padding: 8px 12px;
+    border-radius: calc(var(--radius-sm) - 6px);
+  }
+
+  .topic-picker option:is(:hover, :focus-visible) {
+    background: var(--color-surface);
+  }
+
+  .topic-picker option:checked {
+    background: var(--color-mint);
+    font-weight: 650;
+  }
+
+  .topic-picker option:focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: -2px;
+  }
+
+  .topic-picker option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--color-positive);
+  }
 }
 
 .contact-form textarea {
