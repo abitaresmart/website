@@ -1,7 +1,9 @@
 ---
 layout: service
+image: /assets/img/social/primi-passi.jpg
 lang: it
 service: start
+seo_title: "Domotica per una stanza · Da dove iniziare"
 title: "Da quale stanza vuoi cominciare?"
 description: "Scegli una piccola comodità per la casa in cui vivi. Ti aiutiamo a capire cosa serve oggi e cosa puoi aggiungere in futuro."
 permalink: /soluzioni/primi-passi/
@@ -19,3 +21,5 @@ Partiamo dalla posizione delle luci e dei comandi, dalle abitudini di chi vive i
 ## Come prepararti
 
 Indicaci la stanza e il momento della giornata in cui vorresti semplificare qualcosa. Non serve aver già scelto un’app o acquistato dispositivi.
+
+Hai già comprato qualche dispositivo? Ecco [tre controlli da fare prima di sostituirlo](/blog/posso-integrare-i-dispositivi-che-ho-gia/).

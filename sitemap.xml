@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% comment %}Jekyll gives undated collection pages a build date. Only emit explicit modification dates.{% endcomment %}
+  {% assign entries = site.html_pages | concat: site.documents | sort: 'url' %}
+  {% for entry in entries %}
+    {% if entry.sitemap == false or entry.noindex or entry.redirect_to %}{% continue %}{% endif %}
+    <url>
+      <loc>{{ entry.url | absolute_url | xml_escape }}</loc>
+      {% if entry.last_modified_at %}<lastmod>{{ entry.last_modified_at | date_to_xmlschema }}</lastmod>{% endif %}
+    </url>
+  {% endfor %}
+</urlset>

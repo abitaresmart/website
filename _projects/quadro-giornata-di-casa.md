@@ -1,5 +1,6 @@
 ---
 lang: "it"
+seo_title: "Quadro e-ink su misura per una famiglia a Milano"
 title: "Il quadro che racconta la giornata di casa"
 topic_label: "Quadro e-ink"
 description: "Per una famiglia di Milano abbiamo progettato un quadro a inchiostro elettronico: impegni, meteo, tram e temperatura delle stanze in un solo sguardo."

@@ -36,8 +36,6 @@ defaults:
 
 plugins:
   - jekyll-feed
-  - jekyll-soopr-seo-tag
-  - jekyll-sitemap
   - jekyll-minifier
 
 # cssminify2 breaks custom properties inside calc(), including the scroll ring.
@@ -58,10 +56,6 @@ collections:
   projects:
     output: true
 
-# soopr:
-#  publish_token: "" # sign up at https://www.soopr.co to get your publish token and personalize share and reaction options
-
-
 twitter:
   username: abitaresmart
   card: summary_large_image
@@ -80,6 +74,7 @@ exclude:
   - .gitignore
   - vendor
   - tools
+  - _marketing
   - design.md
 
 # Enable direct delivery only after deploying _worker/ and configuring its secrets.

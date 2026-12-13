@@ -1,6 +1,8 @@
 ---
 layout: page
+schema_type: AboutPage
 lang: en
+seo_title: "About our smart home design work in Milan"
 title: "An intelligent home should be felt, not seen."
 eyebrow: "About us"
 intro: "AbitareSmart brings together home-automation design, cybersecurity, and a simple belief: the best technology leaves more room for living."

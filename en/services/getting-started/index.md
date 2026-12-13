@@ -1,7 +1,9 @@
 ---
 layout: service
+image: /assets/img/social/lighting.jpg
 lang: en
 service: start
+seo_title: "Getting started with a smart home in one room"
 title: "Which room would you start with?"
 description: "Choose one thing that would make life easier in your current home. We’ll help you decide what you need now and what you can add later."
 permalink: /en/services/getting-started/
@@ -19,3 +21,5 @@ We consider where the lights and switches are, how everyone uses the space and w
 ## How to get ready
 
 Tell us which room you have in mind and when a little help would make a difference. You can choose an app or buy devices later.
+
+Already own a few devices? Try [three checks before replacing any of them](/en/journal/can-i-integrate-my-existing-devices/).

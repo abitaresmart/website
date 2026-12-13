@@ -1,7 +1,9 @@
 ---
 layout: service
+image: /assets/img/social/planning.jpg
 lang: en
 service: renovation
+seo_title: "Smart home planning for renovations in Milan"
 title: "Plan your smart home before the walls close."
 description: "Decide how lighting, heating, networking and physical controls should work in each room with the people delivering your renovation or new build."
 permalink: /en/services/renovation/
@@ -23,3 +25,5 @@ Tell us the project stage, what equipment is already specified and which decisio
 ## At handover
 
 Agree the tests, who owns the accounts and what documentation the household will receive. Any follow-up work or ongoing support can be scoped separately.
+
+For your next site meeting, use our [room-by-room guide to smart home decisions before building work](/en/journal/smart-home-decisions-before-building-work/).

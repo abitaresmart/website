@@ -1,5 +1,6 @@
 ---
 lang: "en"
+seo_title: "A custom e-ink display for a Milan family"
 title: "A family’s day at a glance"
 topic_label: "Family e-ink frame"
 description: "We designed an e-ink picture frame for a family in Milan. It shows appointments, the weather, tram arrivals and room temperatures."

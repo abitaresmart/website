@@ -1,7 +1,9 @@
 ---
 layout: service
+image: /assets/img/social/ristrutturazione.jpg
 lang: it
 service: renovation
+seo_title: "Domotica per ristrutturazioni a Milano"
 title: "Decidi come vivrai la casa prima di chiudere le pareti."
 description: "Definiamo con te e con chi segue i lavori le priorità per luci, clima, rete e comandi di ogni ambiente."
 permalink: /soluzioni/ristrutturazione/
@@ -23,3 +25,5 @@ Indicaci la fase del cantiere, le dotazioni già previste e il prossimo passaggi
 ## Alla consegna
 
 Definiamo insieme le prove da eseguire, chi mantiene gli account e la documentazione da lasciare a chi abiterà la casa. Per eventuali interventi successivi, concordiamo a parte attività e assistenza.
+
+Prima del prossimo incontro in cantiere, porta con te la [guida alle scelte di domotica da fare prima dei lavori](/blog/domotica-prima-dei-lavori/).

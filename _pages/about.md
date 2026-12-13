@@ -1,6 +1,8 @@
 ---
 layout: page
+schema_type: AboutPage
 lang: it
+seo_title: "Chi siamo · Progettisti di domotica a Milano"
 title: "Una casa intelligente dovrebbe sentirsi, non vedersi."
 eyebrow: "Chi siamo"
 intro: "AbitareSmart nasce dall’incontro tra progettazione domotica, sicurezza informatica e una convinzione semplice: la tecnologia migliore è quella che lascia spazio alla vita."

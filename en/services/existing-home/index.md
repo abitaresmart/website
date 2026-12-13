@@ -1,9 +1,11 @@
 ---
 layout: service
+image: /assets/img/social/integration.jpg
 lang: en
 service: assessment
+seo_title: "Smart device integration for existing homes in Milan"
 title: "Make sense of the smart home you already own."
-description: "An assessment of your existing setup to decide what to keep, what to integrate and where to start."
+description: "Already have smart lights, thermostats or sensors? We assess your setup in Milan, check compatibility and identify what you can keep."
 permalink: /en/services/existing-home/
 translation_url: /soluzioni/casa-esistente/
 privacy_url: /en/privacy/
@@ -23,3 +25,5 @@ An inventory of the components assessed, verified compatibility findings and any
 - **Record:** lamp model, switch type and behaviour after a power interruption.
 - **Decision:** retain components that pass the manual-control test. Consider a sensor after checking compatibility and placement.
 - **Handover test:** disconnect the internet and check together what the wall switch still controls. Record the result and any cloud dependencies.
+
+See how we used a Milan family’s existing calendar and sensors to build [a wall-mounted e-ink display](/en/projects/a-frame-for-the-family-day/).

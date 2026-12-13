@@ -55,6 +55,25 @@ jobs:
               await page.setViewportSize({ width, height: 900 });
               for (const path of [...paths, '/brand/', '/en/brand/', '/404.html']) {
                 assert.equal((await page.goto(path)).status(), 200, path);
+                if (width === 360 && paths.includes(path)) {
+                  const seo = await page.evaluate(() => {
+                    const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+                    return {
+                      canonical: document.querySelector('link[rel="canonical"]').href,
+                      description: document.querySelector('meta[name="description"]').content,
+                      image: document.querySelector('meta[property="og:image"]').content,
+                      content: graph.find(node => node['@id'].endsWith('#content')),
+                      alternate: [...document.querySelectorAll('link[hreflang]')].map(link => link.hreflang).sort(),
+                    };
+                  });
+                  assert.equal(seo.canonical, 'https://abitaresmart.com' + path);
+                  assert.equal(seo.content.url, seo.canonical);
+                  assert(seo.description && seo.image.startsWith('https://abitaresmart.com/assets/'));
+                  assert.deepEqual(seo.alternate, ['en', 'it', 'x-default']);
+                  if (path.startsWith('/soluzioni/') || path.startsWith('/en/services/')) {
+                    assert.equal(seo.content.mainEntity['@type'], 'Service');
+                  }
+                }
                 await page.evaluate(() => document.fonts.ready);
                 const valid = await page.evaluate(() =>
                   document.title && document.querySelectorAll('main h1').length === 1 &&

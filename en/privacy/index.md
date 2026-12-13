@@ -1,6 +1,7 @@
 ---
 layout: page
 lang: en
+seo_title: "Website privacy notice"
 title: "Privacy"
 eyebrow: "Notice"
 intro: "How we handle your data when you visit the site or contact us. Last updated 13 December 2026."

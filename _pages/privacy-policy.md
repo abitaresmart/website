@@ -1,6 +1,7 @@
 ---
 layout: page
 lang: it
+seo_title: "Informativa sulla privacy"
 title: "Privacy"
 eyebrow: "Informativa"
 intro: "Come trattiamo i dati quando visiti il sito o ci scrivi. Ultimo aggiornamento del 13 dicembre 2026."
