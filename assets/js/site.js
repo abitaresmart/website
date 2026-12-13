@@ -244,17 +244,11 @@ if (sendForm) {
     }
   };
 
-  sendForm.addEventListener("input", event => {
-    if (button.dataset.state === "sent" && event.target.type !== "hidden") show("idle");
-  });
-
-  sendForm.hidden = false;
-  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-  script.onerror = () => show("verify");
-  script.onload = () => {
+  function renderVerification() {
     widget = window.turnstile.render(verification, {
       sitekey: verification.dataset.sitekey,
       action: "contact",
+      appearance: "interaction-only",
       theme: "dark",
       size: verification.clientWidth < 300 ? "compact" : "flexible",
       "error-callback": () => { if (!button.disabled) show("verify"); },
@@ -262,7 +256,18 @@ if (sendForm) {
         if (button.dataset.state === "verify") show("idle");
       },
     });
-  };
+  }
+
+  sendForm.addEventListener("input", event => {
+    if (button.dataset.state !== "sent" || event.target.type === "hidden") return;
+    show("idle");
+    renderVerification();
+  });
+
+  sendForm.hidden = false;
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.onerror = () => show("verify");
+  script.onload = renderVerification;
   document.head.append(script);
 
   sendForm.addEventListener("submit", async event => {
@@ -286,9 +291,13 @@ if (sendForm) {
       else show("failed");
     } catch {
       show("failed");
-    } finally {
-      if (widget !== undefined) window.turnstile.reset(widget);
     }
+
+    // Retry with a fresh token on failure. After success, wait for a new enquiry.
+    if (button.dataset.state === "sent") {
+      window.turnstile.remove(widget);
+      widget = undefined;
+    } else if (widget !== undefined) window.turnstile.reset(widget);
   });
 }
 
