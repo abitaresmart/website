@@ -10,3 +10,7 @@ vendor
 .claude/settings.local.json*
 __pycache__/
 /tools/
+.wrangler/
+.dev.vars*
+.env
+.env.*

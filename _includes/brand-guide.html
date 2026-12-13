@@ -165,9 +165,9 @@
           <fieldset class="contact-form" disabled>
             {% include enquiry-topic.html labels=labels.contact preview=true %}
             {% include contact-fields.html labels=labels.contact %}
-            {% unless site.contact_form_endpoint %}<p>{{ labels.contact.draft_help }}</p>{% endunless %}
+            {% unless site.contact_turnstile_site_key %}<p>{{ labels.contact.draft_help }}</p>{% endunless %}
             <button type="button" class="button button-primary" disabled>
-              {% if site.contact_form_endpoint %}{{ labels.contact.submit }}{% else %}{{ labels.contact.draft }}{% endif %}
+              {% if site.contact_turnstile_site_key %}{{ labels.contact.submit }}{% else %}{{ labels.contact.draft }}{% endif %}
               <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
             </button>
           </fieldset>

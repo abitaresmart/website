@@ -192,7 +192,7 @@ if (topicField) {
   select.addEventListener("change", updateTopic);
 }
 
-// With no endpoint configured the form only prepares a local draft.
+// With no site key configured the form only prepares a local draft.
 // Keep the original email link free of personal details and available without JS.
 const draftForm = document.querySelector("[data-email-draft]");
 if (draftForm) {
@@ -216,6 +216,60 @@ if (draftForm) {
     else fallback.querySelector("textarea").focus();
   });
   draftForm.hidden = false;
+}
+
+const sendForm = document.querySelector("[data-contact-send]");
+if (sendForm) {
+  const button = sendForm.querySelector('button[type="submit"]');
+  const status = sendForm.querySelector('[role="status"]');
+  const verification = sendForm.querySelector("[data-verification]");
+  const script = document.createElement("script");
+  let widget;
+  const show = key => { status.textContent = status.dataset[key]; };
+
+  sendForm.hidden = false;
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.onerror = () => show("verify");
+  script.onload = () => {
+    widget = window.turnstile.render(verification, {
+      sitekey: verification.dataset.sitekey,
+      action: "contact",
+      theme: "dark",
+      size: verification.clientWidth < 300 ? "compact" : "flexible",
+      "error-callback": () => show("verify"),
+      callback: () => {
+        if (status.textContent === status.dataset.verify) status.textContent = "";
+      },
+    });
+  };
+  document.head.append(script);
+
+  sendForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const body = new URLSearchParams(new FormData(sendForm));
+    if (!body.get("cf-turnstile-response")) return show("verify");
+
+    button.disabled = true;
+    show("sending");
+    try {
+      const response = await fetch(sendForm.action, {
+        method: "POST", body, credentials: "omit", redirect: "error", signal: AbortSignal.timeout(20000),
+      });
+      const result = await response.json();
+      if (response.ok && result.ok === true) {
+        for (const name of ["email", "location", "message"]) sendForm.elements[name].value = "";
+        show("sent");
+      } else if (result.error === "challenge") show("verify");
+      else if (result.error === "invalid") show("invalid");
+      else show("failed");
+    } catch {
+      show("failed");
+    } finally {
+      button.disabled = false;
+      if (widget !== undefined) window.turnstile.reset(widget);
+    }
+  });
 }
 
 // Collapsible sections (FAQ, contact process, article contents) open and close with a short

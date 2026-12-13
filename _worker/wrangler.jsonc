@@ -1,0 +1,11 @@
+{
+  "name": "abitaresmart-contact",
+  "main": "contact.mjs",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "abitaresmart.com/api/contact", "zone_name": "abitaresmart.com" }
+  ],
+  "send_email": [{ "name": "EMAIL" }]
+}

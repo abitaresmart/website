@@ -82,4 +82,7 @@ exclude:
   - tools
   - design.md
 
-# contact_form_endpoint: https://your-approved-endpoint.example/enquiries
+# Enable direct delivery only after deploying _worker/ and configuring its secrets.
+# Public Turnstile site key only. Leave empty for the local email draft.
+contact_turnstile_site_key: "0x4AAAAAAGtXVydYn_-pUMmE"
+contact_form_endpoint: https://abitaresmart-contact.abitaresmart.workers.dev/api/contact

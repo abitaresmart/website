@@ -52,4 +52,60 @@ The local `tools/` directory is ignored by Git and excluded from the site. A fre
 
 ## Contact form
 
-The contact and service forms prepare a draft in the visitor’s email app. They show a copyable draft for long messages and clients without a mail handler. The direct email link (`info@abitaresmart.com`) also works without JavaScript. No visitor data is sent to a server by the form in this mode. To switch to direct submission, set `contact_form_endpoint` in `_config.yml` to an HTTPS endpoint that accepts a form-encoded POST with `email`, `location`, `message`, `language` (and `service`/`topic` when present), validates input, handles spam and returns a confirmation. Update the privacy pages for the chosen service before enabling it.
+GitHub Pages serves the site. Both language versions of the contact and service pages share one form and one [contact Worker](_worker/contact.mjs). With `contact_turnstile_site_key` blank, the form prepares a local email draft and loads no Turnstile script. The direct email link is always available.
+
+### Separate Cloudflare accounts
+
+Use this setup when account A owns the website and Email Routing, and account B owns the Worker. It uses a public `workers.dev` endpoint in B and the [Email Sending API](https://developers.cloudflare.com/api/email-sending/methods/send/) in A. Anyone able to change the Worker in B could use its email token. Only choose this option if you trust those administrators with email sending in A.
+
+1. In A, confirm the verified destination behind `info@abitaresmart.com`. Create a custom API token with **Email Sending Write** limited to A. Keep the existing DNS and forwarding rules. Create a Managed Turnstile widget for `abitaresmart.com`, the hostname where the form runs.
+2. In B, confirm the Workers subdomain under **Workers & Pages**. Select the corresponding Wrangler profile and set the Worker account ID for this shell. Replace the placeholder before running the commands.
+
+   ```sh
+   cd _worker
+   export CLOUDFLARE_ACCOUNT_ID="ACCOUNT_B_ID"
+   npx wrangler@4 deploy --config wrangler.split.jsonc --profile abitaresmart
+   npx wrangler@4 secret put EMAIL_ACCOUNT_ID --config wrangler.split.jsonc --profile abitaresmart
+   npx wrangler@4 secret put EMAIL_API_TOKEN --config wrangler.split.jsonc --profile abitaresmart
+   npx wrangler@4 secret put CONTACT_TO --config wrangler.split.jsonc --profile abitaresmart
+   npx wrangler@4 secret put TURNSTILE_SECRET --config wrangler.split.jsonc --profile abitaresmart
+   unset CLOUDFLARE_ACCOUNT_ID
+   cd ..
+   ```
+
+   Enter A's **account ID**, A's email token, the verified destination mailbox in A and the Turnstile secret, respectively. Use the same split configuration for subsequent deployments. A global `CLOUDFLARE_API_TOKEN` overrides named profiles.
+3. Use the exact Worker URL printed by Wrangler, followed by `/api/contact`, for the empty-form check below and for `contact_form_endpoint` in `_config.yml`. Set `contact_turnstile_site_key` to the public site key. Publish and test as in steps 5–6 below. Never put the API token or Turnstile secret in Jekyll.
+
+### Single Cloudflare account
+
+The default `_worker/wrangler.jsonc` uses the domain account for both the route and the native email binding. Keep `contact_form_endpoint: /api/contact` in this mode.
+
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com/), select the account for `abitaresmart.com`. Under **Compute → Email Service → Email Routing → Destination Addresses**, check which verified mailbox receives `info@abitaresmart.com`. Use that destination for `CONTACT_TO`. Leave the routing rules and MX records in place.
+2. Open **Turnstile → Add widget**, name it **AbitareSmart contact**, add the hostname `abitaresmart.com` and choose **Managed**. Save the public site key for Jekyll and the secret key for the Worker.
+3. Run the following in a terminal from the repository root. Check that the selected account owns the domain. The Wrangler configuration creates the Worker route and the `EMAIL` binding. The route requires a proxied DNS record for the site.
+
+   ```sh
+   cd _worker
+   npx wrangler@4 login
+   npx wrangler@4 whoami
+   npx wrangler@4 deploy
+   npx wrangler@4 secret put CONTACT_TO
+   npx wrangler@4 secret put TURNSTILE_SECRET
+   cd ..
+   ```
+
+   Enter the verified mailbox and Turnstile secret at their respective prompts. Keep both out of Git, Jekyll configuration and browser code. The Worker refuses submissions until both are set.
+4. To check the route and configuration without sending an email, run the following command. An empty form returns HTTP 400 with `invalid`. HTTP 503 indicates missing configuration and a GitHub Pages error indicates that the Worker route needs attention.
+
+   ```sh
+   curl -i -H 'Origin: https://abitaresmart.com' -d '' https://abitaresmart.com/api/contact
+   ```
+
+5. In `_config.yml`, set `contact_turnstile_site_key` to the quoted **public** site key. Check the Italian and English privacy notices before publishing. Deploy the site via the usual push to `main`. Worker releases are separate from GitHub Pages releases.
+6. Send a test from `/contatti/?topic=lighting` and an English service page. Check the subject, town, language, topic or service and the Reply-To address. The form confirms acceptance by the mail service. Verify actual delivery in the mailbox. The Worker sends no automatic email to the visitor.
+
+### Maintenance
+
+Run `node _worker/contact.test.mjs` to check validation, routing and mail failures with mocked Cloudflare services. Run `npx wrangler@4 deploy --dry-run` inside `_worker/` to check packaging. To revert to email drafts, clear `contact_turnstile_site_key` and rebuild the site.
+
+See the Cloudflare guides for [verified recipients](https://developers.cloudflare.com/email-service/configuration/destination-addresses/), [email bindings](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/), [Worker routes](https://developers.cloudflare.com/workers/configuration/routing/routes/) and [Turnstile verification](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/).

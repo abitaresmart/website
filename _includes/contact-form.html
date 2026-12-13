@@ -1,19 +1,24 @@
 {% assign contact = site.data.i18n[page.lang].contact %}
-<form id="enquiry-form" class="contact-form" method="post"
-  {% if site.contact_form_endpoint %}action="{{ site.contact_form_endpoint | escape }}"{% else %}data-email-draft hidden{% endif %}>
+<form id="enquiry-form" class="contact-form" method="post" hidden
+  {% if site.contact_turnstile_site_key %}action="{{ site.contact_form_endpoint | escape }}" data-contact-send{% else %}data-email-draft{% endif %}>
   <input type="hidden" name="language" value="{{ page.lang }}">
   {% if include.subject %}<input type="hidden" name="service" value="{{ include.subject | escape }}">{% endif %}
   {% if include.topics %}{% include enquiry-topic.html labels=contact %}{% endif %}
   {% include contact-fields.html labels=contact %}
-  {% unless site.contact_form_endpoint %}
+  {% if site.contact_turnstile_site_key %}
+    <div data-verification data-sitekey="{{ site.contact_turnstile_site_key | escape }}"></div>
+    <p role="status" data-sending="{{ contact.sending | escape }}" data-sent="{{ contact.sent | escape }}"
+       data-verify="{{ contact.verify | escape }}" data-failed="{{ contact.failed | escape }}"
+       data-invalid="{{ contact.invalid | escape }}"></p>
+  {% else %}
     <p id="draft-help">{{ contact.draft_help }}</p>
-  {% endunless %}
-  <button class="button button-primary" type="submit" {% unless site.contact_form_endpoint %}aria-describedby="draft-help"{% endunless %}>
-    {% if site.contact_form_endpoint %}{{ contact.submit }}{% else %}{{ contact.draft }}{% endif %}
+  {% endif %}
+  <button class="button button-primary" type="submit" {% unless site.contact_turnstile_site_key %}aria-describedby="draft-help"{% endunless %}>
+    {% if site.contact_turnstile_site_key %}{{ contact.submit }}{% else %}{{ contact.draft }}{% endif %}
     <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
   </button>
   <a class="privacy-link" href="{{ page.privacy_url }}">{{ contact.privacy }}</a>
-  {% unless site.contact_form_endpoint %}
+  {% unless site.contact_turnstile_site_key %}
     <div data-draft-fallback hidden>
       <label>{{ contact.fallback }}<textarea rows="4" readonly></textarea></label>
     </div>

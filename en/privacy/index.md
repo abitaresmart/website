@@ -3,8 +3,8 @@ layout: page
 lang: en
 title: "Privacy"
 eyebrow: "Notice"
-intro: "How we handle your data when you visit the site or contact us. Last updated 12 December 2026."
-description: "How AbitareSmart handles enquiries, prepares your email draft and remembers your choice of light or dark mode."
+intro: "How we handle your data when you visit the site or contact us. Last updated 13 December 2026."
+description: "How AbitareSmart handles enquiries, processes contact forms and remembers your choice of light or dark mode."
 permalink: /en/privacy/
 translation_url: /privacy/
 ---
@@ -17,8 +17,10 @@ For privacy questions or to exercise your rights, email [info@abitaresmart.com](
 
 This site does not require registration or an account. If you contact us by email, we process your address, message, and any information you choose to send so that we can reply and continue the conversation.
 
-{% unless site.contact_form_endpoint %}
+{% unless site.contact_turnstile_site_key %}
 When you choose “Prepare email”, your browser creates a draft and tries to open it in your email app. You can also copy the text. We receive your details only when you send the email. Leave out passwords and access codes.
+{% else %}
+When you submit a form, a Cloudflare Worker processes your email address, town, message, language and any selected topic or service. Cloudflare Email Service forwards the enquiry to us by email. The Worker does not store a copy in a database. We use [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/) to reduce spam. During verification Cloudflare processes technical information about your browser and connection. You can also email us directly. Leave out passwords and access codes.
 {% endunless %}
 
 ## When you visit the site
