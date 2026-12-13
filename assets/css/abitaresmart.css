@@ -167,6 +167,12 @@
   mix-blend-mode: normal;
 }
 
+/* Let the circle reveal the final colours together. A hover fade can otherwise
+   leave dark links on the newly dark menu for the first few frames. */
+:root:active-view-transition :is(a, button, .nav-shell, .room-stat .icon, .faq-list summary i, .journal-card-target :is(h2, h3, h4)) {
+  transition: none;
+}
+
 *,
 *::before,
 *::after {
@@ -449,9 +455,8 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  /* Same width as the page content (it is a .container); the logo sits inside the bar's padding,
-     and the footer content uses the same inset, so the header and footer logos line up. */
-  padding-inline: var(--nav-pad);
+  /* Include the border in the inset shared with the footer. */
+  padding-inline: calc(var(--nav-pad) - 1px);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: rgba(255, 253, 248, 0);
@@ -479,7 +484,12 @@ body.menu-open .nav-shell {
   gap: 10px;
   font-size: 1.1rem;
   font-weight: 800;
+  line-height: 1;
   letter-spacing: -0.04em;
+}
+
+.brand > span {
+  text-box: trim-both cap alphabetic;
 }
 
 .brand .brand-mark {
@@ -488,6 +498,8 @@ body.menu-open .nav-shell {
   width: 40px;
   height: 40px;
   object-fit: contain;
+  /* The house sits slightly below the center of its SVG viewBox. */
+  translate: 0 -1px;
 }
 
 /* The light in the keyhole is always Coral: it sits on Ink, so it can glow.
