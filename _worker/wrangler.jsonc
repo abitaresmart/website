@@ -7,5 +7,14 @@
   "routes": [
     { "pattern": "abitaresmart.com/api/contact", "zone_name": "abitaresmart.com" }
   ],
-  "send_email": [{ "name": "EMAIL" }]
+  "ratelimits": [
+    { "name": "CONTACT_ATTEMPTS", "namespace_id": "481201", "simple": { "limit": 12, "period": 60 } },
+    { "name": "CONTACT_SENDS", "namespace_id": "481202", "simple": { "limit": 3, "period": 60 } },
+    { "name": "CONTACT_INBOX", "namespace_id": "481203", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "send_email": [{
+    "name": "EMAIL",
+    "allowed_sender_addresses": ["info@abitaresmart.com"],
+    "allowed_destination_addresses": ["info@abitaresmart.com"]
+  }]
 }

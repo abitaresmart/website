@@ -58,7 +58,7 @@ GitHub Pages serves the site. Both language versions of the contact and service 
 
 Use this setup when account A owns the website and Email Routing, and account B owns the Worker. It uses a public `workers.dev` endpoint in B and the [Email Sending API](https://developers.cloudflare.com/api/email-sending/methods/send/) in A. Anyone able to change the Worker in B could use its email token. Only choose this option if you trust those administrators with email sending in A.
 
-1. In A, confirm the verified destination behind `info@abitaresmart.com`. Create a custom API token with **Email Sending Write** limited to A. Keep the existing DNS and forwarding rules. Create a Managed Turnstile widget for `abitaresmart.com`, the hostname where the form runs.
+1. In A, confirm that `info@abitaresmart.com` is a verified destination. Create a dedicated API token with only **Email Sending Write** limited to A. Keep the existing DNS and forwarding rules. Use a Managed Turnstile widget restricted to `abitaresmart.com`, the hostname where the form runs.
 2. In B, confirm the Workers subdomain under **Workers & Pages**. Select the corresponding Wrangler profile and set the Worker account ID for this shell. Replace the placeholder before running the commands.
 
    ```sh
@@ -74,13 +74,13 @@ Use this setup when account A owns the website and Email Routing, and account B 
    ```
 
    Enter A's **account ID**, A's email token, the verified destination mailbox in A and the Turnstile secret, respectively. Use the same split configuration for subsequent deployments. A global `CLOUDFLARE_API_TOKEN` overrides named profiles.
-3. Use the exact Worker URL printed by Wrangler, followed by `/api/contact`, for the empty-form check below and for `contact_form_endpoint` in `_config.yml`. Set `contact_turnstile_site_key` to the public site key. Publish and test as in steps 5–6 below. Never put the API token or Turnstile secret in Jekyll.
+3. Use the exact Worker URL printed by Wrangler, followed by `/api/contact`, for the empty-form check below and for `contact_form_endpoint` in `_config.yml`. The Worker checks the exact origin in `splitOrigin` in `_worker/contact.mjs`. Update it and the test endpoint if the subdomain changes. Set `contact_turnstile_site_key` to the public site key. Publish and test as in steps 5–6 below. Never put the API token or Turnstile secret in Jekyll.
 
 ### Single Cloudflare account
 
 The default `_worker/wrangler.jsonc` uses the domain account for both the route and the native email binding. Keep `contact_form_endpoint: /api/contact` in this mode.
 
-1. In the [Cloudflare dashboard](https://dash.cloudflare.com/), select the account for `abitaresmart.com`. Under **Compute → Email Service → Email Routing → Destination Addresses**, check which verified mailbox receives `info@abitaresmart.com`. Use that destination for `CONTACT_TO`. Leave the routing rules and MX records in place.
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com/), select the account for `abitaresmart.com`. Under **Compute → Email Service → Email Routing → Destination Addresses**, verify `info@abitaresmart.com`. Use that destination for `CONTACT_TO`. The native binding allows only this sender and destination. If you change the destination, update `allowed_destination_addresses` in `wrangler.jsonc` too. Leave the routing rules and MX records in place.
 2. Open **Turnstile → Add widget**, name it **AbitareSmart contact**, add the hostname `abitaresmart.com` and choose **Managed**. Save the public site key for Jekyll and the secret key for the Worker.
 3. Run the following in a terminal from the repository root. Check that the selected account owns the domain. The Wrangler configuration creates the Worker route and the `EMAIL` binding. The route requires a proxied DNS record for the site.
 
@@ -103,6 +103,13 @@ The default `_worker/wrangler.jsonc` uses the domain account for both the route 
 
 5. In `_config.yml`, set `contact_turnstile_site_key` to the quoted **public** site key. Check the Italian and English privacy notices before publishing. Deploy the site via the usual push to `main`. Worker releases are separate from GitHub Pages releases.
 6. Send a test from `/contatti/?topic=lighting` and an English service page. Check the subject, town, language, topic or service and the Reply-To address. The form confirms acceptance by the mail service. Verify actual delivery in the mailbox. The Worker sends no automatic email to the visitor.
+
+### Abuse protection and access
+
+- The public endpoint accepts a single URL-encoded POST of up to 32 KiB. Browser origin checks help limit cross-site submissions. The Worker also validates every submission with [Turnstile Siteverify](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) for the website hostname and the `contact` action. A successful challenge does not verify ownership of the visitor's Reply-To address. Treat all enquiry text and links as untrusted.
+- Both configurations allow 12 attempts and 3 verified delivery attempts per minute per IPv4 address or IPv6 /64. Up to 10 verified delivery attempts per minute share the inbox allowance. [Cloudflare counters](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) are approximate and local to each Cloudflare location. They cannot enforce a global sending budget. Shared networks can hit the same limit. HTTP 429 asks visitors to wait one minute. Missing or unavailable limits stop delivery.
+- Keep the three namespace IDs reserved for this Worker within its account. Monitor Worker requests, errors and Email Sending usage in both accounts. Requests to the split endpoint reach account B directly, so rules on the website in A cannot enforce its limits. For stronger protection before invocation, consider a [custom domain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) in B with appropriate edge controls.
+- Restrict deployment rights in B and enforce MFA on both accounts. If access or token exposure is suspected, revoke the email token in A, issue a replacement with [Email Sending Write](https://developers.cloudflare.com/api/email-sending/methods/send/) only, and replace `EMAIL_API_TOKEN` in B using the split configuration above. Rotate the widget secret separately if exposed. Keep request bodies, tokens and provider responses out of logs.
 
 ### Maintenance
 

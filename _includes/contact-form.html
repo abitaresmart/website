@@ -7,16 +7,20 @@
   {% include contact-fields.html labels=contact %}
   {% if site.contact_turnstile_site_key %}
     <div data-verification data-sitekey="{{ site.contact_turnstile_site_key | escape }}"></div>
-    <p role="status" data-sending="{{ contact.sending | escape }}" data-sent="{{ contact.sent | escape }}"
-       data-verify="{{ contact.verify | escape }}" data-failed="{{ contact.failed | escape }}"
-       data-invalid="{{ contact.invalid | escape }}"></p>
   {% else %}
     <p id="draft-help">{{ contact.draft_help }}</p>
   {% endif %}
   <button class="button button-primary" type="submit" {% unless site.contact_turnstile_site_key %}aria-describedby="draft-help"{% endunless %}>
-    {% if site.contact_turnstile_site_key %}{{ contact.submit }}{% else %}{{ contact.draft }}{% endif %}
+    {% if site.contact_turnstile_site_key %}
+      <span data-sending="{{ contact.sending | escape }}" data-sent="{{ contact.sent_label | escape }}">{{ contact.submit }}</span>
+    {% else %}{{ contact.draft }}{% endif %}
     <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
   </button>
+  {% if site.contact_turnstile_site_key %}
+    <p role="status" data-sent="{{ contact.sent | escape }}" data-verify="{{ contact.verify | escape }}"
+       data-failed="{{ contact.failed | escape }}" data-limited="{{ contact.limited | escape }}"
+       data-invalid="{{ contact.invalid | escape }}"></p>
+  {% endif %}
   <a class="privacy-link" href="{{ page.privacy_url }}">{{ contact.privacy }}</a>
   {% unless site.contact_turnstile_site_key %}
     <div data-draft-fallback hidden>

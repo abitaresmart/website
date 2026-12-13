@@ -6,6 +6,12 @@
   <meta name="theme-color" content="{{ brand_ink.hex }}">
   <meta name="color-scheme" content="light dark">
   <script>document.documentElement.classList.remove("no-js");try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+  {% comment %}Apply the form policy after the static theme bootstrap and before any page content.{% endcomment %}
+  {% if page.privacy_url %}
+    {% assign contact_target = "'self'" %}
+    {% if site.contact_form_endpoint contains "https://" %}{% assign contact_target = site.contact_form_endpoint %}{% endif %}
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com {{ contact_target | escape }}; form-action {{ contact_target | escape }}">
+  {% endif %}
   {%- seo -%}
   {% assign lang = page.lang | default: site.lang | default: "it" %}
   {% if page.translation_url and page.sitemap != false %}

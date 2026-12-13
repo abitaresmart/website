@@ -20,7 +20,7 @@ Il sito non utilizza moduli di registrazione e non richiede la creazione di un a
 {% unless site.contact_turnstile_site_key %}
 Con “Prepara l’email” il browser compone una bozza e prova ad aprirla nella tua app di posta. Puoi anche copiare il testo. Riceviamo i dati solo quando ci invii l’email. Evita di includere password o codici di accesso.
 {% else %}
-Quando invii il modulo, una funzione Cloudflare Workers elabora email, comune, messaggio, lingua ed eventuale argomento o servizio. Cloudflare Email Service ci inoltra la richiesta per email. La funzione non salva una copia in un database. Il modulo utilizza [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/) per limitare lo spam. Durante la verifica Cloudflare elabora dati tecnici del browser e della connessione. Puoi anche scriverci direttamente via email. Evita di inviare password o codici di accesso.
+Quando invii il modulo, una funzione Cloudflare Workers elabora email, comune, messaggio, lingua ed eventuale argomento o servizio. Cloudflare Email Service ci inoltra la richiesta per email. La funzione non salva una copia in un database. Il modulo utilizza [Cloudflare Turnstile](https://www.cloudflare.com/privacypolicy/) per limitare lo spam. Cloudflare elabora dati tecnici del browser e della connessione per la verifica. Per limitare gli invii ripetuti utilizziamo contatori temporanei basati sull’indirizzo IP o sul prefisso di rete IPv6. Puoi anche scriverci direttamente via email. Evita di inviare password o codici di accesso.
 {% endunless %}
 
 ## Quando visiti il sito

@@ -221,11 +221,32 @@ if (draftForm) {
 const sendForm = document.querySelector("[data-contact-send]");
 if (sendForm) {
   const button = sendForm.querySelector('button[type="submit"]');
+  const label = button.querySelector("[data-sending]");
+  const submitLabel = label.textContent;
+  const icon = button.querySelector("use");
   const status = sendForm.querySelector('[role="status"]');
   const verification = sendForm.querySelector("[data-verification]");
   const script = document.createElement("script");
   let widget;
-  const show = key => { status.textContent = status.dataset[key]; };
+  const show = state => {
+    const sending = state === "sending";
+    const sent = state === "sent";
+    button.dataset.state = state;
+    button.disabled = sending || sent;
+    button.setAttribute("aria-busy", String(sending));
+    label.textContent = label.dataset[state] || submitLabel;
+    icon.setAttribute("href", sending ? "#icon-loader-circle" : sent ? "#icon-check" : "#icon-arrow-up-right");
+    status.textContent = sending ? label.textContent : status.dataset[state] || "";
+    // Keep the submitted values intact until the Worker confirms acceptance.
+    for (const name of ["email", "location", "message", "topic"]) {
+      const field = sendForm.elements[name];
+      if (field) field.disabled = sending;
+    }
+  };
+
+  sendForm.addEventListener("input", event => {
+    if (button.dataset.state === "sent" && event.target.type !== "hidden") show("idle");
+  });
 
   sendForm.hidden = false;
   script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -236,9 +257,9 @@ if (sendForm) {
       action: "contact",
       theme: "dark",
       size: verification.clientWidth < 300 ? "compact" : "flexible",
-      "error-callback": () => show("verify"),
+      "error-callback": () => { if (!button.disabled) show("verify"); },
       callback: () => {
-        if (status.textContent === status.dataset.verify) status.textContent = "";
+        if (button.dataset.state === "verify") show("idle");
       },
     });
   };
@@ -250,7 +271,6 @@ if (sendForm) {
     const body = new URLSearchParams(new FormData(sendForm));
     if (!body.get("cf-turnstile-response")) return show("verify");
 
-    button.disabled = true;
     show("sending");
     try {
       const response = await fetch(sendForm.action, {
@@ -260,13 +280,13 @@ if (sendForm) {
       if (response.ok && result.ok === true) {
         for (const name of ["email", "location", "message"]) sendForm.elements[name].value = "";
         show("sent");
-      } else if (result.error === "challenge") show("verify");
+      } else if (response.status === 429) show("limited");
+      else if (result.error === "challenge") show("verify");
       else if (result.error === "invalid") show("invalid");
       else show("failed");
     } catch {
       show("failed");
     } finally {
-      button.disabled = false;
       if (widget !== undefined) window.turnstile.reset(widget);
     }
   });
