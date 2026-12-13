@@ -979,8 +979,16 @@ body.menu-open .nav-shell {
     }
   }
 
-  /* "Copied": the check mark pops in. */
-  .copy-email.is-copied .icon {
+  .contact-form [data-state="sending"] .icon {
+    animation: send-spin 800ms linear infinite;
+  }
+
+  @keyframes send-spin {
+    to { transform: rotate(1turn); }
+  }
+
+  .copy-email.is-copied .icon,
+  .contact-form [data-state="sent"] .icon {
     animation: pop 360ms cubic-bezier(0.3, 1.6, 0.5, 1);
   }
 
@@ -2549,6 +2557,27 @@ body.menu-open .nav-shell {
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin-bottom: 18px;
+}
+
+.contact-form button[data-state="sending"] {
+  cursor: progress;
+  background: var(--color-primary);
+}
+
+.contact-form button[data-state="sent"] {
+  background: var(--color-mint);
+  color: var(--color-positive);
+}
+
+/* Keep the live region available to screen readers without moving the button.
+   Only errors need a visible line of their own. */
+.contact-form [role="status"]:empty,
+.contact-form button:disabled + [role="status"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .contact-form label {
