@@ -15,7 +15,7 @@ jobs:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Check contact Worker with mocked Cloudflare services
@@ -25,9 +25,7 @@ jobs:
           ruby-version: 3.1
           bundler-cache: true
       - name: Build site
-        uses: limjh16/jekyll-action-ts@v2
-        with:
-          enable_cache: true
+        run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
       - name: Check rendered UI in Chrome
